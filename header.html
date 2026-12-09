@@ -241,7 +241,9 @@
 <script>
 /* --- Отправка формы: success показываем ТОЛЬКО после успешного ответа Worker'а --- */
 (function(){
-  var WORKER_URL = 'https://albe.faralenatmir.workers.dev';
+  /* ⚠️ ЗАМЕНИТЕ НА ВАШ КАСТОМНЫЙ ДОМЕН, ПРИВЯЗАННЫЙ К WORKER'у В CLOUDFLARE */
+  var WORKER_URL = 'https://api.albe.su';
+
   var form = document.getElementById('leadForm');
   if(!form) return;
 
@@ -418,7 +420,8 @@
 
     } catch(err){
       console.error('[lead] network error:', err);
-      showError('Сеть недоступна. Проверьте подключение и попробуйте снова.');
+      showError('Не удалось соединиться с сервером заявок. ' +
+                'Проверьте подключение к интернету или напишите нам в Telegram @albe_web.');
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = prevText;
