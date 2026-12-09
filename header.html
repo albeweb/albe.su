@@ -107,7 +107,7 @@
   </div>
   <!-- ============ /ДИАЛОГ ФОРМЫ ============ -->
 
-  <!-- ============ ДИАЛОГ УСПЕХА (новое окно с контактами) ============ -->
+  <!-- ============ ДИАЛОГ УСПЕХА ============ -->
   <div class="modal-dialog" id="leadSuccessDialog" hidden aria-labelledby="leadSuccessTitle">
     <div class="modal-header">
       <div>
@@ -179,7 +179,6 @@
   function openModal(prefillPromo,prefillService){
     lastFocus=document.activeElement;
 
-    /* сброс: показываем форму, скрываем окно успеха */
     var formDialog=document.getElementById('leadFormDialog');
     var successDialog=document.getElementById('leadSuccessDialog');
     if(formDialog)formDialog.hidden=false;
@@ -240,56 +239,189 @@
 </script>
 
 <script>
-/* --- Отправка формы: форма закрывается сразу, баннер-окно появляется на её месте --- */
+/* --- Отправка формы: success показываем ТОЛЬКО после успешного ответа Worker'а --- */
 (function(){
-  var WORKER_URL='https://albe.faralenatmir.workers.dev';
-  var form=document.getElementById('leadForm');
-  if(!form)return;
-  var nameInput=document.getElementById('nameInput'),contactInput=document.getElementById('contactInput'),serviceSelect=document.getElementById('serviceSelect'),promoInput=document.getElementById('promoInput'),commentInput=document.getElementById('commentInput'),consentInput=document.getElementById('consentInput'),consentLabel=consentInput?consentInput.closest('.form-consent-label'):null,hintEl=document.getElementById('contactHint'),statusEl=document.getElementById('formStatus'),typeBtns=form.querySelectorAll('.contact-type-btn'),currentType='phone';
-  var typeConfig={phone:{placeholder:'+7 (999) 123-45-67',hint:'Пример: <strong>+7 (999) 123-45-67</strong>'},whatsapp:{placeholder:'+7 (999) 123-45-67',hint:'Номер WhatsApp: <strong>+7 (999) 123-45-67</strong>'},max:{placeholder:'+7 (999) 123-45-67',hint:'Номер в MAX: <strong>+7 (999) 123-45-67</strong>'},telegram:{placeholder:'@username',hint:'Username Telegram: <strong>@username</strong>'}};
-  function formatPhone(v){var d=v.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(!d.startsWith('7'))d='7'+d;d=d.slice(0,11);var r='+7';if(d.length>1)r+=' ('+d.slice(1,4);if(d.length>=4)r+=') '+d.slice(4,7);if(d.length>=7)r+='-'+d.slice(7,9);if(d.length>=9)r+='-'+d.slice(9,11);return r}
-  function formatTelegram(v){return '@'+v.replace(/[^a-zA-Z0-9_]/g,'')}
-  function emptyContactValue(){return currentType==='telegram'?'@':'+7 ('}
-  function showError(m){statusEl.className='form-status error show';statusEl.textContent=m}
-  function clearStatus(){statusEl.className='form-status';statusEl.textContent=''}
-  function applyType(type){currentType=type;typeBtns.forEach(function(b){b.classList.toggle('active',b.dataset.type===type)});var cfg=typeConfig[type];contactInput.placeholder=cfg.placeholder;hintEl.innerHTML=cfg.hint;contactInput.value=emptyContactValue()}
-  typeBtns.forEach(function(b){b.addEventListener('click',function(){applyType(b.dataset.type);contactInput.focus()})});
-  contactInput.addEventListener('input',function(e){e.target.value=currentType==='telegram'?formatTelegram(e.target.value):formatPhone(e.target.value)});
-  contactInput.addEventListener('focus',function(){if(!contactInput.value)contactInput.value=emptyContactValue()});
-  if(consentInput){consentInput.addEventListener('change',function(){if(consentInput.checked&&consentLabel)consentLabel.classList.remove('invalid')})}
+  var WORKER_URL = 'https://albe.faralenatmir.workers.dev';
+  var form = document.getElementById('leadForm');
+  if(!form) return;
+
+  var nameInput    = document.getElementById('nameInput');
+  var contactInput = document.getElementById('contactInput');
+  var serviceSelect= document.getElementById('serviceSelect');
+  var promoInput   = document.getElementById('promoInput');
+  var commentInput = document.getElementById('commentInput');
+  var consentInput = document.getElementById('consentInput');
+  var consentLabel = consentInput ? consentInput.closest('.form-consent-label') : null;
+  var hintEl       = document.getElementById('contactHint');
+  var statusEl     = document.getElementById('formStatus');
+  var submitBtn    = form.querySelector('.form-submit');
+  var typeBtns     = form.querySelectorAll('.contact-type-btn');
+  var currentType  = 'phone';
+
+  var typeConfig = {
+    phone:    { placeholder:'+7 (999) 123-45-67', hint:'Пример: <strong>+7 (999) 123-45-67</strong>',        inputmode:'tel'  },
+    whatsapp: { placeholder:'+7 (999) 123-45-67', hint:'Номер WhatsApp: <strong>+7 (999) 123-45-67</strong>',  inputmode:'tel'  },
+    max:      { placeholder:'+7 (999) 123-45-67', hint:'Номер в MAX: <strong>+7 (999) 123-45-67</strong>',     inputmode:'tel'  },
+    telegram: { placeholder:'@username',           hint:'Username Telegram: <strong>@username</strong>',        inputmode:'text' }
+  };
+
+  function formatPhone(v){
+    var d = v.replace(/\D/g,'');
+    if(d.startsWith('8')) d = '7' + d.slice(1);
+    if(!d.startsWith('7')) d = '7' + d;
+    d = d.slice(0,11);
+    var r = '+7';
+    if(d.length > 1)  r += ' (' + d.slice(1,4);
+    if(d.length >= 4) r += ') ' + d.slice(4,7);
+    if(d.length >= 7) r += '-' + d.slice(7,9);
+    if(d.length >= 9) r += '-' + d.slice(9,11);
+    return r;
+  }
+  function formatTelegram(v){ return '@' + v.replace(/[^a-zA-Z0-9_]/g,''); }
+  function emptyContactValue(){ return currentType === 'telegram' ? '@' : '+7 ('; }
+
+  function showError(m){
+    statusEl.className = 'form-status error show';
+    statusEl.textContent = m;
+  }
+  function showInfo(m){
+    statusEl.className = 'form-status show';
+    statusEl.textContent = m;
+  }
+  function clearStatus(){
+    statusEl.className = 'form-status';
+    statusEl.textContent = '';
+  }
+
+  function applyType(type){
+    currentType = type;
+    typeBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.type === type); });
+    var cfg = typeConfig[type];
+    contactInput.placeholder = cfg.placeholder;
+    contactInput.setAttribute('inputmode', cfg.inputmode);
+    hintEl.innerHTML = cfg.hint;
+    contactInput.value = emptyContactValue();
+  }
+
+  typeBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      applyType(b.dataset.type);
+      contactInput.focus();
+    });
+  });
+
+  contactInput.addEventListener('input', function(e){
+    e.target.value = currentType === 'telegram'
+      ? formatTelegram(e.target.value)
+      : formatPhone(e.target.value);
+  });
+  contactInput.addEventListener('focus', function(){
+    if(!contactInput.value) contactInput.value = emptyContactValue();
+  });
+
+  if(consentInput){
+    consentInput.addEventListener('change', function(){
+      if(consentInput.checked && consentLabel) consentLabel.classList.remove('invalid');
+    });
+  }
+
   applyType('phone');
-  form.addEventListener('submit',async function(e){
-    e.preventDefault();clearStatus();
-    var name=nameInput.value.trim(),contact=contactInput.value.trim(),service=serviceSelect.value,promo=promoInput?promoInput.value.trim():'',comment=commentInput?commentInput.value.trim():'';
-    if(name.length<2){showError('Укажите имя (минимум 2 символа)');nameInput.focus();return}
-    var digits=contact.replace(/\D/g,'');
-    if(currentType==='telegram'){if(contact.replace('@','').length<4){showError('Укажите Telegram-username (от 4 символов)');contactInput.focus();return}}
-    else if(digits.length!==11){showError('Проверьте номер — должен быть 11 цифр');contactInput.focus();return}
-    if(!service){showError('Выберите услугу из списка');serviceSelect.focus();return}
-    if(!consentInput||!consentInput.checked){if(consentLabel)consentLabel.classList.add('invalid');showError('Необходимо согласие на обработку персональных данных');if(consentInput)consentInput.focus();return}
 
-    /* ===== форма-окно скрывается, окно-баннер появляется на её месте ===== */
-    var formDialog=document.getElementById('leadFormDialog');
-    var successDialog=document.getElementById('leadSuccessDialog');
-    if(formDialog)formDialog.hidden=true;
-    if(successDialog)successDialog.hidden=false;
-    var backdrop=document.getElementById('leadModal');
-    if(backdrop)backdrop.scrollTop=0;
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    clearStatus();
 
-    /* ===== отправка в фоне, как раньше ===== */
-    try{
-      var resp=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,contactType:currentType,contact:contact,service:service,promo:promo,comment:comment})});
-      var rawText=await resp.text();
-      var data=null;try{data=rawText?JSON.parse(rawText):null}catch(err){console.error('Worker returned non-JSON:',rawText);return}
-      if(!(resp.ok&&data&&data.ok)){
-        console.error('Worker error:',(data&&data.error)||('HTTP '+resp.status));
+    var name    = nameInput.value.trim();
+    var contact = contactInput.value.trim();
+    var service = serviceSelect.value;
+    var promo   = promoInput ? promoInput.value.trim() : '';
+    var comment = commentInput ? commentInput.value.trim() : '';
+
+    /* --- валидация --- */
+    if(name.length < 2){
+      showError('Укажите имя (минимум 2 символа)');
+      nameInput.focus();
+      return;
+    }
+    if(currentType === 'telegram'){
+      if(contact.replace(/^@/,'').length < 4){
+        showError('Укажите Telegram-username (от 4 символов)');
+        contactInput.focus();
         return;
       }
+    } else {
+      var digits = contact.replace(/\D/g,'');
+      if(digits.length !== 11){
+        showError('Проверьте номер — должен быть 11 цифр');
+        contactInput.focus();
+        return;
+      }
+    }
+    if(!service){
+      showError('Выберите услугу из списка');
+      serviceSelect.focus();
+      return;
+    }
+    if(!consentInput || !consentInput.checked){
+      if(consentLabel) consentLabel.classList.add('invalid');
+      showError('Необходимо согласие на обработку персональных данных');
+      if(consentInput) consentInput.focus();
+      return;
+    }
+
+    /* --- блокируем кнопку на время запроса --- */
+    var prevText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Отправляем…';
+    showInfo('Отправляем заявку…');
+
+    try {
+      var resp = await fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          contactType: currentType,
+          contact: contact,
+          service: service,
+          promo: promo,
+          comment: comment
+        })
+      });
+
+      var raw  = await resp.text();
+      var data = null;
+      try { data = raw ? JSON.parse(raw) : null; } catch(_){ /* не JSON */ }
+
+      if(!(resp.ok && data && data.ok)){
+        var msg = (data && (data.error || data.message)) || ('HTTP ' + resp.status);
+        console.error('[lead] worker error:', msg, '\nraw:', raw);
+        showError('Не удалось отправить: ' + msg +
+                  '. Попробуйте ещё раз или напишите нам в Telegram @albe_web.');
+        return; // ← форма остаётся открытой, success НЕ показываем
+      }
+
+      /* --- ТОЛЬКО ТЕПЕРЬ показываем "Заявка отправлена!" --- */
+      clearStatus();
+
+      var formDialog    = document.getElementById('leadFormDialog');
+      var successDialog = document.getElementById('leadSuccessDialog');
+      if(formDialog)    formDialog.hidden    = true;
+      if(successDialog) successDialog.hidden = false;
+
+      var backdrop = document.getElementById('leadModal');
+      if(backdrop) backdrop.scrollTop = 0;
+
       form.reset();
-      if(consentLabel)consentLabel.classList.remove('invalid');
+      if(consentLabel) consentLabel.classList.remove('invalid');
       applyType('phone');
-    }catch(err){
-      console.error('Network error:',err);
+
+    } catch(err){
+      console.error('[lead] network error:', err);
+      showError('Сеть недоступна. Проверьте подключение и попробуйте снова.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = prevText;
     }
   });
 })();
