@@ -1,5 +1,5 @@
 <!-- ============================================================
-     ALBE DIGITAL — HEADER (подключается ко всем страницам)
+     ALBE DIGITAL — HEADER
      ============================================================ -->
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
@@ -40,7 +40,9 @@
 </nav>
 
 <div class="modal-backdrop" id="leadModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
-  <div class="modal-dialog">
+
+  <!-- ============ ДИАЛОГ ФОРМЫ ============ -->
+  <div class="modal-dialog" id="leadFormDialog">
     <div class="modal-header">
       <div>
         <h2 id="leadModalTitle">Оставить заявку</h2>
@@ -101,99 +103,47 @@
         <button type="submit" class="form-submit">Отправить заявку</button>
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
       </form>
-
-      <!-- ============ БАННЕР «ЗАЯВКА ОТПРАВЛЕНА» ============ -->
-      <div class="lead-success-banner" id="leadSuccessBanner" hidden aria-live="polite">
-        <div class="lead-success-title">Заявка отправлена!</div>
-        <div class="lead-success-text">Свяжемся с вами в течение рабочего дня. А пока — наши контакты, будем рады ответить быстрее:</div>
-        <div class="lead-success-contacts">
-          <div class="lead-success-row">
-            <span class="lead-success-label">Телефон</span>
-            <a href="tel:+79959870353">+7 (995) 987-03-53</a>
-          </div>
-          <div class="lead-success-row">
-            <span class="lead-success-label">Email</span>
-            <a href="mailto:digitalalbe@gmail.com">digitalalbe@gmail.com</a>
-          </div>
-          <div class="lead-success-row">
-            <span class="lead-success-label">Telegram</span>
-            <a href="https://t.me/albe_web" target="_blank" rel="noopener">@albe_web</a>
-          </div>
-        </div>
-        <button type="button" class="form-submit" data-close-modal>Закрыть</button>
-      </div>
-      <!-- ============ /БАННЕР ============ -->
-
     </div>
   </div>
+  <!-- ============ /ДИАЛОГ ФОРМЫ ============ -->
+
+  <!-- ============ ДИАЛОГ УСПЕХА (новое окно с контактами) ============ -->
+  <div class="modal-dialog" id="leadSuccessDialog" hidden aria-labelledby="leadSuccessTitle">
+    <div class="modal-header">
+      <div>
+        <h2 id="leadSuccessTitle">Заявка отправлена!</h2>
+        <div class="modal-sub">Свяжемся с вами в течение рабочего дня. А пока — наши контакты, будем рады ответить быстрее:</div>
+      </div>
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть"></button>
+    </div>
+    <div class="modal-body">
+      <div class="contact-item">
+        <div class="contact-icon">☎</div>
+        <div>
+          <div class="contact-label">Телефон</div>
+          <div class="contact-value"><a href="tel:+79959870353">+7 (995) 987-03-53</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">@</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><a href="mailto:digitalalbe@gmail.com">digitalalbe@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✈</div>
+        <div>
+          <div class="contact-label">Telegram</div>
+          <div class="contact-value"><a href="https://t.me/albe_web" target="_blank" rel="noopener">@albe_web</a></div>
+        </div>
+      </div>
+      <button type="button" class="form-submit" data-close-modal style="margin-top:20px;">Закрыть</button>
+    </div>
+  </div>
+  <!-- ============ /ДИАЛОГ УСПЕХА ============ -->
+
 </div>
-
-<style>
-/* === Баннер «Заявка отправлена» — в стиле формы === */
-.lead-success-banner[hidden]{ display: none; }
-
-.lead-success-banner{
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.lead-success-title{
-  font-size: 20px;
-  font-weight: 700;
-  color: #0f172a;
-  margin: 0 0 10px;
-  line-height: 1.3;
-}
-
-.lead-success-text{
-  font-size: 14px;
-  line-height: 1.55;
-  color: #64748b;
-  margin: 0 0 20px;
-}
-
-.lead-success-contacts{
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 0 0 20px;
-}
-
-.lead-success-row{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  background: #fff;
-}
-
-.lead-success-label{
-  font-size: 13px;
-  font-weight: 500;
-  color: #64748b;
-}
-
-.lead-success-row a{
-  font-size: 15px;
-  font-weight: 600;
-  color: #0f172a;
-  text-decoration: none;
-  transition: color .2s ease;
-}
-.lead-success-row a:hover{ color: #2563eb; }
-
-@media (max-width: 420px){
-  .lead-success-row{
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-}
-</style>
 
 <script>
 /* --- Бургер-меню --- */
@@ -229,11 +179,11 @@
   function openModal(prefillPromo,prefillService){
     lastFocus=document.activeElement;
 
-    /* сброс баннера при каждом открытии */
-    var banner=document.getElementById('leadSuccessBanner');
-    var formEl=document.getElementById('leadForm');
-    if(banner)banner.hidden=true;
-    if(formEl)formEl.hidden=false;
+    /* сброс: показываем форму, скрываем окно успеха */
+    var formDialog=document.getElementById('leadFormDialog');
+    var successDialog=document.getElementById('leadSuccessDialog');
+    if(formDialog)formDialog.hidden=false;
+    if(successDialog)successDialog.hidden=true;
 
     var sbw=(window.CSS&&CSS.supports&&CSS.supports('scrollbar-gutter','stable'))?0:(window.innerWidth-document.documentElement.clientWidth);
     document.documentElement.style.setProperty('--sbw',sbw+'px');
@@ -252,7 +202,7 @@
       }
     }
     requestAnimationFrame(function(){
-      var firstInput=modal.querySelector('input, select, textarea, button');
+      var firstInput=modal.querySelector('#leadFormDialog input, #leadFormDialog select, #leadFormDialog textarea, #leadFormDialog button');
       if(firstInput)firstInput.focus({preventScroll:true});
     });
   }
@@ -267,7 +217,6 @@
 
   window.__openLeadModal=openModal;
 
-  /* Делегирование: работает для любых [data-open-modal] на странице */
   document.addEventListener('click',function(e){
     var el=e.target.closest('[data-open-modal]');
     if(!el)return;
@@ -291,12 +240,12 @@
 </script>
 
 <script>
-/* --- Отправка формы заявки (баннер показывается сразу после валидации) --- */
+/* --- Отправка формы: форма закрывается сразу, баннер-окно появляется на её месте --- */
 (function(){
   var WORKER_URL='https://albe.faralenatmir.workers.dev';
   var form=document.getElementById('leadForm');
   if(!form)return;
-  var nameInput=document.getElementById('nameInput'),contactInput=document.getElementById('contactInput'),serviceSelect=document.getElementById('serviceSelect'),promoInput=document.getElementById('promoInput'),commentInput=document.getElementById('commentInput'),consentInput=document.getElementById('consentInput'),consentLabel=consentInput?consentInput.closest('.form-consent-label'):null,hintEl=document.getElementById('contactHint'),statusEl=document.getElementById('formStatus'),submitBtn=form.querySelector('.form-submit'),typeBtns=form.querySelectorAll('.contact-type-btn'),currentType='phone';
+  var nameInput=document.getElementById('nameInput'),contactInput=document.getElementById('contactInput'),serviceSelect=document.getElementById('serviceSelect'),promoInput=document.getElementById('promoInput'),commentInput=document.getElementById('commentInput'),consentInput=document.getElementById('consentInput'),consentLabel=consentInput?consentInput.closest('.form-consent-label'):null,hintEl=document.getElementById('contactHint'),statusEl=document.getElementById('formStatus'),typeBtns=form.querySelectorAll('.contact-type-btn'),currentType='phone';
   var typeConfig={phone:{placeholder:'+7 (999) 123-45-67',hint:'Пример: <strong>+7 (999) 123-45-67</strong>'},whatsapp:{placeholder:'+7 (999) 123-45-67',hint:'Номер WhatsApp: <strong>+7 (999) 123-45-67</strong>'},max:{placeholder:'+7 (999) 123-45-67',hint:'Номер в MAX: <strong>+7 (999) 123-45-67</strong>'},telegram:{placeholder:'@username',hint:'Username Telegram: <strong>@username</strong>'}};
   function formatPhone(v){var d=v.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(!d.startsWith('7'))d='7'+d;d=d.slice(0,11);var r='+7';if(d.length>1)r+=' ('+d.slice(1,4);if(d.length>=4)r+=') '+d.slice(4,7);if(d.length>=7)r+='-'+d.slice(7,9);if(d.length>=9)r+='-'+d.slice(9,11);return r}
   function formatTelegram(v){return '@'+v.replace(/[^a-zA-Z0-9_]/g,'')}
@@ -319,24 +268,26 @@
     if(!service){showError('Выберите услугу из списка');serviceSelect.focus();return}
     if(!consentInput||!consentInput.checked){if(consentLabel)consentLabel.classList.add('invalid');showError('Необходимо согласие на обработку персональных данных');if(consentInput)consentInput.focus();return}
 
-    /* ===== форма скрывается, баннер показывается на её месте ===== */
-    var banner=document.getElementById('leadSuccessBanner');
-    var formEl=document.getElementById('leadForm');
-    if(banner&&formEl){
-      formEl.hidden=true;
-      banner.hidden=false;
-      var modalBody=formEl.closest('.modal-body');
-      if(modalBody)modalBody.scrollTop=0;
-    }
+    /* ===== форма-окно скрывается, окно-баннер появляется на её месте ===== */
+    var formDialog=document.getElementById('leadFormDialog');
+    var successDialog=document.getElementById('leadSuccessDialog');
+    if(formDialog)formDialog.hidden=true;
+    if(successDialog)successDialog.hidden=false;
+    var backdrop=document.getElementById('leadModal');
+    if(backdrop)backdrop.scrollTop=0;
 
-    /* ===== отправка в фоне ===== */
+    /* ===== отправка в фоне, как раньше ===== */
     try{
       var resp=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,contactType:currentType,contact:contact,service:service,promo:promo,comment:comment})});
       var rawText=await resp.text();
       var data=null;try{data=rawText?JSON.parse(rawText):null}catch(err){console.error('Worker returned non-JSON:',rawText);return}
       if(!(resp.ok&&data&&data.ok)){
         console.error('Worker error:',(data&&data.error)||('HTTP '+resp.status));
+        return;
       }
+      form.reset();
+      if(consentLabel)consentLabel.classList.remove('invalid');
+      applyType('phone');
     }catch(err){
       console.error('Network error:',err);
     }
