@@ -37,6 +37,8 @@
 <meta name="twitter:url" content="https://albe.su/about.html">
 <meta name="twitter:image" content="https://albe.su/images/og-image.jpg">
 
+<link rel="stylesheet" href="/style.css">
+
 <style>
 @font-face{font-family:'Geist';src:url('/Geist-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Geist';src:url('/Geist-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
@@ -61,7 +63,6 @@ body{font-family:var(--ff-geist),'Inter',system-ui,-apple-system,sans-serif;back
 a{color:inherit;text-decoration:none;transition:color var(--tr-fast)}a:hover{color:var(--gold)}
 img{max-width:100%;display:block}button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}ul{list-style:none}
 
-/* ===== Matrix canvas (как на главной) ===== */
 .site-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.65;display:block}
 
 main{position:relative;z-index:1}
@@ -71,34 +72,16 @@ h2{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:500;color:#fff;line-height:1
 h3{font-size:1.15rem;font-weight:500;line-height:1.35;color:#fff}
 p{line-height:1.7;color:var(--muted)}
 
-/* ===== Header ===== */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(20,23,28,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:var(--brd);transition:background .35s ease}
-.header-inner{width:100%;padding-left:var(--pad);padding-right:var(--pad);height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{display:inline-flex;align-items:center;font-family:var(--ff-geist);font-size:1.35rem;font-weight:500;letter-spacing:.06em;color:#fff;white-space:nowrap;line-height:1}
-.logo span.accent{color:var(--gold);margin-left:.35em}
-.main-nav{display:flex;align-items:center;gap:28px}
-.main-nav a{font-size:.9rem;color:var(--muted);font-weight:400;position:relative;padding:4px 0}
-.main-nav a:hover{color:#fff}
-.main-nav a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .3s ease}
-.main-nav a:hover::after{width:100%}
-.main-nav a.active{color:#fff}
-.main-nav a.active::after{width:100%;background:var(--gold)}
-.nav-cta{padding:10px 20px;background:var(--gold);color:#12151A;font-family:inherit;font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:all var(--tr-fast);white-space:nowrap;border:none;cursor:pointer;line-height:1;border-radius:0}
-.nav-cta:hover{background:var(--gold-2);transform:translateY(-1px);box-shadow:0 8px 24px var(--gold-35);color:#12151A}
-.burger{display:none;width:44px;height:44px;border-radius:var(--radius-round);border:var(--brd);align-items:center;justify-content:center;color:var(--gold);background:var(--w-02);transition:all var(--tr-fast)}
-.burger span{display:block;width:18px;height:2px;background:currentColor;position:relative}
-.burger span::before,.burger span::after{content:'';position:absolute;left:0;width:18px;height:2px;background:currentColor;transition:transform .3s ease,top .3s ease}
-.burger span::before{top:-6px}.burger span::after{top:6px}
-@media(max-width:900px){.main-nav{display:none}.burger{display:flex}.logo{font-size:1.15rem}:root{--pad:18px}}
+@media(max-width:900px){:root{--pad:18px}}
 @media(max-width:640px){:root{--pad:12px}}
 
-/* ===== Section framework ===== */
 .section{position:relative;overflow:hidden;padding:var(--sec-y) 0;isolation:isolate;--sec-a:245,183,0;background:rgba(18,21,26,.7)}
 .section::before{content:attr(data-wm);position:absolute;top:-.12em;right:var(--pad);font-family:var(--ff-geist);font-size:clamp(7rem,16vw,16rem);font-weight:500;line-height:.8;letter-spacing:-.05em;color:rgba(var(--sec-a),.045);-webkit-text-stroke:1px rgba(var(--sec-a),.07);z-index:0;pointer-events:none;user-select:none}
 .section::after{content:'';position:absolute;top:0;left:0;right:0;height:280px;background:linear-gradient(180deg,rgba(var(--sec-a),.06) 0%,rgba(var(--sec-a),.02) 45%,transparent 100%);pointer-events:none;z-index:0}
 .section>.container{position:relative;z-index:1}
 .section>.container::before{content:'';position:absolute;top:-58px;left:50%;transform:translateX(-50%);width:80px;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--sec-a),.85),transparent);box-shadow:0 0 20px rgba(var(--sec-a),.6)}
 .section>.container::after{content:'';position:absolute;top:-65px;left:50%;width:11px;height:11px;transform:translateX(-50%) rotate(45deg);background:rgb(var(--sec-a));box-shadow:0 0 22px rgba(var(--sec-a),1),0 0 55px rgba(var(--sec-a),.6),0 0 100px rgba(var(--sec-a),.35)}
+#about-seo{--sec-a:245,183,0}
 #mission{--sec-a:245,183,0}
 #values{--sec-a:16,185,129}
 #competences{--sec-a:6,182,212}
@@ -112,14 +95,13 @@ p{line-height:1.7;color:var(--muted)}
 .section-header h2::before{content:attr(data-num);font-family:var(--ff-geist);font-size:.7rem;font-weight:500;letter-spacing:.28em;color:rgb(var(--sec-a));opacity:.85;align-self:flex-start;margin-top:.6em}
 .section-header h2::after{content:'';position:absolute;left:0;right:0;bottom:-16px;height:1px;background:linear-gradient(90deg,rgb(var(--sec-a)) 0%,rgba(var(--sec-a),.3) 40%,transparent 100%);box-shadow:0 0 14px rgba(var(--sec-a),.35)}
 
-/* ===== Hero ===== */
 .hero-about{position:relative;padding:150px var(--pad) 90px;overflow:hidden;isolation:isolate;text-align:left;background:radial-gradient(ellipse at 30% 30%,rgba(18,21,26,.65) 0%,rgba(18,21,26,.25) 55%,transparent 85%)}
 .hero-about::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(245,183,0,.5),transparent);box-shadow:0 0 20px rgba(245,183,0,.4)}
 .hero-eyebrow{font-family:var(--ff-geist);font-size:.72rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:14px}
 .hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
 .hero-about h1{font-family:var(--ff-geist);font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:26px;max-width:900px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
 .hero-about h1 .grad{background:linear-gradient(135deg,var(--gold) 0%,#FFE07A 55%,var(--gold-2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 40px rgba(245,183,0,.35))}
-.hero-about .lead{font-size:clamp(1rem,1.5vw,1.18rem);color:var(--muted);max-width:720px;line-height:1.7;margin-bottom:36px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero-about .lead{font-size:clamp(1rem,1.5vw,1.18rem);color:var(--muted);max-width:760px;line-height:1.75;margin-bottom:36px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
 .hero-tag{position:relative;display:inline-block;padding:11px 18px;font-size:.84rem;font-weight:500;letter-spacing:.02em;color:var(--gold);border:1px solid rgba(245,183,0,.35);background:rgba(20,23,28,.6);backdrop-filter:blur(6px);transition:all var(--tr-fast)}
 .hero-tag:nth-child(2){color:var(--green);border-color:rgba(16,185,129,.35)}
@@ -136,13 +118,11 @@ p{line-height:1.7;color:var(--muted)}
 .stat-item:nth-child(3) .stat-number{color:var(--cyan);text-shadow:0 0 24px rgba(6,182,212,.55)}
 .stat-item:nth-child(4) .stat-number{color:var(--purple);text-shadow:0 0 24px rgba(139,92,246,.6)}
 
-/* ===== Mission ===== */
-.mission-copy{max-width:860px}
-.mission-copy p{font-size:1.02rem;line-height:1.78;color:var(--muted);margin-bottom:20px}
+.mission-copy{max-width:900px}
+.mission-copy p{font-size:1.02rem;line-height:1.8;color:var(--muted);margin-bottom:22px}
 .mission-copy p:last-child{margin-bottom:0}
 .mission-copy strong{color:var(--gold);font-weight:500}
 
-/* ===== Values ===== */
 .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .value-card{padding:28px;background:var(--card-bg);border:var(--brd);position:relative;overflow:hidden;transition:border-color var(--tr-slow),transform var(--tr-slow),box-shadow var(--tr-slow)}
 .value-card::before{content:'';position:absolute;top:0;left:22px;right:22px;height:2px;background:linear-gradient(90deg,transparent,rgb(var(--sec-a)) 50%,transparent);opacity:.5;transition:all var(--tr-slow)}
@@ -152,7 +132,6 @@ p{line-height:1.7;color:var(--muted)}
 .value-card h3{font-size:1.08rem;margin-bottom:8px}
 .value-card p{font-size:.9rem;color:var(--muted);line-height:1.65}
 
-/* ===== Competences (как на главной — 8 карточек) ===== */
 .competences-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .competence-card{padding:26px;background:var(--card-bg);border:var(--brd);transition:border-color var(--tr-slow),transform var(--tr-slow)}
 .competence-card:nth-child(1),.competence-card:nth-child(2){grid-column:span 3}
@@ -166,7 +145,6 @@ p{line-height:1.7;color:var(--muted)}
 .tech-item{font-size:.8rem;color:var(--muted);padding:6px 12px;border-radius:var(--radius-xs);background:var(--w-03);border:1px solid var(--w-07);transition:all var(--tr-fast)}
 .tech-item:hover{border-color:rgba(var(--sec-a),.4);color:rgb(var(--sec-a));background:rgba(var(--sec-a),.08)}
 
-/* ===== Why us ===== */
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .why-card{padding:28px;background:var(--card-bg);border:var(--brd);border-left:2px solid rgb(var(--sec-a));transition:border-color var(--tr-slow),transform var(--tr-slow)}
 .why-card:hover{transform:translateY(-4px);border-color:rgba(var(--sec-a),.35);border-left-color:rgb(var(--sec-a));box-shadow:0 20px 50px rgba(0,0,0,.45)}
@@ -174,13 +152,11 @@ p{line-height:1.7;color:var(--muted)}
 .why-card h3{font-size:1.08rem;margin-bottom:8px}
 .why-card p{font-size:.9rem;color:var(--muted);line-height:1.65}
 
-/* ===== Industries ===== */
 .industries-wrap{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .industry-pill{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:var(--card-bg);border:1px solid rgba(var(--sec-a),.25);color:var(--text);font-size:.9rem;font-weight:500;letter-spacing:.01em;transition:all var(--tr-fast);position:relative;overflow:hidden}
 .industry-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:rgb(var(--sec-a));box-shadow:0 0 10px rgba(var(--sec-a),.7);flex-shrink:0}
 .industry-pill:hover{border-color:rgb(var(--sec-a));background:rgba(var(--sec-a),.08);transform:translateY(-2px);box-shadow:0 8px 24px rgba(var(--sec-a),.2)}
 
-/* ===== Steps ===== */
 .steps-container{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:12px}
 .steps-container::before{content:'';position:absolute;top:44px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--sec-a),.5),rgba(var(--sec-a),.5),transparent)}
 .step-card{position:relative;padding:0 20px;text-align:center}
@@ -189,7 +165,6 @@ p{line-height:1.7;color:var(--muted)}
 .step-card h3{margin-bottom:10px;font-size:1.05rem}
 .step-card p{font-size:.88rem;color:var(--muted);line-height:1.6;max-width:220px;margin:0 auto}
 
-/* ===== FAQ ===== */
 .faq-layout{display:grid;grid-template-columns:340px 1fr;gap:60px;align-items:start}
 .faq-aside{position:sticky;top:100px}
 .faq-aside h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:14px;font-weight:500;line-height:1.15;letter-spacing:-.02em}
@@ -218,7 +193,6 @@ p{line-height:1.7;color:var(--muted)}
 .faq-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .faq-tag{font-size:.74rem;color:rgb(var(--sec-a));font-weight:500;padding:4px 12px;border-radius:var(--radius-xs);background:rgba(var(--sec-a),.08);border:1px solid rgba(var(--sec-a),.22)}
 
-/* ===== CTA ===== */
 .cta-block{position:relative;padding:48px 44px;background:linear-gradient(135deg,rgba(245,183,0,.1),rgba(245,183,0,.02));border:1px solid rgba(245,183,0,.28);border-left:3px solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;overflow:hidden}
 .cta-block::after{content:'';position:absolute;top:0;right:0;width:300px;height:100%;background:radial-gradient(circle at 100% 50%,rgba(245,183,0,.12),transparent 70%);pointer-events:none}
 .cta-text{flex:1;min-width:240px;position:relative;z-index:1}
@@ -230,7 +204,6 @@ p{line-height:1.7;color:var(--muted)}
 .cta-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:16px 32px;background:var(--gold);color:#12151A;font-family:inherit;font-weight:500;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;transition:all var(--tr-mid);white-space:nowrap;border:none;cursor:pointer}
 .cta-btn:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 12px 34px rgba(245,183,0,.45);color:#12151A}
 
-/* ===== Responsive ===== */
 @media(max-width:900px){
   .values-grid,.why-grid{grid-template-columns:1fr 1fr}
   .competences-grid{grid-template-columns:1fr 1fr}
@@ -258,7 +231,6 @@ p{line-height:1.7;color:var(--muted)}
   .hero-tag{padding:9px 14px;font-size:.8rem}
 }
 
-/* ===== Reveal ===== */
 body.reveal-init .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.22,.7,.3,1),transform .9s cubic-bezier(.22,.7,.3,1)}
 body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){
@@ -270,24 +242,10 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
 </head>
 <body>
 
-<!-- ===== Фоновый "падающий код" (как на главной) ===== -->
 <canvas id="siteCanvas" class="site-canvas" aria-hidden="true"></canvas>
 
-<header class="site-header" id="siteHeader">
-  <div class="header-inner">
-    <a href="/" class="logo" aria-label="ALBE DIGITAL — на главную">ALBE<span class="accent">DIGITAL</span></a>
-    <nav class="main-nav" aria-label="Основная навигация">
-      <a href="/#cases">Кейсы</a>
-      <a href="/#services">Услуги</a>
-      <a href="/#lna">ЛНА</a>
-      <a href="/#process">Процесс</a>
-      <a href="/about.html" class="active" aria-current="page">О нас</a>
-      <a href="/#blog">Блог</a>
-      <a href="/#calculator">Калькулятор</a>
-      <a href="/#contacts">Контакты</a>
-    </nav>
-  </div>
-</header>
+<!-- ===== ШАПКА ПОДКЛЮЧАЕТСЯ ИЗ /header.html ===== -->
+<div id="header-placeholder"></div>
 
 <main>
   <!-- ===== HERO ===== -->
@@ -295,7 +253,7 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
     <div class="container" style="padding-left:0;padding-right:0">
       <div class="hero-eyebrow">О компании</div>
       <h1>Создаём <span class="grad">цифровые продукты</span>, которые приносят прибыль</h1>
-      <p class="lead">ALBE DIGITAL — команда профессионалов на стыке дизайна, технологий и маркетинга. Разрабатываем сайты, приложения и AI-решения, которые становятся реальными бизнес-инструментами, а не просто красивыми страницами.</p>
+      <p class="lead">ALBE DIGITAL — команда профессионалов на стыке дизайна, технологий и маркетинга. Разрабатываем сайты, приложения и AI-решения, которые становятся реальными бизнес-инструментами, а не просто красивыми страницами. Более 7 лет мы помогаем бизнесу расти через цифровые продукты: от лендингов и корпоративных сайтов до сложных e-commerce платформ, мобильных приложений и AI-сервисов. Каждый проект получает SEO-дружелюбную архитектуру, чистый код, оптимизацию Core Web Vitals и PageSpeed 90+.</p>
       <div class="hero-tags">
         <span class="hero-tag">Разработка под ключ</span>
         <span class="hero-tag">Премиум дизайн</span>
@@ -311,24 +269,41 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
     </div>
   </section>
 
-  <!-- ===== MISSION ===== -->
-  <section id="mission" class="section" data-wm="01">
+  <!-- ===== NEW: О СТУДИИ — SEO-ТЕКСТ ===== -->
+  <section id="about-seo" class="section" data-wm="01">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="01 — МИССИЯ">Наша миссия</h2>
+        <h2 data-num="01 — О СТУДИИ">О веб-студии ALBE DIGITAL</h2>
+      </div>
+      <div class="mission-copy">
+        <p>ALBE DIGITAL — веб-студия полного цикла с головным офисом в Санкт-Петербурге. Мы специализируемся на <strong>разработке сайтов под ключ</strong>, премиальном веб-дизайне, <strong>SEO-продвижении с гарантией KPI</strong>, AI-решениях и мобильных приложениях. За 7+ лет работы мы реализовали более 150 проектов для компаний из ритейла, финтеха, медицины, образования, недвижимости и промышленности. Среди наших клиентов и партнёров — Сбер, Т-Банк, VK, крупные автодилеры и федеральные застройщики.</p>
+        <p>В работе используем современный стек: <strong>React, Next.js, Vue, TypeScript</strong> на frontend; <strong>Node.js, Nest.js, Python, Laravel, PostgreSQL</strong> на backend; Docker, Kubernetes, Yandex Cloud в DevOps. Каждый проект получает <strong>SEO-дружелюбную архитектуру</strong>, чистый код без CMS-обёрток, оптимизацию Core Web Vitals (LCP, INP, CLS) и PageSpeed 90+. Мы принципиально не работаем на конструкторах и тяжёлых CMS — это позиция, которая обеспечивает производительность и полный контроль над каждой строкой кода.</p>
+        <p>Помимо разработки, закрываем смежные направления: <strong>технический SEO-аудит</strong>, семантику, контент-стратегию, link building, performance-маркетинг в Яндекс.Директ и VK Ads, интеграции с 1С, CRM и маркетплейсами. Для клиентов, которым нужен комплексный цифровой продукт — от лендинга до enterprise-портала — собираем выделенную команду. Отдельное направление — <strong>разработка локально-нормативных актов (ЛНА) по ГОСТ</strong>: кадры, охрана труда, персональные данные (152-ФЗ), воинский учёт.</p>
+        <p>Наши проекты показывают измеримый результат: <strong>рост органического трафика в 2–5 раз</strong>, конверсия в заявку 8–15%, PageSpeed 90+, окупаемость SEO за 6–12 месяцев. Работаем по договору с фиксированной сметой, KPI и прозрачной отчётностью. Поддержка — 24/7.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MISSION ===== -->
+  <section id="mission" class="section" data-wm="02">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="02 — МИССИЯ">Наша миссия</h2>
       </div>
       <div class="mission-copy">
         <p>Создавать не просто сайты, а <strong>полноценные бизнес-инструменты</strong>, которые помогают компаниям расти и масштабироваться. Каждый наш проект — это стратегический продукт, ориентированный на достижение конкретных бизнес-целей клиента.</p>
         <p>Мы не сдаём проект после запуска — <strong>сопровождаем бизнес на всех этапах</strong>: от аналитики и прототипирования до SEO-продвижения и круглосуточной технической поддержки. Наша цель — долгосрочное партнёрство, в котором результат измеряется не сдачей макетов, а ростом выручки и конверсии.</p>
+        <p>Наш подход отличается от классического агентства: <strong>сначала — аналитика и бизнес-цели, потом — дизайн и код</strong>. Мы не начинаем работу с открытия Figma — мы начинаем с погружения в нишу, изучения ЦА, анализа конкурентов и формирования гипотез. Только после этого появляется структура, прототип и визуальный язык.</p>
+        <p>Каждый проект — это команда из стратега, дизайнера, разработчиков, SEO-специалиста и QA-инженера. Такой состав позволяет закрывать весь цикл: от исследования до запуска и продвижения. Именно поэтому мы берём ограниченное количество проектов в месяц — чтобы каждый получил максимум внимания и результат.</p>
       </div>
     </div>
   </section>
 
   <!-- ===== VALUES ===== -->
-  <section id="values" class="section" data-wm="02">
+  <section id="values" class="section" data-wm="03">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="02 — ЦЕННОСТИ">Наши ценности</h2>
+        <h2 data-num="03 — ЦЕННОСТИ">Наши ценности</h2>
       </div>
       <div class="values-grid">
         <div class="value-card"><span class="value-num">01 / КАЧЕСТВО</span><h3>Качество на всех этапах</h3><p>Пиксель-перфект в дизайне, чистый код, оптимизированные Core Web Vitals. Мы не идём на компромиссы, которые видны пользователю.</p></div>
@@ -341,11 +316,11 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
     </div>
   </section>
 
-  <!-- ===== COMPETENCES (полный стек с главной) ===== -->
-  <section id="competences" class="section" data-wm="03">
+  <!-- ===== COMPETENCES ===== -->
+  <section id="competences" class="section" data-wm="04">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="03 — СТЕК">Наши компетенции</h2>
+        <h2 data-num="04 — СТЕК">Наши компетенции</h2>
       </div>
       <div class="competences-grid">
         <div class="competence-card">
@@ -409,10 +384,10 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
   </section>
 
   <!-- ===== WHY US ===== -->
-  <section id="why" class="section" data-wm="04">
+  <section id="why" class="section" data-wm="05">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="04 — ПРЕИМУЩЕСТВА">Почему клиенты выбирают нас</h2>
+        <h2 data-num="05 — ПРЕИМУЩЕСТВА">Почему клиенты выбирают нас</h2>
       </div>
       <div class="why-grid">
         <div class="why-card"><span class="why-num">01</span><h3>Опыт и экспертиза</h3><p>Более 7 лет на рынке и 150+ успешно реализованных проектов для бизнеса из разных отраслей: ритейл, финтех, образование, медицина.</p></div>
@@ -426,10 +401,10 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
   </section>
 
   <!-- ===== INDUSTRIES ===== -->
-  <section id="industries" class="section" data-wm="05">
+  <section id="industries" class="section" data-wm="06">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="05 — ОТРАСЛИ">Индустрии, в которых мы работаем</h2>
+        <h2 data-num="06 — ОТРАСЛИ">Индустрии, в которых мы работаем</h2>
       </div>
       <div class="industries-wrap">
         <span class="industry-pill">Ритейл и E-commerce</span>
@@ -445,10 +420,10 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
   </section>
 
   <!-- ===== PROCESS ===== -->
-  <section id="process" class="section" data-wm="06">
+  <section id="process" class="section" data-wm="07">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="06 — ПРОЦЕСС">Как начать проект с нами</h2>
+        <h2 data-num="07 — ПРОЦЕСС">Как начать проект с нами</h2>
       </div>
       <div class="steps-container">
         <div class="step-card"><div class="step-num">01</div><div><h3>Заявка</h3><p>Оставьте заявку на сайте или напишите в Telegram. Свяжемся в течение 3 часов.</p></div></div>
@@ -459,12 +434,12 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
     </div>
   </section>
 
-  <!-- ===== FAQ (SEO-усиление) ===== -->
-  <section id="faq" class="section" data-wm="07">
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="section" data-wm="08">
     <div class="container">
       <div class="faq-layout">
         <aside class="faq-aside">
-          <span class="faq-num-big">07 — FAQ</span>
+          <span class="faq-num-big">08 — FAQ</span>
           <h2>Частые вопросы о компании</h2>
           <p>Отвечаем на ключевые вопросы о нашей студии, процессе и подходах. Не нашли свой — напишите напрямую.</p>
           <a href="https://t.me/albe_web" class="faq-cta" target="_blank" rel="noopener">Задать вопрос →</a>
@@ -475,14 +450,16 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
           <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">03</span><span class="faq-title">С какими технологиями вы работаете?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Frontend: React, Next.js, Vue, TypeScript. Backend: Node.js, Nest.js, Python, Django, Laravel, PostgreSQL. DevOps: Docker, Kubernetes, Yandex Cloud. AI: PyTorch, LLM, RAG, Computer Vision.<div class="faq-tags"><span class="faq-tag">React / Next.js</span><span class="faq-tag">Node.js</span><span class="faq-tag">Python</span><span class="faq-tag">AI / ML</span></div></div></div></div>
           <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">04</span><span class="faq-title">Даёте ли гарантию на SEO-продвижение?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да. Мы фиксируем KPI в договоре: целевые позиции, рост трафика, показатели конверсии. Ежемесячно присылаем прозрачные отчёты.<div class="faq-tags"><span class="faq-tag">гарантия KPI</span><span class="faq-tag">договор</span></div></div></div></div>
           <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">05</span><span class="faq-title">Работаете ли с крупным бизнесом и корпорациями?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, среди наших клиентов и партнёров — Сбер, Т-Банк, VK, крупные автодилеры и федеральные застройщики. Работаем по NDA и стандартам корпоративного документооборота.<div class="faq-tags"><span class="faq-tag">Enterprise</span><span class="faq-tag">NDA</span></div></div></div></div>
-          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">06</span><span class="faq-title">Как начать работу с ALBE DIGITAL?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Оставьте заявку через сайт или напишите в Telegram @albe_web. Проведём бесплатную консультацию, оценим проект и подготовим коммерческое предложение с фиксированной стоимостью.<div class="faq-tags"><span class="faq-tag">бесплатная консультация</span><span class="faq-tag">telegram</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">06</span><span class="faq-title">Сколько стоит разработка сайта под ключ?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Стоимость зависит от объёма и сложности. Лендинг — от 120 000 ₽, корпоративный сайт — от 250 000 ₽, интернет-магазин — от 450 000 ₽, мобильное приложение — от 350 000 ₽. Точную смету фиксируем в договоре после бесплатной консультации и анализа задачи.<div class="faq-tags"><span class="faq-tag">от 120 000 ₽</span><span class="faq-tag">фикс. смета</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">07</span><span class="faq-title">Работаете ли с готовыми сайтами или только создаёте новые?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Мы делаем и то, и другое. Проводим аудит существующего сайта, исправляем ошибки, оптимизируем скорость, переделываем дизайн и структуру. Если сайт на тяжёлой CMS — рекомендуем миграцию на чистый код: это окупается за 6–12 месяцев за счёт роста конверсии и позиций.<div class="faq-tags"><span class="faq-tag">аудит</span><span class="faq-tag">доработка</span><span class="faq-tag">миграция</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">08</span><span class="faq-title">Как начать работу с ALBE DIGITAL?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Оставьте заявку через сайт или напишите в Telegram @albe_web. Проведём бесплатную консультацию, оценим проект и подготовим коммерческое предложение с фиксированной стоимостью.<div class="faq-tags"><span class="faq-tag">бесплатная консультация</span><span class="faq-tag">telegram</span></div></div></div></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===== CTA ===== -->
-  <section id="cta" class="section" data-wm="08">
+  <section id="cta" class="section" data-wm="09">
     <div class="container">
       <div class="cta-block">
         <div class="cta-text">
@@ -511,10 +488,12 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
     </div>
   </footer>
 </noscript>
+
+<script src="/js/header-loader.js" defer></script>
 <script src="/js/footer-loader.js" defer></script>
 
 <!-- ============================================================
-     JSON-LD: Organization, AboutPage, BreadcrumbList, FAQPage
+     JSON-LD: Organization, AboutPage, WebSite, BreadcrumbList, FAQPage
      ============================================================ -->
 <script type="application/ld+json">
 {
@@ -588,15 +567,17 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
     {"@type":"Question","name":"С какими технологиями вы работаете?","acceptedAnswer":{"@type":"Answer","text":"Frontend: React, Next.js, Vue, TypeScript. Backend: Node.js, Nest.js, Python, Django, Laravel, PostgreSQL. DevOps: Docker, Kubernetes, Yandex Cloud. AI: PyTorch, LLM, RAG, Computer Vision."}},
     {"@type":"Question","name":"Даёте ли гарантию на SEO-продвижение?","acceptedAnswer":{"@type":"Answer","text":"Да. Мы фиксируем KPI в договоре: целевые позиции, рост трафика, показатели конверсии. Ежемесячно присылаем прозрачные отчёты."}},
     {"@type":"Question","name":"Работаете ли с крупным бизнесом и корпорациями?","acceptedAnswer":{"@type":"Answer","text":"Да, среди наших клиентов и партнёров — Сбер, Т-Банк, VK, крупные автодилеры и федеральные застройщики. Работаем по NDA и стандартам корпоративного документооборота."}},
+    {"@type":"Question","name":"Сколько стоит разработка сайта под ключ?","acceptedAnswer":{"@type":"Answer","text":"Стоимость зависит от объёма и сложности. Лендинг — от 120 000 ₽, корпоративный сайт — от 250 000 ₽, интернет-магазин — от 450 000 ₽, мобильное приложение — от 350 000 ₽. Точную смету фиксируем в договоре после бесплатной консультации и анализа задачи."}},
+    {"@type":"Question","name":"Работаете ли с готовыми сайтами или только создаёте новые?","acceptedAnswer":{"@type":"Answer","text":"Мы делаем и то, и другое. Проводим аудит существующего сайта, исправляем ошибки, оптимизируем скорость, переделываем дизайн и структуру. Если сайт на тяжёлой CMS — рекомендуем миграцию на чистый код: это окупается за 6–12 месяцев за счёт роста конверсии и позиций."}},
     {"@type":"Question","name":"Как начать работу с ALBE DIGITAL?","acceptedAnswer":{"@type":"Answer","text":"Оставьте заявку через сайт или напишите в Telegram @albe_web. Проведём бесплатную консультацию, оценим проект и подготовим коммерческое предложение с фиксированной стоимостью."}}
   ]
 }
 </script>
 
-<!-- ============================================================
-     Фоновый "падающий код" — скрипт идентичен главной странице
-     ============================================================ -->
 <script>
+/* ============================================================
+   Фоновый "падающий код" — как на главной
+   ============================================================ */
 (function(){
   var c=document.getElementById('siteCanvas');if(!c)return;
   var ctx=c.getContext('2d',{alpha:true}),
@@ -633,14 +614,9 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
   setInterval(drw,80);
 })();
 
-/* Header scroll */
-(function(){
-  var h=document.getElementById('siteHeader');if(!h)return;
-  function s(){if(window.scrollY>30)h.classList.add('scrolled');else h.classList.remove('scrolled')}
-  window.addEventListener('scroll',s,{passive:true});s();
-})();
-
-/* FAQ accordion */
+/* ============================================================
+   FAQ accordion
+   ============================================================ */
 (function(){
   document.querySelectorAll('.faq-item').forEach(function(it){
     var l=it.querySelector('.faq-lid'),i=it.querySelector('.faq-inside');
@@ -657,7 +633,9 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
   });
 })();
 
-/* Reveal on scroll */
+/* ============================================================
+   Reveal on scroll
+   ============================================================ */
 (function(){
   if(!window.matchMedia||!('IntersectionObserver' in window))return;
   if(!window.matchMedia('(min-width:901px)').matches)return;
