@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <title>SEO-продвижение сайтов под ключ с гарантией KPI | ALBE DIGITAL — СПб</title>
-<meta name="description" content="Комплексное SEO-продвижение сайтов под ключ в любой нише, даже самой конкурентной. Технический аудит, семантика, контент, ссылки, AI-SEO. Выводим в ТОП-10 Яндекса и Google с гарантией KPI в договоре. 150+ проектов, 7+ лет, кейсы с цифрами.">
-<meta name="keywords" content="seo продвижение сайтов, seo продвижение под ключ, seo оптимизация, продвижение в яндексе, продвижение в google, seo с гарантией kpi, раскрутка сайта, вывод в топ-10, комплексное seo, seo аудит, технический seo аудит, семантическое ядро, ссылочное продвижение, поведенческие факторы, seo для интернет-магазина, seo для медицины, seo для юристов, seo для b2b, локальное seo, ai-seo, geo, aeo, e-e-a-t, albe digital">
+<meta name="description" content="Комплексное SEO-продвижение сайтов под ключ в любой нише, даже самой конкурентной. Технический аудит, семантика, контент, ссылки, AI-SEO, AI-агенты. Выводим в ТОП-10 Яндекса за 1 месяц, нейросети начинают рекомендовать сайт за 2 месяца. Гарантия KPI в договоре. 150+ проектов.">
+<meta name="keywords" content="seo продвижение сайтов, seo продвижение под ключ, seo оптимизация, продвижение в яндексе, продвижение в google, seo с гарантией kpi, вывод в топ-10 за месяц, рекомендации нейросетей, ai агенты, ai-seo, geo, aeo, семантическое ядро, технический seo аудит, seo для интернет-магазина, seo для медицины, seo для b2b, albe digital">
 <meta name="author" content="ALBE DIGITAL">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#14171C">
@@ -14,12 +14,13 @@
 <link rel="preload" href="/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/zen-dots.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ALBE DIGITAL">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="SEO-продвижение сайтов под ключ с гарантией KPI | ALBE DIGITAL">
-<meta property="og:description" content="Комплексное SEO-продвижение в любой нише, даже конкурентной. ТОП-10 Яндекса и Google, KPI в договоре, кейсы с цифрами. 150+ проектов.">
+<meta property="og:description" content="ТОП-10 Яндекса за 1 месяц в конкурентных нишах. Рекомендации нейросетей через 2 месяца. AI-агенты, GEO/AEO, KPI в договоре. 150+ проектов.">
 <meta property="og:url" content="https://albe.su/seo-prodvizhenie.html">
 <meta property="og:image" content="https://albe.su/images/og-image.jpg">
 <meta property="og:image:secure_url" content="https://albe.su/images/og-image.jpg">
@@ -31,7 +32,7 @@
 <meta name="twitter:site" content="@albe_web">
 <meta name="twitter:creator" content="@albe_web">
 <meta name="twitter:title" content="SEO-продвижение сайтов под ключ — ALBE DIGITAL">
-<meta name="twitter:description" content="SEO в любой нише с гарантией KPI. ТОП-10 Яндекса и Google. 150+ проектов, 7+ лет.">
+<meta name="twitter:description" content="ТОП-10 Яндекса за 1 месяц, рекомендации нейросетей за 2 месяца. AI-агенты, GEO/AEO, KPI в договоре. 150+ проектов, 7+ лет.">
 <meta name="twitter:url" content="https://albe.su/seo-prodvizhenie.html">
 <meta name="twitter:image" content="https://albe.su/images/og-image.jpg">
 
@@ -59,6 +60,9 @@ body{font-family:var(--ff-geist),'Inter',system-ui,-apple-system,sans-serif;back
 a{color:inherit;text-decoration:none;transition:color var(--tr-fast)}a:hover{color:var(--gold)}
 img{max-width:100%;display:block}button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}ul{list-style:none}
 
+@media(max-width:900px){:root{--pad:18px}}
+@media(max-width:640px){:root{--pad:12px}}
+
 .site-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.65;display:block}
 main{position:relative;z-index:1}
 .container{width:100%;max-width:100%;padding-left:var(--pad);padding-right:var(--pad);margin:0 auto;position:relative;z-index:1}
@@ -66,26 +70,6 @@ h1{font-family:var(--ff-geist);font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.
 h2{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:500;color:#fff;line-height:1.15;letter-spacing:-.02em}
 h3{font-size:1.15rem;font-weight:500;line-height:1.35;color:#fff}
 p{line-height:1.7;color:var(--muted)}
-
-.site-header{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(20,23,28,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:var(--brd);transition:background .35s ease}
-.header-inner{width:100%;padding-left:var(--pad);padding-right:var(--pad);height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{display:inline-flex;align-items:center;font-family:var(--ff-geist);font-size:1.35rem;font-weight:500;letter-spacing:.06em;color:#fff;white-space:nowrap;line-height:1}
-.logo span.accent{color:var(--gold);margin-left:.35em}
-.main-nav{display:flex;align-items:center;gap:28px}
-.main-nav a{font-size:.9rem;color:var(--muted);font-weight:400;position:relative;padding:4px 0}
-.main-nav a:hover{color:#fff}
-.main-nav a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .3s ease}
-.main-nav a:hover::after{width:100%}
-.main-nav a.active{color:#fff}
-.main-nav a.active::after{width:100%;background:var(--gold)}
-.nav-cta{padding:10px 20px;background:var(--gold);color:#12151A;font-family:inherit;font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:all var(--tr-fast);white-space:nowrap;border:none;cursor:pointer;line-height:1;border-radius:0}
-.nav-cta:hover{background:var(--gold-2);transform:translateY(-1px);box-shadow:0 8px 24px var(--gold-35);color:#12151A}
-.burger{display:none;width:44px;height:44px;border-radius:var(--radius-round);border:var(--brd);align-items:center;justify-content:center;color:var(--gold);background:var(--w-02);transition:all var(--tr-fast)}
-.burger span{display:block;width:18px;height:2px;background:currentColor;position:relative}
-.burger span::before,.burger span::after{content:'';position:absolute;left:0;width:18px;height:2px;background:currentColor;transition:transform .3s ease,top .3s ease}
-.burger span::before{top:-6px}.burger span::after{top:6px}
-@media(max-width:900px){.main-nav{display:none}.burger{display:flex}.logo{font-size:1.15rem}:root{--pad:18px}}
-@media(max-width:640px){:root{--pad:12px}}
 
 .section{position:relative;overflow:hidden;padding:var(--sec-y) 0;isolation:isolate;--sec-a:245,183,0;background:rgba(18,21,26,.7)}
 .section::before{content:attr(data-wm);position:absolute;top:-.12em;right:var(--pad);font-family:var(--ff-geist);font-size:clamp(7rem,16vw,16rem);font-weight:500;line-height:.8;letter-spacing:-.05em;color:rgba(var(--sec-a),.045);-webkit-text-stroke:1px rgba(var(--sec-a),.07);z-index:0;pointer-events:none;user-select:none}
@@ -96,6 +80,7 @@ p{line-height:1.7;color:var(--muted)}
 #approach{--sec-a:245,183,0}
 #services{--sec-a:16,185,129}
 #methodology{--sec-a:6,182,212}
+#ai-boost{--sec-a:139,92,246}
 #values{--sec-a:139,92,246}
 #competences{--sec-a:16,185,129}
 #why{--sec-a:245,183,0}
@@ -116,15 +101,17 @@ p{line-height:1.7;color:var(--muted)}
 .hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
 .hero-about h1{font-family:var(--ff-geist);font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:26px;max-width:960px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
 .hero-about h1 .grad{background:linear-gradient(135deg,var(--gold) 0%,#FFE07A 55%,var(--gold-2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 40px rgba(245,183,0,.35))}
-.hero-about .lead{font-size:clamp(1rem,1.5vw,1.18rem);color:var(--muted);max-width:780px;line-height:1.7;margin-bottom:36px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero-about .lead{font-size:clamp(1rem,1.5vw,1.18rem);color:var(--muted);max-width:800px;line-height:1.75;margin-bottom:36px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
 .hero-tag{position:relative;display:inline-block;padding:11px 18px;font-size:.84rem;font-weight:500;letter-spacing:.02em;color:var(--gold);border:1px solid rgba(245,183,0,.35);background:rgba(20,23,28,.6);backdrop-filter:blur(6px);transition:all var(--tr-fast)}
 .hero-tag:nth-child(2){color:var(--green);border-color:rgba(16,185,129,.35)}
 .hero-tag:nth-child(3){color:var(--cyan);border-color:rgba(6,182,212,.35)}
 .hero-tag:nth-child(4){color:var(--purple);border-color:rgba(139,92,246,.35)}
 .hero-tag:nth-child(5){color:var(--gold);border-color:rgba(245,183,0,.35)}
+.hero-tag:nth-child(6){color:var(--green);border-color:rgba(16,185,129,.35)}
+.hero-tag:nth-child(7){color:var(--cyan);border-color:rgba(6,182,212,.35)}
 .hero-tag:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,183,0,.2);background:rgba(20,23,28,.85)}
-.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;max-width:820px;border:1px solid rgba(245,183,0,.2);border-radius:var(--radius-sm);overflow:hidden;background:rgba(245,183,0,.08);backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;max-width:860px;border:1px solid rgba(245,183,0,.2);border-radius:var(--radius-sm);overflow:hidden;background:rgba(245,183,0,.08);backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .stat-item{background:rgba(18,21,26,.88);padding:22px 16px;text-align:center;transition:background .3s ease}
 .stat-item:hover{background:rgba(245,183,0,.06)}
 .stat-number{font-family:var(--ff-geist);font-weight:500;font-size:clamp(1.3rem,2vw,1.8rem);margin-bottom:4px;letter-spacing:.02em;line-height:1.1}
@@ -181,6 +168,27 @@ p{line-height:1.7;color:var(--muted)}
 .step-card h3{margin-bottom:10px;font-size:1.08rem}
 .step-card p{font-size:.9rem;color:var(--muted);line-height:1.65}
 
+/* AI-boost section */
+.ai-boost-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.ai-boost-text{max-width:760px}
+.ai-boost-text p{font-size:1rem;line-height:1.78;color:var(--muted);margin-bottom:18px}
+.ai-boost-text strong{color:var(--gold);font-weight:500}
+.ai-boost-steps{display:grid;gap:10px;margin:22px 0 0}
+.ai-step{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;background:var(--card-bg);border:var(--brd);border-left:2px solid rgb(var(--sec-a))}
+.ai-step-num{font-family:var(--ff-geist);font-size:.68rem;font-weight:500;letter-spacing:.24em;color:rgb(var(--sec-a));flex-shrink:0;padding-top:2px}
+.ai-step h4{font-size:.98rem;margin:0 0 4px;color:#fff;font-weight:500}
+.ai-step p{font-size:.86rem;color:var(--muted);line-height:1.6;margin:0}
+.ai-case{position:relative;padding:28px;background:linear-gradient(180deg,rgba(245,183,0,.07),var(--card-bg));border:1px solid rgba(245,183,0,.35);border-top:3px solid var(--gold)}
+.ai-case::after{content:'КЕЙС';position:absolute;top:12px;right:16px;font-family:var(--ff-geist);font-size:.6rem;font-weight:500;letter-spacing:.2em;color:var(--gold);opacity:.7}
+.ai-case h3{font-size:1.15rem;margin-bottom:6px;letter-spacing:-.01em}
+.ai-case .ai-case-url{font-family:'Courier New',monospace;font-size:.82rem;color:rgb(var(--sec-a));margin-bottom:14px;display:inline-block;border-bottom:1px dashed rgba(245,183,0,.4);padding-bottom:2px}
+.ai-case-url:hover{color:var(--gold-2)}
+.ai-case p{font-size:.9rem;color:var(--muted);line-height:1.65;margin-bottom:16px}
+.ai-case-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:16px;border-top:var(--brd)}
+.ai-case-metric{padding:10px 12px;background:rgba(18,21,26,.55);border:1px solid var(--w-07)}
+.ai-case-metric-val{font-family:var(--ff-geist);font-weight:500;font-size:1.15rem;color:rgb(var(--sec-a));line-height:1.1;margin-bottom:3px;text-shadow:0 0 14px rgba(var(--sec-a),.4)}
+.ai-case-metric-lbl{font-size:.66rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+
 .seo-cases-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .seo-case-card{padding:28px;background:var(--card-bg);border:var(--brd);border-top:2px solid rgb(var(--sec-a));transition:all var(--tr-slow);position:relative}
 .seo-case-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.5);border-color:rgba(var(--sec-a),.45)}
@@ -188,6 +196,8 @@ p{line-height:1.7;color:var(--muted)}
 .seo-case-head h3{font-size:1.1rem;letter-spacing:-.01em}
 .seo-case-tag{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--sec-a));font-weight:500;padding:5px 10px;border:1px solid rgba(var(--sec-a),.3);background:rgba(var(--sec-a),.06);white-space:nowrap;flex-shrink:0}
 .seo-case-card p{font-size:.9rem;color:var(--muted);line-height:1.6;margin-bottom:4px}
+.seo-case-card .seo-case-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--sec-a));border-bottom:1px solid rgba(var(--sec-a),.35);padding-bottom:2px}
+.seo-case-card .seo-case-link:hover{color:var(--gold-2);border-color:var(--gold-2)}
 .seo-case-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;padding-top:18px;border-top:var(--brd)}
 .seo-case-metric-val{font-family:var(--ff-geist);font-weight:500;font-size:1.2rem;color:rgb(var(--sec-a));line-height:1.1;margin-bottom:3px;text-shadow:0 0 16px rgba(var(--sec-a),.4)}
 .seo-case-metric-lbl{font-size:.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
@@ -245,6 +255,9 @@ p{line-height:1.7;color:var(--muted)}
 .cta-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:16px 32px;background:var(--gold);color:#12151A;font-family:inherit;font-weight:500;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;transition:all var(--tr-mid);white-space:nowrap;border:none;cursor:pointer}
 .cta-btn:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 12px 34px rgba(245,183,0,.45);color:#12151A}
 
+@media(max-width:1100px){
+  .ai-boost-grid{grid-template-columns:1fr}
+}
 @media(max-width:900px){
   .values-grid,.why-grid{grid-template-columns:1fr 1fr}
   .competences-grid{grid-template-columns:1fr 1fr}
@@ -269,6 +282,7 @@ p{line-height:1.7;color:var(--muted)}
   .value-card,.why-card,.competence-card,.seo-case-card,.pricing-card{padding:20px}
   .section-header h2{font-size:1.25rem}
   .hero-tag{padding:9px 14px;font-size:.8rem}
+  .ai-case-metrics{grid-template-columns:1fr}
 }
 
 body.reveal-init .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.22,.7,.3,1),transform .9s cubic-bezier(.22,.7,.3,1)}
@@ -284,21 +298,8 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
 
 <canvas id="siteCanvas" class="site-canvas" aria-hidden="true"></canvas>
 
-<header class="site-header" id="siteHeader">
-  <div class="header-inner">
-    <a href="/" class="logo" aria-label="ALBE DIGITAL — на главную">ALBE<span class="accent">DIGITAL</span></a>
-    <nav class="main-nav" aria-label="Основная навигация">
-      <a href="/#cases">Кейсы</a>
-      <a href="/#services">Услуги</a>
-      <a href="/#lna">ЛНА</a>
-      <a href="/#process">Процесс</a>
-      <a href="/seo-prodvizhenie.html" class="active" aria-current="page">SEO-продвижение</a>
-      <a href="/#blog">Блог</a>
-      <a href="/#calculator">Калькулятор</a>
-      <a href="/#contacts">Контакты</a>
-    </nav>
-  </div>
-</header>
+<!-- ===== ШАПКА ПОДКЛЮЧАЕТСЯ ИЗ /header.html ===== -->
+<div id="header-placeholder"></div>
 
 <main>
 
@@ -306,19 +307,21 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
   <section class="hero-about">
     <div class="container" style="padding-left:0;padding-right:0">
       <div class="hero-eyebrow">SEO-продвижение сайтов</div>
-      <h1>SEO-продвижение сайтов под ключ с <span class="grad">гарантией KPI</span> — в любой нише, даже самой конкурентной</h1>
-      <p class="lead">ALBE DIGITAL — SEO-агентство полного цикла. Берём сайты в высококонкурентных нишах — e-commerce, медицина, юриспруденция, финансы, B2B, недвижимость — и выводим в ТОП-10 Яндекса и Google. Фиксируем KPI в договоре, отчитываемся за трафик, позиции и конверсию, а не за «работы».</p>
+      <h1>SEO-продвижение под ключ с <span class="grad">гарантией KPI</span> — ТОП-10 Яндекса за 1 месяц в любой конкурентной нише</h1>
+      <p class="lead">ALBE DIGITAL — SEO-агентство полного цикла. Выводим сайты в ТОП-10 Яндекса <strong style="color:var(--gold)">за 1 месяц</strong> даже в высококонкурентных нишах — e-commerce, медицина, юристы, финансы, B2B, недвижимость. Через <strong style="color:var(--gold)">2 месяца</strong> нейросети — ChatGPT, Perplexity, Claude, Google AI Overviews — начинают рекомендовать ваш сайт в ответах. Фиксируем KPI в договоре: позиции, трафик, конверсию, AI-цитирования.</p>
       <div class="hero-tags">
-        <span class="hero-tag">Комплексное SEO</span>
-        <span class="hero-tag">ТОП-10 Яндекса и Google</span>
-        <span class="hero-tag">Гарантия KPI в договоре</span>
+        <span class="hero-tag">ТОП-10 Яндекса за 1 месяц</span>
+        <span class="hero-tag">Рекомендации нейросетей за 2 месяца</span>
+        <span class="hero-tag">SEO-оптимизация</span>
+        <span class="hero-tag">AI-агенты</span>
         <span class="hero-tag">AI-SEO · GEO · AEO</span>
         <span class="hero-tag">YMYL-ниши</span>
+        <span class="hero-tag">Гарантия KPI в договоре</span>
       </div>
       <div class="hero-stats">
-        <div class="stat-item"><div class="stat-number">7+</div><div class="stat-label">лет в SEO</div></div>
+        <div class="stat-item"><div class="stat-number">1 мес</div><div class="stat-label">до ТОП-10 Яндекса</div></div>
+        <div class="stat-item"><div class="stat-number">2 мес</div><div class="stat-label">до рекомендаций AI</div></div>
         <div class="stat-item"><div class="stat-number">150+</div><div class="stat-label">SEO-проектов</div></div>
-        <div class="stat-item"><div class="stat-number">×3</div><div class="stat-label">средний рост трафика</div></div>
         <div class="stat-item"><div class="stat-number">98%</div><div class="stat-label">выполненных KPI</div></div>
       </div>
     </div>
@@ -333,12 +336,13 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
       <div class="mission-copy">
         <p>Мы не продаём «ссылки» или «оптимизацию метатегов». Мы решаем <strong>бизнес-задачу</strong>: увеличить целевой трафик из поиска, снизить стоимость лида и вывести сайт в ТОП по коммерческим запросам в вашей нише — даже если там работают гиганты с многомиллионными бюджетами.</p>
         <p>SEO в 2026 году — это не набор технических работ, а <strong>система</strong>: техническая оптимизация + семантика + контент с E-E-A-T + работа с поведенческими факторами + внешние сигналы + оптимизация под AI-ответы (GEO/AEO). Мы комбинируем эти рычаги и снимаем метрики на каждом этапе.</p>
-        <p>Каждый проект стартует с <strong>аудита и постановки KPI</strong>: рост трафика, вывод ключевых запросов в ТОП-10, снижение CPA. KPI фиксируются в договоре. Ежемесячно вы видите отчёт по Яндекс.Метрике, Search Console, позициям и выручке — если сайт уже приносит продажи.</p>
+        <p>Каждый проект стартует с <strong>аудита и постановки KPI</strong>: рост трафика, вывод ключевых запросов в ТОП-10, снижение CPA, цитирования в AI-ответах. KPI фиксируются в договоре. Ежемесячно вы видите отчёт по Яндекс.Метрике, Search Console, позициям, выручке и AI-referral traffic.</p>
+        <p><strong>Ускоренный вывод в ТОП-10 за 1 месяц.</strong> В высококонкурентных нишах мы используем связку: техническое «оздоровление» + перераспределение краулингового бюджета + быстрые поведенческие сигналы через CTR-оптимизацию сниппетов + локальные и AI-факторы. Это позволяет вывести коммерческие кластеры в ТОП-10 Яндекса за 4–6 недель — без «серых» методик и накруток. За 2–4 месяца добавляем рекомендации нейросетей: ChatGPT, Perplexity и Google AI Overviews начинают цитировать сайт в ответах на профильные запросы.</p>
       </div>
     </div>
   </section>
 
-  <!-- 02 — ЧТО ВХОДИТ В SEO -->
+  <!-- 02 — УСЛУГИ -->
   <section id="services" class="section" data-wm="02">
     <div class="container">
       <div class="section-header">
@@ -348,9 +352,11 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
         <div class="value-card"><span class="value-num">01 / АУДИТ</span><h3>Технический SEO-аудит</h3><p>Скорость, Core Web Vitals, краулинговый бюджет, индексация, дубли, ошибки 4xx/5xx, микроразметка, robots.txt и sitemap. Устраняем всё, что мешает росту.</p></div>
         <div class="value-card"><span class="value-num">02 / СЕМАНТИКА</span><h3>Семантическое ядро</h3><p>Собираем 1000+ запросов, кластеризуем по интенту, отделяем коммерческие от информационных. Строим структуру под каждый кластер — с антиканнибализацией.</p></div>
         <div class="value-card"><span class="value-num">03 / ON-PAGE</span><h3>On-page оптимизация</h3><p>Title, Description, H1–H6, ЧПУ, alt, перелинковка, Schema.org, Open Graph. Оптимизируем под Яндекс и Google — с учётом их разных алгоритмов.</p></div>
-        <div class="value-card"><span class="value-num">04 / КОНТЕНТ</span><h3>Контент-маркетинг</h3><p>Блог, статьи, лендинги с E-E-A-T. Экспертный контент под каждый кластер — с фактами, кейсами, авторством. Формируем топикальное покрытие.</p></div>
-        <div class="value-card"><span class="value-num">05 / ССЫЛКИ</span><h3>Ссылочное продвижение</h3><p>Крауд, гостевые посты, PR-размещения в СМИ. Белые и серые методики без риска санкций. Работаем с трастовыми донорами вашей тематики.</p></div>
-        <div class="value-card"><span class="value-num">06 / АНАЛИТИКА</span><h3>Аналитика и отчётность</h3><p>Яндекс.Метрика, GA4, Search Console, Topvisor, Serpstat. Дашборды с трафиком, позициями, конверсией и ROI. Отчёт — ежемесячно, с планом на следующий.</p></div>
+        <div class="value-card"><span class="value-num">04 / ОПТИМИЗАЦИЯ</span><h3>SEO-оптимизация сайта</h3><p>Приводим сайт к требованиям поисковиков: скорость, мобильная версия, структура URL, микроразметка, техническая доступность. Отдельная услуга — если нужен «ремонт» существующего сайта без продвижения.</p></div>
+        <div class="value-card"><span class="value-num">05 / КОНТЕНТ</span><h3>Контент-маркетинг</h3><p>Блог, статьи, лендинги с E-E-A-T. Экспертный контент под каждый кластер — с фактами, кейсами, авторством. Формируем топикальное покрытие.</p></div>
+        <div class="value-card"><span class="value-num">06 / ССЫЛКИ</span><h3>Ссылочное продвижение</h3><p>Крауд, гостевые посты, PR-размещения в СМИ. Белые и серые методики без риска санкций. Работаем с трастовыми донорами вашей тематики.</p></div>
+        <div class="value-card"><span class="value-num">07 / AI-АГЕНТЫ</span><h3>AI-агенты и ассистенты</h3><p>Чат-боты на базе LLM для поддержки и продаж, рекомендательные системы, AI-ассистенты по базе знаний. Увеличивают конверсию и снимают нагрузку с отдела продаж.</p></div>
+        <div class="value-card"><span class="value-num">08 / АНАЛИТИКА</span><h3>Аналитика и отчётность</h3><p>Яндекс.Метрика, GA4, Search Console, Topvisor, Serpstat + AI-referral. Дашборды с трафиком, позициями, конверсией и ROI. Отчёт — ежемесячно, с планом на следующий.</p></div>
       </div>
     </div>
   </section>
@@ -359,41 +365,101 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
   <section id="methodology" class="section" data-wm="03">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="03 — МЕТОДОЛОГИЯ">Как выводим в ТОП в конкурентных нишах</h2>
+        <h2 data-num="03 — МЕТОДОЛОГИЯ">Как выводим в ТОП-10 за 1 месяц</h2>
       </div>
       <div class="why-grid">
         <div class="why-card"><span class="why-num">01</span><h3>Технический фундамент</h3><p>Пока конкуренты «покупают ссылки», мы сначала чиним техничку: скорость, краулинг, индексацию. Без этого любые вложения в SEO уходят в песок.</p></div>
-        <div class="why-card"><span class="why-num">02</span><h3>Поведенческие факторы</h3><p>Для Яндекса поведение — критично. Работаем с CTR сниппетов, глубиной, временем на сайте, ПФ через юзабилити и контент — без накрутки.</p></div>
+        <div class="why-card"><span class="why-num">02</span><h3>Поведенческие сигналы</h3><p>Для Яндекса поведение — критично. Работаем с CTR сниппетов, глубиной, временем на сайте, ПФ через юзабилити и контент — без накрутки.</p></div>
         <div class="why-card"><span class="why-num">03</span><h3>E-E-A-T и экспертность</h3><p>Для YMYL (медицина, финансы, юристы) — критично. Авторство, ссылки на источники, эксперт-ревью, реальные кейсы. Google и Яндекс это учитывают.</p></div>
         <div class="why-card"><span class="why-num">04</span><h3>Антиканнибализация</h3><p>Следим, чтобы страницы не конкурировали между собой. Кластеризация по интенту, правильная перелинковка, уникальные посадочные под каждый запрос.</p></div>
-        <div class="why-card"><span class="why-num">05</span><h3>AI-SEO · GEO · AEO</h3><p>Оптимизируем под ответы ChatGPT, Perplexity, Claude и Google AI Overviews. Schema.org, чёткие FAQ-блоки, цитируемость — новый канал трафика.</p></div>
+        <div class="why-card"><span class="why-num">05</span><h3>AI-SEO · GEO · AEO + AI-агенты</h3><p>Оптимизируем под ChatGPT, Perplexity, Claude и Google AI Overviews. Schema.org, FAQ-блоки, llms.txt, факты с источниками. Параллельно внедряем AI-агентов на сайте — они повышают конверсию и удержание.</p></div>
         <div class="why-card"><span class="why-num">06</span><h3>Ссылки и траст</h3><p>Работаем с качеством доноров, а не количеством. Тематические площадки, СМИ, крауд — без риска попасть под фильтр Минциус и Google Spam Update.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 04 — ЦЕННОСТИ -->
-  <section id="values" class="section" data-wm="04">
+  <!-- 04 — AI-BOOST -->
+  <section id="ai-boost" class="section" data-wm="04">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="04 — ЦЕННОСТИ">Наши принципы в SEO</h2>
+        <h2 data-num="04 — AI-РЕКОМЕНДАЦИИ">Как нейросети начинают рекомендовать ваш сайт</h2>
+      </div>
+      <div class="ai-boost-grid">
+        <div class="ai-boost-text">
+          <p>Люди всё чаще ищут не в Google и Яндексе, а в <strong>ChatGPT, Perplexity, Claude и Google AI Overviews</strong>. По данным Gartner, к 2026 году объём традиционного поиска сократится на 25% — пользователи уходят в AI-ассистентов. Это значит: бизнесу нужно, чтобы нейросети <strong>советовали ваш сайт в ответах</strong>. Иначе вас просто нет в этом новом канале.</p>
+          <p>Мы делаем так, чтобы AI-ассистенты начали рекомендовать ваш сайт <strong>через 2 месяца</strong> после старта работ. Вот как это работает:</p>
+          <div class="ai-boost-steps">
+            <div class="ai-step">
+              <div class="ai-step-num">01</div>
+              <div><h4>Пишем понятно для нейросетей</h4><p>Короткие ответы на вопросы, чёткие заголовки, списки. Нейросеть легко находит нужное и берёт это в ответ.</p></div>
+            </div>
+            <div class="ai-step">
+              <div class="ai-step-num">02</div>
+              <div><h4>Разметка и llms.txt</h4><p>Специальный код на сайте и файл <code>llms.txt</code> — понятные подсказки для AI-ботов: что можно брать и как.</p></div>
+            </div>
+            <div class="ai-step">
+              <div class="ai-step-num">03</div>
+              <div><h4>Факты и цифры</h4><p>Нейросети любят конкретику. Добавляем проверяемые данные и ссылки на источники — сайт становится авторитетным.</p></div>
+            </div>
+            <div class="ai-step">
+              <div class="ai-step-num">04</div>
+              <div><h4>Автор и дата</h4><p>Указываем реального автора и дату публикации. AI-модели больше доверяют сайтам с явным авторством.</p></div>
+            </div>
+            <div class="ai-step">
+              <div class="ai-step-num">05</div>
+              <div><h4>Следим за результатом</h4><p>Смотрим, где и как нейросети упоминают ваш сайт, сколько людей приходит из ChatGPT и Perplexity. Каждый месяц — отчёт.</p></div>
+            </div>
+          </div>
+        </div>
+        <aside class="ai-case">
+          <h3>Кейс: BALM — сайт музыканта</h3>
+          <a href="https://balm-music.ru/" class="ai-case-url" target="_blank" rel="noopener">balm-music.ru ↗</a>
+          <p>Сделали сайт для музыканта. Люди часто ищут фоновую музыку через ChatGPT и другие нейросети — и мы настроили сайт так, чтобы нейросети начали его советовать. Через месяц сайт вышел в ТОП-10 Яндекса по основным запросам. Ещё через месяц ChatGPT и другие AI-ассистенты начали рекомендовать сайт в ответах на запросы про фоновую музыку.</p>
+          <div class="ai-case-metrics">
+            <div class="ai-case-metric">
+              <div class="ai-case-metric-val">1 мес</div>
+              <div class="ai-case-metric-lbl">до ТОП-10 Яндекса</div>
+            </div>
+            <div class="ai-case-metric">
+              <div class="ai-case-metric-val">2 мес</div>
+              <div class="ai-case-metric-lbl">до рекомендаций AI</div>
+            </div>
+            <div class="ai-case-metric">
+              <div class="ai-case-metric-val">+450%</div>
+              <div class="ai-case-metric-lbl">органический трафик</div>
+            </div>
+            <div class="ai-case-metric">
+              <div class="ai-case-metric-val">100K</div>
+              <div class="ai-case-metric-lbl">визитов за 3 мес</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — ЦЕННОСТИ -->
+  <section id="values" class="section" data-wm="05">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="05 — ЦЕННОСТИ">Наши принципы в SEO</h2>
       </div>
       <div class="values-grid">
-        <div class="value-card"><span class="value-num">01 / ПРОЗРАЧНОСТЬ</span><h3>Прозрачная отчётность</h3><p>Никаких «работ по договору» без цифр. Ежемесячно — трафик, позиции, конверсии, ROI. Видите каждую списанную единицу работ.</p></div>
-        <div class="value-card"><span class="value-num">02 / РЕЗУЛЬТАТ</span><h3>Фокус на KPI</h3><p>KPI зафиксированы в договоре: рост трафика, вывод ключевых запросов в ТОП-10, снижение CPA. Не выполнили — работаем бесплатно до результата.</p></div>
+        <div class="value-card"><span class="value-num">01 / ПРОЗРАЧНОСТЬ</span><h3>Прозрачная отчётность</h3><p>Никаких «работ по договору» без цифр. Ежемесячно — трафик, позиции, конверсии, AI-цитирования, ROI. Видите каждую списанную единицу работ.</p></div>
+        <div class="value-card"><span class="value-num">02 / РЕЗУЛЬТАТ</span><h3>Фокус на KPI</h3><p>KPI зафиксированы в договоре: ТОП-10 за 1 месяц, рост трафика, рекомендации нейросетей за 2 месяца, снижение CPA. Не выполнили — работаем бесплатно до результата.</p></div>
         <div class="value-card"><span class="value-num">03 / БЕЛОЕ SEO</span><h3>Белые методики</h3><p>Без накруток, ссылочных «пирамид» и дорвеев. Не рискуем вашим сайтом ради быстрого результата. Только устойчивые методики, которые работают годами.</p></div>
         <div class="value-card"><span class="value-num">04 / НИША</span><h3>Глубокое погружение</h3><p>Перед стартом изучаем нишу, конкурентов, ЦА. Для YMYL — работаем с профильными экспертами. Не берём проекты «вслепую».</p></div>
-        <div class="value-card"><span class="value-num">05 / СРОКИ</span><h3>Первые результаты — за 2–3 месяца</h3><p>Не обещаем ТОП-1 за неделю. Показываем динамику с первых недель: рост индексации, сниппетов, CTR. Полный выход на KPI — 4–8 месяцев.</p></div>
+        <div class="value-card"><span class="value-num">05 / СРОКИ</span><h3>ТОП-10 за 1 месяц, AI — за 2</h3><p>Первые результаты — рост индексации, сниппетов, CTR — за 1–2 недели. Коммерческие кластеры в ТОП-10 Яндекса — за 4–6 недель. Рекомендации нейросетей — за 2–4 месяца.</p></div>
         <div class="value-card"><span class="value-num">06 / ПОДДЕРЖКА</span><h3>Долгосрочное партнёрство</h3><p>SEO — не разовая работа. Большинство клиентов остаются с нами на 12–24+ месяцев. Поддерживаем и развиваем после выхода на KPI.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 05 — СТЕК -->
-  <section id="competences" class="section" data-wm="05">
+  <!-- 06 — ИНСТРУМЕНТЫ -->
+  <section id="competences" class="section" data-wm="06">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="05 — ИНСТРУМЕНТЫ">Технический стек и инструменты SEO</h2>
+        <h2 data-num="06 — ИНСТРУМЕНТЫ">Технический стек и инструменты SEO</h2>
       </div>
       <div class="competences-grid">
         <div class="competence-card">
@@ -423,13 +489,13 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
         <div class="competence-card">
           <h3>AI-SEO / GEO / AEO</h3><p>Ответы поисковиков</p>
           <div class="competence-tech-list">
-            <div class="tech-item">ChatGPT / GPTBot</div><div class="tech-item">Perplexity</div><div class="tech-item">Claude</div><div class="tech-item">Google AI Overviews</div>
+            <div class="tech-item">ChatGPT / GPTBot</div><div class="tech-item">Perplexity</div><div class="tech-item">Claude</div><div class="tech-item">Google AI Overviews</div><div class="tech-item">llms.txt</div>
           </div>
         </div>
         <div class="competence-card">
-          <h3>Ссылки и траст</h3><p>Внешние сигналы</p>
+          <h3>AI-агенты</h3><p>Автоматизация продаж</p>
           <div class="competence-tech-list">
-            <div class="tech-item">Ahrefs</div><div class="tech-item">Majestic</div><div class="tech-item">Linkpad</div><div class="tech-item">Collaborator</div>
+            <div class="tech-item">OpenAI / GPT</div><div class="tech-item">RAG</div><div class="tech-item">LangChain</div><div class="tech-item">Чат-боты</div><div class="tech-item">Голосовые ассистенты</div>
           </div>
         </div>
         <div class="competence-card">
@@ -448,28 +514,28 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
     </div>
   </section>
 
-  <!-- 06 — ПОЧЕМУ ВЫБИРАЮТ ДЛЯ SEO -->
-  <section id="why" class="section" data-wm="06">
+  <!-- 07 — ПРЕИМУЩЕСТВА -->
+  <section id="why" class="section" data-wm="07">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="06 — ПРЕИМУЩЕСТВА">Почему для SEO выбирают ALBE DIGITAL</h2>
+        <h2 data-num="07 — ПРЕИМУЩЕСТВА">Почему для SEO выбирают ALBE DIGITAL</h2>
       </div>
       <div class="why-grid">
         <div class="why-card"><span class="why-num">01</span><h3>Опыт в конкурентных нишах</h3><p>7+ лет и 150+ SEO-проектов. Работали в e-commerce, медицине, юр-услугах, финансах, B2B — там, где TOP-10 расписан между гигантами.</p></div>
-        <div class="why-card"><span class="why-num">02</span><h3>Гарантия KPI в договоре</h3><p>Не «постараемся», а зафиксированные в договоре метрики: рост трафика, позиции, снижение CPA. Не выполнили — работаем до результата.</p></div>
-        <div class="why-card"><span class="why-num">03</span><h3>Прозрачные отчёты</h3><p>Каждый месяц — детальный отчёт: трафик по кластерам, позиции, конверсии, ROI. Никаких «работ» без цифр и понятных KPI.</p></div>
-        <div class="why-card"><span class="why-num">04</span><h3>Полный спектр SEO</h3><p>Техническое, on-page, контент, ссылки, локальное SEO, AI-SEO, маркетплейсы. Закрываем всё, что влияет на позиции в 2026 году.</p></div>
+        <div class="why-card"><span class="why-num">02</span><h3>ТОП-10 Яндекса за 1 месяц</h3><p>В высококонкурентных нишах выводим коммерческие кластеры в ТОП-10 за 4–6 недель — за счёт технического «оздоровления», CTR-оптимизации и работы с поведенческими сигналами.</p></div>
+        <div class="why-card"><span class="why-num">03</span><h3>AI-рекомендации за 2 месяца</h3><p>Внедряем GEO/AEO: Schema.org, llms.txt, факты с источниками, FAQ-блоки. ChatGPT, Perplexity и Google AI Overviews начинают цитировать ваш сайт.</p></div>
+        <div class="why-card"><span class="why-num">04</span><h3>Прозрачные отчёты</h3><p>Каждый месяц — детальный отчёт: трафик по кластерам, позиции, конверсии, AI-цитирования, ROI. Никаких «работ» без цифр и понятных KPI.</p></div>
         <div class="why-card"><span class="why-num">05</span><h3>Работаем с YMYL</h3><p>Медицина, финансы, юристы — строгие ниши. Подключаем профильных экспертов, работаем с E-E-A-T, ссылками на первоисточники.</p></div>
         <div class="why-card"><span class="why-num">06</span><h3>Не сливаем бюджет</h3><p>Оптимизируем бюджет: фокус на кластеры с максимальным ROI, отказ от «мёртвых» работ. Средний срок выхода на KPI — 4–8 месяцев.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 07 — SEO ДЛЯ НИШ -->
-  <section id="industries" class="section" data-wm="07">
+  <!-- 08 — НИШИ -->
+  <section id="industries" class="section" data-wm="08">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="07 — НИШИ">SEO-продвижение в вашей нише</h2>
+        <h2 data-num="08 — НИШИ">SEO-продвижение в вашей нише</h2>
       </div>
       <p class="industries-intro">Каждая ниша — свои алгоритмы, свои конкуренты, свои точки роста. Мы не работаем «по шаблону»: для e-commerce — один набор рычагов, для медицины — другой, для B2B — третий. Ниже — ключевые направления. Вашей ниши нет? Напишите — оценим.</p>
       <div class="industries-wrap">
@@ -491,13 +557,26 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
     </div>
   </section>
 
-  <!-- 08 — КЕЙСЫ -->
-  <section id="cases" class="section" data-wm="08">
+  <!-- 09 — КЕЙСЫ -->
+  <section id="cases" class="section" data-wm="09">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="08 — КЕЙСЫ">SEO-кейсы и результаты</h2>
+        <h2 data-num="09 — КЕЙСЫ">SEO-кейсы и результаты</h2>
       </div>
       <div class="seo-cases-grid">
+        <article class="seo-case-card">
+          <div class="seo-case-head">
+            <h3>Music · сайт музыканта BALM</h3>
+            <span class="seo-case-tag">AI-boost</span>
+          </div>
+          <p>Сайт для музыканта. Настроили SEO и AI-оптимизацию — теперь сайт находят и через Яндекс, и через ChatGPT при поиске фоновой музыки.</p>
+          <a href="https://balm-music.ru/" class="seo-case-link" target="_blank" rel="noopener">balm-music.ru ↗</a>
+          <div class="seo-case-metrics">
+            <div><div class="seo-case-metric-val">1 мес</div><div class="seo-case-metric-lbl">ТОП-10 Яндекса</div></div>
+            <div><div class="seo-case-metric-val">2 мес</div><div class="seo-case-metric-lbl">AI-рекомендации</div></div>
+            <div><div class="seo-case-metric-val">+450%</div><div class="seo-case-metric-lbl">трафик</div></div>
+          </div>
+        </article>
         <article class="seo-case-card">
           <div class="seo-case-head">
             <h3>E-commerce · автозапчасти</h3>
@@ -550,28 +629,28 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
     </div>
   </section>
 
-  <!-- 09 — ПРОЦЕСС -->
-  <section id="process" class="section" data-wm="09">
+  <!-- 10 — ПРОЦЕСС -->
+  <section id="process" class="section" data-wm="10">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="09 — ПРОЦЕСС">Процесс SEO-продвижения</h2>
+        <h2 data-num="10 — ПРОЦЕСС">Процесс SEO-продвижения</h2>
       </div>
       <div class="steps-container">
         <div class="step-card"><div class="step-num">01</div><div><h3>Аудит и стратегия</h3><p>Технический аудит, анализ ниши и конкурентов, семантика, постановка KPI. Формируем дорожную карту на 3–6 месяцев вперёд.</p></div></div>
         <div class="step-card"><div class="step-num">02</div><div><h3>Техническая оптимизация</h3><p>Скорость, краулинг, индексация, дубли, микроразметка, sitemap, robots. Устраняем всё, что мешает поисковикам.</p></div></div>
         <div class="step-card"><div class="step-num">03</div><div><h3>On-page и контент</h3><p>Оптимизация метатегов, заголовков, структуры. Создаём посадочные под кластеры и экспертный контент с E-E-A-T.</p></div></div>
-        <div class="step-card"><div class="step-num">04</div><div><h3>Ссылки и внешние сигналы</h3><p>Крауд, гостевые посты, PR-размещения в СМИ. Работаем с качеством, а не количеством. Только безопасные методики.</p></div></div>
-        <div class="step-card"><div class="step-num">05</div><div><h3>Мониторинг и AI-SEO</h3><p>Позиции, трафик, конверсии, поведенческие. Оптимизация под ответы ChatGPT, Perplexity, Google AI Overviews.</p></div></div>
+        <div class="step-card"><div class="step-num">04</div><div><h3>Ссылки и AI-сигналы</h3><p>Крауд, гостевые посты, PR-размещения в СМИ + Schema.org, llms.txt, FAQ-блоки для нейросетей.</p></div></div>
+        <div class="step-card"><div class="step-num">05</div><div><h3>Мониторинг и AI-SEO</h3><p>Позиции, трафик, конверсии, поведенческие. Оптимизация под ответы ChatGPT, Perplexity, Google AI Overviews. Внедрение AI-агентов.</p></div></div>
         <div class="step-card"><div class="step-num">06</div><div><h3>Масштабирование</h3><p>Вышли на KPI — расширяем: новые регионы, языки, кластеры. Долгосрочное партнёрство, а не разовый проект.</p></div></div>
       </div>
     </div>
   </section>
 
-  <!-- 10 — СТОИМОСТЬ -->
-  <section id="pricing" class="section" data-wm="10">
+  <!-- 11 — СТОИМОСТЬ -->
+  <section id="pricing" class="section" data-wm="11">
     <div class="container">
       <div class="section-header">
-        <h2 data-num="10 — СТОИМОСТЬ">Стоимость SEO-продвижения</h2>
+        <h2 data-num="11 — СТОИМОСТЬ">Стоимость SEO-продвижения</h2>
       </div>
       <div class="pricing-grid">
         <div class="pricing-card">
@@ -585,7 +664,7 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
             <li>1–2 посадочные под кластеры</li>
             <li>2–4 крауд-ссылки</li>
             <li>Отчёт в Looker Studio</li>
-            <li>KPI: рост трафика +30–50% за 3 мес</li>
+            <li>KPI: ТОП-10 за 1–2 мес, трафик +30–50%</li>
           </ul>
           <a href="/#calculator" class="pricing-cta">Рассчитать →</a>
         </div>
@@ -599,8 +678,8 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
             <li>On-page + структура под кластеры</li>
             <li>5–8 посадочных + контент-план</li>
             <li>5–10 ссылок (крауд + гостевые)</li>
-            <li>Работа с ПФ и E-E-A-T</li>
-            <li>KPI в договоре: ТОП-10, трафик, CPA</li>
+            <li>Работа с ПФ, E-E-A-T, AI-SEO</li>
+            <li>KPI: ТОП-10 за 1 мес, AI-рекомендации за 2–3 мес</li>
           </ul>
           <a href="/#calculator" class="pricing-cta">Рассчитать →</a>
         </div>
@@ -611,7 +690,7 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
           <span class="pricing-period">/ месяц</span>
           <ul class="pricing-list">
             <li>Семантика 10 000+ запросов</li>
-            <li>Полный SEO-цикл + AI-SEO</li>
+            <li>Полный SEO-цикл + AI-SEO + AI-агенты</li>
             <li>E-commerce / YMYL / B2B специфика</li>
             <li>PR-ссылки в СМИ, крауд</li>
             <li>Персональный SEO-лид + команда</li>
@@ -623,39 +702,41 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
     </div>
   </section>
 
-  <!-- 11 — FAQ -->
-  <section id="faq" class="section" data-wm="11">
+  <!-- 12 — FAQ -->
+  <section id="faq" class="section" data-wm="12">
     <div class="container">
       <div class="faq-layout">
         <aside class="faq-aside">
-          <span class="faq-num-big">11 — FAQ</span>
+          <span class="faq-num-big">12 — FAQ</span>
           <h2>Частые вопросы о SEO-продвижении</h2>
-          <p>Отвечаем на ключевые вопросы о сроках, цене и гарантиях в SEO. Не нашли свой — напишите напрямую.</p>
+          <p>Отвечаем на ключевые вопросы о сроках, цене, гарантиях и AI-рекомендациях. Не нашли свой — напишите напрямую.</p>
           <a href="https://t.me/albe_web" class="faq-cta" target="_blank" rel="noopener">Задать вопрос →</a>
         </aside>
         <div class="faq-list" id="faqList">
           <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">01</span><span class="faq-title">Сколько стоит SEO-продвижение сайта?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Стоимость зависит от ниши, конкуренции, размера сайта и целей. Локальное SEO — от 40 000 ₽/мес, средний бизнес — от 90 000 ₽/мес, конкурентные YMYL и enterprise-ниши — от 180 000 ₽/мес. Точную смету даём после аудита и семантики — бесплатно.<div class="faq-tags"><span class="faq-tag">от 40 000 ₽/мес</span><span class="faq-tag">бесплатная смета</span></div></div></div></div>
-          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">02</span><span class="faq-title">Сколько времени нужно до первых результатов?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Первые изменения видны через 4–8 недель: рост индексации, сниппетов, CTR. Выход на ТОП-10 по значимым запросам — 4–6 месяцев для среднего бизнеса и 6–12 месяцев для конкурентных YMYL-ниш. Обещать ТОП-1 за месяц — это обман.<div class="faq-tags"><span class="faq-tag">4–8 недель</span><span class="faq-tag">ТОП-10 за 4–6 мес</span></div></div></div></div>
-          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">03</span><span class="faq-title">Даёте ли гарантию на SEO-продвижение?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да. Мы фиксируем KPI в договоре: целевые позиции по кластерам, рост органического трафика, снижение CPA. Если KPI не достигнуты — продолжаем работу без дополнительной оплаты до выполнения. Это возможно потому, что мы работаем в своей зоне контроля: техническое, on-page, контент, ссылки, поведенческие факторы.<div class="faq-tags"><span class="faq-tag">гарантия KPI</span><span class="faq-tag">в договоре</span></div></div></div></div>
-          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">04</span><span class="faq-title">Работаете ли вы в конкурентных нишах?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, это наша специализация. E-commerce, медицина, финансы, юристы, B2B, недвижимость — там, где в ТОП-10 стоят гиганты с бюджетами в миллионы. Мы работаем не «в лоб», а системно: техническое + семантика + контент с E-E-A-T + ссылки + поведенческие факторы + AI-SEO. Это даёт устойчивый результат в самых сложных нишах.<div class="faq-tags"><span class="faq-tag">YMYL</span><span class="faq-tag">e-commerce</span><span class="faq-tag">B2B</span></div></div></div></div>
-          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">05</span><span class="faq-title">Что такое AI-SEO и GEO — и зачем это нужно?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Это оптимизация контента под ответы AI-поисковиков: ChatGPT, Perplexity, Claude, Google AI Overviews. Люди всё чаще задают вопросы не в Google, а в чат-ботах — и попадают на сайты, которые AI цитирует. Мы оптимизируем структуру, Schema.org, FAQ-блоки, авторство и источники, чтобы вас цитировали LLM. Это новый канал трафика, который растёт год от года.<div class="faq-tags"><span class="faq-tag">AI-SEO</span><span class="faq-tag">GEO / AEO</span><span class="faq-tag">LLM</span></div></div></div></div>
-          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">06</span><span class="faq-title">Как вы работаете с поведенческими факторами?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Через легальные инструменты: улучшение CTR сниппетов, юзабилити посадочных, глубины просмотра, времени на сайте, снижение отказов. Работаем с контентом, структурой, дизайном. Без накрутки и ботов — за это Яндекс и Google штрафуют.<div class="faq-tags"><span class="faq-tag">ПФ</span><span class="faq-tag">CTR</span><span class="faq-tag">юзабилити</span></div></div></div></div>
-          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">07</span><span class="faq-title">Как вы делаете ссылочное продвижение?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Работаем с качеством доноров, а не количеством. Крауд-ссылки в тематических обсуждениях, гостевые посты на авторитетных площадках, PR-размещения в СМИ. Проверяем доноров на траст, спамность, историю. Не используем ссылочные «пирамиды», дорвеи и PBN — только безопасные методики, которые не приведут к санкциям.<div class="faq-tags"><span class="faq-tag">крауд</span><span class="faq-tag">гостевые</span><span class="faq-tag">PR</span></div></div></div></div>
-          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">08</span><span class="faq-title">Работаете ли вы с Яндексом и Google одновременно?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, обязательно. У Яндекса и Google разные алгоритмы: Яндекс больше смотрит на поведенческие факторы и коммерческие сигналы, Google — на контент, E-E-A-T и ссылки. Мы оптимизируем так, чтобы сайт рос в обоих поисковиках — без перекоса в один.<div class="faq-tags"><span class="faq-tag">Яндекс</span><span class="faq-tag">Google</span></div></div></div></div>
-          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">09</span><span class="faq-title">Что делать, если сайт под фильтром?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Проводим диагностику: смотрим санкции в Яндекс.Вебмастере и Search Console, анализируем трафик, ссылки, технику. Понимаем причину: Минциус, Баден-Баден, переоптимизация, ссылочный фильтр, Google Spam Update. Разрабатываем план вывода и работаем до восстановления позиций.<div class="faq-tags"><span class="faq-tag">Минциус</span><span class="faq-tag">санкции</span><span class="faq-tag">выход из фильтра</span></div></div></div></div>
-          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">10</span><span class="faq-title">Как начать SEO-продвижение с ALBE DIGITAL?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Оставьте заявку через сайт или напишите в Telegram @albe_web. Проведём бесплатный аудит и консультацию: оценим текущее состояние, конкурентов и потенциал роста. Подготовим коммерческое предложение с KPI и сметой. Старт работ — в течение недели после подписания.<div class="faq-tags"><span class="faq-tag">бесплатный аудит</span><span class="faq-tag">telegram</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">02</span><span class="faq-title">Правда ли, что вы выводите в ТОП-10 Яндекса за 1 месяц?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, по основным коммерческим запросам это реально за 4–6 недель. Секрет в том, что мы сначала приводим в порядок сам сайт — скорость, структуру, ошибки. Потом улучшаем заголовки в поиске, чтобы по ним чаще кликали. Это даёт быстрый рост. ТОП-1 по всем запросам за месяц не обещаем — но по главным для вашего бизнеса запросам выйти в десятку за месяц реально. Пример: balm-music.ru — вышли в ТОП-10 Яндекса за месяц.<div class="faq-tags"><span class="faq-tag">1 месяц</span><span class="faq-tag">ТОП-10 Яндекса</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">03</span><span class="faq-title">Как нейросети начинают рекомендовать сайт?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Обычно через 2 месяца после старта работ. Мы объясняем нейросетям, о чём ваш сайт, — простым языком, понятными блоками. Пишем чёткие ответы на вопросы, добавляем факты, указываем автора. И нейросеть начинает брать информацию с вашего сайта и советовать его людям. Пример: сайт музыканта balm-music.ru — через 2 месяца ChatGPT начал рекомендовать его тем, кто ищет фоновую музыку.<div class="faq-tags"><span class="faq-tag">2 месяца</span><span class="faq-tag">ChatGPT · Perplexity</span><span class="faq-tag">GEO / AEO</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">04</span><span class="faq-title">Что такое SEO-оптимизация и чем она отличается от продвижения?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">SEO-оптимизация — это приведение сайта в соответствие с требованиями поисковых систем: скорость, техническое здоровье, структура, микроразметка. SEO-продвижение — это системная работа над ростом позиций и трафика: семантика, контент, ссылки, поведенческие, AI-факторы. Мы делаем обе услуги: оптимизацию — как отдельный «ремонт» сайта, продвижение — как долгосрочный рост.<div class="faq-tags"><span class="faq-tag">SEO-оптимизация</span><span class="faq-tag">SEO-продвижение</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">05</span><span class="faq-title">Даёте ли гарантию на SEO-продвижение?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да. Мы фиксируем KPI в договоре: целевые позиции по кластерам, рост органического трафика, AI-цитирования, снижение CPA. Если KPI не достигнуты — продолжаем работу без дополнительной оплаты до выполнения.<div class="faq-tags"><span class="faq-tag">гарантия KPI</span><span class="faq-tag">в договоре</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">06</span><span class="faq-title">Работаете ли вы в конкурентных нишах?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, это наша специализация. E-commerce, медицина, финансы, юристы, B2B, недвижимость — там, где в ТОП-10 стоят гиганты с бюджетами в миллионы. Мы работаем не «в лоб», а системно: техническое + семантика + контент с E-E-A-T + ссылки + поведенческие факторы + AI-SEO.<div class="faq-tags"><span class="faq-tag">YMYL</span><span class="faq-tag">e-commerce</span><span class="faq-tag">B2B</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">07</span><span class="faq-title">Что такое AI-агенты и зачем они на сайте?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">AI-агенты — это чат-боты и ассистенты на базе LLM, которые общаются с клиентами 24/7. Они закрывают типовые вопросы, помогают с выбором, собирают заявки, работают по базе знаний компании. Увеличивают конверсию на 15–30% и снимают нагрузку с отдела продаж. Мы внедряем их как отдельную услугу — на базе OpenAI, с RAG-архитектурой и интеграцией с CRM.<div class="faq-tags"><span class="faq-tag">AI-агенты</span><span class="faq-tag">чат-боты</span><span class="faq-tag">LLM</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">08</span><span class="faq-title">Как вы работаете с поведенческими факторами?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Через легальные инструменты: улучшение CTR сниппетов, юзабилити посадочных, глубины просмотра, времени на сайте, снижение отказов. Работаем с контентом, структурой, дизайном. Без накрутки и ботов.<div class="faq-tags"><span class="faq-tag">ПФ</span><span class="faq-tag">CTR</span><span class="faq-tag">юзабилити</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">09</span><span class="faq-title">Как вы делаете ссылочное продвижение?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Работаем с качеством доноров, а не количеством. Крауд-ссылки в тематических обсуждениях, гостевые посты на авторитетных площадках, PR-размещения в СМИ. Не используем ссылочные «пирамиды», дорвеи и PBN.<div class="faq-tags"><span class="faq-tag">крауд</span><span class="faq-tag">гостевые</span><span class="faq-tag">PR</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">10</span><span class="faq-title">Работаете ли вы с Яндексом и Google одновременно?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, обязательно. У Яндекса и Google разные алгоритмы: Яндекс больше смотрит на поведенческие факторы и коммерческие сигналы, Google — на контент, E-E-A-T и ссылки. Оптимизируем так, чтобы сайт рос в обоих поисковиках — без перекоса в один.<div class="faq-tags"><span class="faq-tag">Яндекс</span><span class="faq-tag">Google</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">11</span><span class="faq-title">Что делать, если сайт под фильтром?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Проводим диагностику: смотрим санкции в Яндекс.Вебмастере и Search Console, анализируем трафик, ссылки, технику. Понимаем причину: Минциус, Баден-Баден, переоптимизация, ссылочный фильтр, Google Spam Update. Разрабатываем план вывода и работаем до восстановления позиций.<div class="faq-tags"><span class="faq-tag">Минциус</span><span class="faq-tag">санкции</span><span class="faq-tag">выход из фильтра</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">12</span><span class="faq-title">Как начать SEO-продвижение с ALBE DIGITAL?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Оставьте заявку через сайт или напишите в Telegram @albe_web. Проведём бесплатный аудит и консультацию: оценим текущее состояние, конкурентов и потенциал роста. Подготовим коммерческое предложение с KPI и сметой. Старт работ — в течение недели после подписания.<div class="faq-tags"><span class="faq-tag">бесплатный аудит</span><span class="faq-tag">telegram</span></div></div></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 12 — CTA -->
-  <section id="cta" class="section" data-wm="12">
+  <!-- 13 — CTA -->
+  <section id="cta" class="section" data-wm="13">
     <div class="container">
       <div class="cta-block">
         <div class="cta-text">
-          <h3>Готовы вывести сайт в ТОП-10?</h3>
-          <p>Оставьте заявку — проведём бесплатный аудит, оценим потенциал роста и подготовим предложение с KPI в договоре. Без воды и обещаний «ТОП-1 за неделю».</p>
+          <h3>Готовы вывести сайт в ТОП-10 за 1 месяц?</h3>
+          <p>Оставьте заявку — проведём бесплатный аудит, оценим потенциал роста и подготовим предложение с KPI в договоре. ТОП-10 Яндекса за 1 месяц, рекомендации нейросетей за 2 месяца — без воды и обещаний «ТОП-1 за неделю».</p>
           <div class="cta-contacts">
             <a href="mailto:digitalalbe@gmail.com">digitalalbe@gmail.com</a>
             <a href="https://t.me/albe_web" target="_blank" rel="noopener">Telegram: @albe_web</a>
@@ -679,6 +760,8 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
     </div>
   </footer>
 </noscript>
+
+<script src="/js/header-loader.js" defer></script>
 <script src="/js/footer-loader.js" defer></script>
 
 <script type="application/ld+json">
@@ -690,13 +773,13 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
   "alternateName":"Albe Digital",
   "url":"https://albe.su/",
   "logo":"https://albe.su/images/logo.png",
-  "description":"SEO-агентство полного цикла в Санкт-Петербурге: SEO-продвижение сайтов под ключ с гарантией KPI, веб-разработка, премиум-дизайн, AI-решения, мобильные приложения.",
+  "description":"SEO-агентство полного цикла в Санкт-Петербурге: SEO-продвижение сайтов под ключ с гарантией KPI, вывод в ТОП-10 Яндекса за 1 месяц, рекомендации нейросетей за 2 месяца, AI-агенты, веб-разработка, премиум-дизайн, AI-решения, мобильные приложения.",
   "foundingDate":"2019",
   "address":{"@type":"PostalAddress","addressLocality":"Санкт-Петербург","addressCountry":"RU"},
   "areaServed":{"@type":"Country","name":"Россия"},
   "sameAs":["https://t.me/albe_web"],
   "contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"digitalalbe@gmail.com","url":"https://t.me/albe_web","availableLanguage":"Russian"}],
-  "knowsAbout":["SEO-продвижение","SEO-аудит","Семантическое ядро","On-page SEO","Контент-маркетинг","Ссылочное продвижение","Поведенческие факторы","Локальное SEO","AI-SEO","GEO","AEO","E-E-A-T","Веб-разработка","React","Next.js","Node.js","AI-решения","Мобильные приложения"]
+  "knowsAbout":["SEO-продвижение","SEO-оптимизация","SEO-аудит","Семантическое ядро","On-page SEO","Контент-маркетинг","Ссылочное продвижение","Поведенческие факторы","Локальное SEO","AI-SEO","GEO","AEO","E-E-A-T","AI-агенты","LLM","RAG","Веб-разработка","React","Next.js","Node.js","AI-решения","Мобильные приложения"]
 }
 </script>
 
@@ -719,7 +802,7 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
   "@id":"https://albe.su/seo-prodvizhenie.html#webpage",
   "url":"https://albe.su/seo-prodvizhenie.html",
   "name":"SEO-продвижение сайтов под ключ с гарантией KPI",
-  "description":"SEO-агентство ALBE DIGITAL: комплексное продвижение сайтов в конкурентных нишах. Технический аудит, семантика, on-page, контент, ссылки, AI-SEO. Выводим в ТОП-10 Яндекса и Google. 150+ проектов, 7+ лет, KPI в договоре.",
+  "description":"SEO-агентство ALBE DIGITAL: комплексное продвижение сайтов в конкурентных нишах. ТОП-10 Яндекса за 1 месяц, рекомендации нейросетей за 2 месяца, AI-агенты, GEO/AEO. Гарантия KPI в договоре. 150+ проектов, 7+ лет.",
   "inLanguage":"ru-RU",
   "isPartOf":{"@id":"https://albe.su/#website"},
   "about":{"@id":"https://albe.su/#organization"},
@@ -746,9 +829,9 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
   "@type":"Service",
   "@id":"https://albe.su/seo-prodvizhenie.html#seo-service",
   "name":"SEO-продвижение сайтов под ключ",
-  "alternateName":"SEO-оптимизация и продвижение в Яндексе и Google",
+  "alternateName":"SEO-оптимизация, вывод в ТОП-10 Яндекса, AI-рекомендации",
   "serviceType":"SEO-продвижение",
-  "description":"Комплексное SEO-продвижение сайтов в любой нише, включая YMYL и высококонкурентные. Технический аудит, семантическое ядро, on-page оптимизация, контент-маркетинг с E-E-A-T, ссылочное продвижение, работа с поведенческими факторами, AI-SEO (GEO/AEO). Гарантия KPI в договоре.",
+  "description":"Комплексное SEO-продвижение сайтов в любой нише, включая YMYL и высококонкурентные. Вывод коммерческих кластеров в ТОП-10 Яндекса за 1 месяц. Рекомендации нейросетей (ChatGPT, Perplexity, Google AI Overviews) за 2 месяца. AI-агенты на сайте, GEO/AEO, Schema.org, llms.txt. Гарантия KPI в договоре.",
   "provider":{"@id":"https://albe.su/#organization"},
   "areaServed":{"@type":"Country","name":"Россия"},
   "availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://albe.su/seo-prodvizhenie.html","servicePhone":"+79959870353"},
@@ -774,13 +857,17 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Технический SEO-аудит"}},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Семантическое ядро и кластеризация"}},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"On-page SEO-оптимизация"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"SEO-оптимизация сайта"}},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Контент-маркетинг и E-E-A-T"}},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Ссылочное продвижение и PR"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"AI-агенты и ассистенты"}},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Работа с поведенческими факторами"}},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Локальное SEO"}},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"SEO для интернет-магазина"}},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"SEO для медицины и YMYL-ниш"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"AI-SEO · GEO · AEO"}}
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"AI-SEO · GEO · AEO"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Вывод в ТОП-10 Яндекса за 1 месяц"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Рекомендации нейросетей за 2 месяца"}}
     ]
   }
 }
@@ -793,12 +880,14 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
   "@id":"https://albe.su/seo-prodvizhenie.html#faq",
   "mainEntity":[
     {"@type":"Question","name":"Сколько стоит SEO-продвижение сайта?","acceptedAnswer":{"@type":"Answer","text":"Стоимость зависит от ниши, конкуренции, размера сайта и целей. Локальное SEO — от 40 000 ₽/мес, средний бизнес — от 90 000 ₽/мес, конкурентные YMYL и enterprise-ниши — от 180 000 ₽/мес. Точную смету даём после аудита и семантики — бесплатно."}},
-    {"@type":"Question","name":"Сколько времени нужно до первых результатов SEO?","acceptedAnswer":{"@type":"Answer","text":"Первые изменения видны через 4–8 недель: рост индексации, сниппетов, CTR. Выход на ТОП-10 по значимым запросам — 4–6 месяцев для среднего бизнеса и 6–12 месяцев для конкурентных YMYL-ниш. Обещать ТОП-1 за месяц — это обман."}},
-    {"@type":"Question","name":"Даёте ли гарантию на SEO-продвижение?","acceptedAnswer":{"@type":"Answer","text":"Да. Мы фиксируем KPI в договоре: целевые позиции по кластерам, рост органического трафика, снижение CPA. Если KPI не достигнуты — продолжаем работу без дополнительной оплаты до выполнения."}},
+    {"@type":"Question","name":"Правда ли, что вы выводите в ТОП-10 Яндекса за 1 месяц?","acceptedAnswer":{"@type":"Answer","text":"Да, по основным коммерческим запросам это реально за 4–6 недель. Сначала приводим в порядок сам сайт — скорость, структуру, ошибки. Потом улучшаем заголовки в поиске, чтобы по ним чаще кликали. ТОП-1 по всем запросам за месяц не обещаем — но по главным для бизнеса запросам выйти в десятку за месяц реально. Пример: balm-music.ru — вышли в ТОП-10 Яндекса за месяц."}},
+    {"@type":"Question","name":"Как нейросети начинают рекомендовать сайт?","acceptedAnswer":{"@type":"Answer","text":"Обычно через 2 месяца после старта работ. Мы объясняем нейросетям, о чём ваш сайт, — простым языком, понятными блоками. Пишем чёткие ответы на вопросы, добавляем факты, указываем автора. И нейросеть начинает брать информацию с сайта и советовать его людям. Пример: сайт музыканта balm-music.ru — через 2 месяца ChatGPT начал рекомендовать его тем, кто ищет фоновую музыку."}},
+    {"@type":"Question","name":"Что такое SEO-оптимизация и чем она отличается от продвижения?","acceptedAnswer":{"@type":"Answer","text":"SEO-оптимизация — это приведение сайта в соответствие с требованиями поисковых систем: скорость, техническое здоровье, структура, микроразметка. SEO-продвижение — это системная работа над ростом позиций и трафика: семантика, контент, ссылки, поведенческие, AI-факторы. Мы делаем обе услуги."}},
+    {"@type":"Question","name":"Даёте ли гарантию на SEO-продвижение?","acceptedAnswer":{"@type":"Answer","text":"Да. Мы фиксируем KPI в договоре: целевые позиции по кластерам, рост органического трафика, AI-цитирования, снижение CPA. Если KPI не достигнуты — продолжаем работу без дополнительной оплаты до выполнения."}},
     {"@type":"Question","name":"Работаете ли вы в конкурентных нишах?","acceptedAnswer":{"@type":"Answer","text":"Да, это наша специализация. E-commerce, медицина, финансы, юристы, B2B, недвижимость — там, где в ТОП-10 стоят гиганты с бюджетами в миллионы. Работаем системно: техническое + семантика + контент с E-E-A-T + ссылки + поведенческие факторы + AI-SEO."}},
-    {"@type":"Question","name":"Что такое AI-SEO и GEO?","acceptedAnswer":{"@type":"Answer","text":"Это оптимизация контента под ответы AI-поисковиков: ChatGPT, Perplexity, Claude, Google AI Overviews. Люди всё чаще задают вопросы в чат-ботах — и попадают на сайты, которые AI цитирует. Оптимизируем структуру, Schema.org, FAQ-блоки и авторство, чтобы вас цитировали LLM."}},
+    {"@type":"Question","name":"Что такое AI-агенты и зачем они на сайте?","acceptedAnswer":{"@type":"Answer","text":"AI-агенты — это чат-боты и ассистенты на базе LLM, которые общаются с клиентами 24/7. Они закрывают типовые вопросы, помогают с выбором, собирают заявки, работают по базе знаний компании. Увеличивают конверсию на 15–30% и снимают нагрузку с отдела продаж. Внедряем на базе OpenAI, с RAG-архитектурой и интеграцией с CRM."}},
     {"@type":"Question","name":"Как вы работаете с поведенческими факторами?","acceptedAnswer":{"@type":"Answer","text":"Через легальные инструменты: улучшение CTR сниппетов, юзабилити посадочных, глубины просмотра, времени на сайте, снижение отказов. Работаем с контентом, структурой, дизайном. Без накрутки и ботов."}},
-    {"@type":"Question","name":"Как вы делаете ссылочное продвижение?","acceptedAnswer":{"@type":"Answer","text":"Работаем с качеством доноров, а не количеством. Крауд-ссылки в тематических обсуждениях, гостевые посты на авторитетных площадках, PR-размещения в СМИ. Не используем ссылочные пирамиды, дорвеи и PBN — только безопасные методики."}},
+    {"@type":"Question","name":"Как вы делаете ссылочное продвижение?","acceptedAnswer":{"@type":"Answer","text":"Работаем с качеством доноров, а не количеством. Крауд-ссылки в тематических обсуждениях, гостевые посты на авторитетных площадках, PR-размещения в СМИ. Не используем ссылочные пирамиды, дорвеи и PBN."}},
     {"@type":"Question","name":"Работаете ли вы с Яндексом и Google одновременно?","acceptedAnswer":{"@type":"Answer","text":"Да, обязательно. У Яндекса и Google разные алгоритмы: Яндекс больше смотрит на поведенческие факторы и коммерческие сигналы, Google — на контент, E-E-A-T и ссылки. Оптимизируем так, чтобы сайт рос в обоих поисковиках."}},
     {"@type":"Question","name":"Что делать, если сайт под фильтром?","acceptedAnswer":{"@type":"Answer","text":"Проводим диагностику: смотрим санкции в Яндекс.Вебмастере и Search Console, анализируем трафик, ссылки, технику. Понимаем причину: Минциус, Баден-Баден, переоптимизация, ссылочный фильтр, Google Spam Update. Разрабатываем план вывода и работаем до восстановления позиций."}},
     {"@type":"Question","name":"Как начать SEO-продвижение с ALBE DIGITAL?","acceptedAnswer":{"@type":"Answer","text":"Оставьте заявку через сайт или напишите в Telegram @albe_web. Проведём бесплатный аудит и консультацию: оценим текущее состояние, конкурентов и потенциал роста. Подготовим коммерческое предложение с KPI и сметой."}}
@@ -810,7 +899,7 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
 (function(){
   var c=document.getElementById('siteCanvas');if(!c)return;
   var ctx=c.getContext('2d',{alpha:true}),
-      words=['REACT','NEXT.JS','TYPESCRIPT','REDUX','TAILWIND','CSS3','SASS','VUE','SSR','SSG','NODE.JS','NEST.JS','PYTHON','DJANGO','POSTGRESQL','REDIS','KAFKA','RABBITMQ','ELASTICSEARCH','C++','DEVOPS','DOCKER','KUBERNETES','TERRAFORM','ANSIBLE','JENKINS','GITLAB','CI/CD','ARGO','YANDEX CLOUD','MOBILE','REACT NATIVE','FLUTTER','SWIFT','KOTLIN','EXPO','IOS','ANDROID','AI','ML','DL','NLP','OPENAI','PYTORCH','COMPUTER VISION','ASR','TTS','CATBOOST','FIGMA','UI/UX','DESIGN','UX','UI','PROTOTYPE','MOTION','WEBGL','THREE.JS','GSAP','SEO','PPC','SMM','EMAIL','ANALYTICS','SEMANTICS','CONTENT','ROI','LTV','LANDING','E-COMMERCE','CRM','ERP','1С','BITRIX','AMOCRM','MARKETPLACE','ARCHITECTURE','UML','BPMN','SCRUM','AGILE','QA','JMETER','POSTMAN','TESTRAIL','ISO 12207','ЛНА','ОХРАНА ТРУДА','ПДН','152-ФЗ','61-ФЗ','ТК РФ','ГОСТ','СУОТ','ПВТР','РКН','КАДРЫ','ВОИНСКИЙ УЧЁТ','</>','{','}','()','=>','<>','/*','*/','//','const','let','fn','API','SDK','JSON','HTML','SQL','JS','TS','DB','001','100','010'],
+      words=['REACT','NEXT.JS','TYPESCRIPT','REDUX','TAILWIND','CSS3','SASS','VUE','SSR','SSG','NODE.JS','NEST.JS','PYTHON','DJANGO','POSTGRESQL','REDIS','KAFKA','RABBITMQ','ELASTICSEARCH','C++','DEVOPS','DOCKER','KUBERNETES','TERRAFORM','ANSIBLE','JENKINS','GITLAB','CI/CD','ARGO','YANDEX CLOUD','MOBILE','REACT NATIVE','FLUTTER','SWIFT','KOTLIN','EXPO','IOS','ANDROID','AI','ML','DL','NLP','OPENAI','PYTORCH','COMPUTER VISION','ASR','TTS','CATBOOST','FIGMA','UI/UX','DESIGN','UX','UI','PROTOTYPE','MOTION','WEBGL','THREE.JS','GSAP','SEO','PPC','SMM','EMAIL','ANALYTICS','SEMANTICS','CONTENT','ROI','LTV','LANDING','E-COMMERCE','CRM','ERP','1С','BITRIX','AMOCRM','MARKETPLACE','ARCHITECTURE','UML','BPMN','SCRUM','AGILE','QA','JMETER','POSTMAN','TESTRAIL','ISO 12207','ЛНА','ОХРАНА ТРУДА','ПДН','152-ФЗ','61-ФЗ','ТК РФ','ГОСТ','СУОТ','ПВТР','РКН','КАДРЫ','ВОИНСКИЙ УЧЁТ','GEO','AEO','LLM','RAG','LLMS.TXT','CHATGPT','PERPLEXITY','CLAUDE','AI OVERVIEWS','</>','{','}','()','=>','<>','/*','*/','//','const','let','fn','API','SDK','JSON','HTML','SQL','JS','TS','DB','001','100','010'],
       W=0,H=0,fs=15,cols=0,dr=[],sp=[],cw=[],
       hc=['rgba(255,255,255,0.85)','rgba(245,183,0,0.85)','rgba(255,224,122,0.85)','rgba(16,185,129,0.75)','rgba(6,182,212,0.75)','rgba(209,212,218,0.7)'],
       gc=['rgba(255,255,255,0.4)','rgba(245,183,0,0.5)','rgba(255,224,122,0.4)','rgba(16,185,129,0.4)','rgba(6,182,212,0.4)','rgba(209,212,218,0.3)'];
@@ -844,12 +933,6 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
 })();
 
 (function(){
-  var h=document.getElementById('siteHeader');if(!h)return;
-  function s(){if(window.scrollY>30)h.classList.add('scrolled');else h.classList.remove('scrolled')}
-  window.addEventListener('scroll',s,{passive:true});s();
-})();
-
-(function(){
   document.querySelectorAll('.faq-item').forEach(function(it){
     var l=it.querySelector('.faq-lid'),i=it.querySelector('.faq-inside');
     l.addEventListener('click',function(){
@@ -868,7 +951,7 @@ body.reveal-init .reveal.reveal--visible{opacity:1;transform:translateY(0)}
 (function(){
   if(!window.matchMedia||!('IntersectionObserver' in window))return;
   if(!window.matchMedia('(min-width:901px)').matches)return;
-  var sel='.section-header, .value-card, .competence-card, .why-card, .industry-pill, .step-card, .seo-case-card, .pricing-card, .cta-block, .faq-item';
+  var sel='.section-header, .value-card, .competence-card, .why-card, .industry-pill, .step-card, .seo-case-card, .pricing-card, .cta-block, .faq-item, .ai-step, .ai-case';
   var els=Array.prototype.slice.call(document.querySelectorAll(sel));
   if(!els.length)return;
   document.body.classList.add('reveal-init');
