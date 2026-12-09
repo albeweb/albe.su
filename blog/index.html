@@ -37,33 +37,8 @@
 
 <canvas id="siteCanvas" class="site-canvas" aria-hidden="true"></canvas>
 
-<header class="site-header" id="siteHeader">
-  <div class="header-inner">
-    <a href="/" class="logo" aria-label="ALBE DIGITAL — на главную">ALBE<span class="accent">DIGITAL</span></a>
-    <nav class="main-nav" aria-label="Основная навигация">
-      <a href="/#cases">Кейсы</a>
-      <a href="/#services">Услуги</a>
-      <a href="/#lna">ЛНА</a>
-      <a href="/#process">Процесс</a>
-      <a href="/blog">Блог</a>
-      <a href="/#faq">FAQ</a>
-      <a href="/#contacts">Контакты</a>
-      <button type="button" class="nav-cta" data-open-modal>Оставить заявку</button>
-    </nav>
-    <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false"><span></span></button>
-  </div>
-</header>
-
-<nav class="mobile-nav" id="mobileNav" aria-label="Мобильное меню">
-  <a href="/#cases">Кейсы</a>
-  <a href="/#services">Услуги</a>
-  <a href="/#lna">ЛНА</a>
-  <a href="/#process">Процесс</a>
-  <a href="/blog">Блог</a>
-  <a href="/#faq">FAQ</a>
-  <a href="/#contacts">Контакты</a>
-  <button type="button" class="nav-cta" data-open-modal>Оставить заявку</button>
-</nav>
+<!-- ===== ШАПКА ПОДКЛЮЧАЕТСЯ ИЗ /header.html ===== -->
+<div id="header-placeholder"></div>
 
 <main id="top">
 
@@ -766,29 +741,9 @@
     <div style="font-size:.85rem"><a href="/privacy" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Политика конфиденциальности</a>·<a href="https://t.me/albe_web" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Telegram</a></div>
   </footer>
 </noscript>
-<script src="/js/footer-loader.js" defer></script>
 
-<div class="modal-backdrop" id="leadModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
-  <div class="modal-dialog">
-    <div class="modal-header">
-      <div><h2 id="leadModalTitle">Оставить заявку</h2><div class="modal-sub">Ответим в течение рабочего дня — бесплатная консультация и предварительная оценка</div></div>
-      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть"></button>
-    </div>
-    <div class="modal-body">
-      <form class="lead-form" id="leadForm" novalidate>
-        <div class="form-group"><label class="form-label" for="nameInput">Ваше имя</label><input class="form-input" type="text" id="nameInput" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></div>
-        <div class="form-group"><span class="form-label">Как с вами связаться?</span><div class="contact-type-tabs" role="tablist"><button type="button" class="contact-type-btn active" data-type="phone">Телефон</button><button type="button" class="contact-type-btn" data-type="whatsapp">WhatsApp</button><button type="button" class="contact-type-btn" data-type="max">MAX</button><button type="button" class="contact-type-btn" data-type="telegram">Telegram</button></div></div>
-        <div class="form-group"><label class="form-label" for="contactInput">Контакт</label><input class="form-input" type="text" id="contactInput" name="contact" inputmode="tel" autocomplete="tel" required><small class="form-hint" id="contactHint"></small></div>
-        <div class="form-group"><label class="form-label" for="serviceSelect">Какая услуга интересует?</label><select class="form-select" id="serviceSelect" name="service" required><option value="">Выберите из списка</option><option value="Разработка">Разработка</option><option value="SEO оптимизация">SEO оптимизация</option><option value="Дизайн">Дизайн</option><option value="Цифровой маркетинг">Цифровой маркетинг</option><option value="Локально-нормативные акты">Локально-нормативные акты</option><option value="AI реклама">AI реклама</option><option value="Пока не знаю">Пока не знаю</option></select></div>
-        <div class="form-group"><label class="form-label" for="promoInput">Промокод <span class="form-optional">(если есть)</span></label><input class="form-input" type="text" id="promoInput" name="promo" placeholder="Например, ALBE" autocomplete="off"></div>
-        <div class="form-group"><label class="form-label" for="commentInput">Комментарий <span class="form-optional">(необязательно)</span></label><textarea class="form-input form-textarea" id="commentInput" name="comment" rows="3" placeholder="Кратко о задаче, сроках, бюджете"></textarea></div>
-        <div class="form-group form-consent"><label class="form-consent-label"><input type="checkbox" id="consentInput" name="consent" required><span class="form-consent-text">Я даю согласие на обработку персональных данных и принимаю <a href="/privacy" target="_blank" rel="noopener">Политику конфиденциальности</a></span></label></div>
-        <button type="submit" class="form-submit">Отправить заявку</button>
-        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-      </form>
-    </div>
-  </div>
-</div>
+<script src="/js/header-loader.js" defer></script>
+<script src="/js/footer-loader.js" defer></script>
 
 <!-- ============ JSON-LD: Organization ============ -->
 <script type="application/ld+json">
@@ -832,17 +787,9 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://albe.su/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://albe.su/blog"},{"@type":"ListItem","position":3,"name":"Что такое SEO и почему CMS — путь в никуда"}]}
 </script>
 
-<!-- ============ JS: Common (canvas, header, burger, modal, form) ============ -->
 <script>
+/* ===== Canvas ===== */
 (function(){var c=document.getElementById('siteCanvas');if(!c)return;var ctx=c.getContext('2d',{alpha:true}),words=['REACT','NEXT.JS','TYPESCRIPT','REDUX','TAILWIND','CSS3','SASS','VUE','SSR','SSG','NODE.JS','NEST.JS','PYTHON','DJANGO','POSTGRESQL','REDIS','KAFKA','RABBITMQ','ELASTICSEARCH','C++','DEVOPS','DOCKER','KUBERNETES','TERRAFORM','ANSIBLE','JENKINS','GITLAB','CI/CD','ARGO','YANDEX CLOUD','MOBILE','REACT NATIVE','FLUTTER','SWIFT','KOTLIN','EXPO','IOS','ANDROID','AI','ML','DL','NLP','OPENAI','PYTORCH','COMPUTER VISION','ASR','TTS','CATBOOST','FIGMA','UI/UX','DESIGN','UX','UI','PROTOTYPE','MOTION','WEBGL','THREE.JS','GSAP','SEO','GEO','PPC','SMM','EMAIL','ANALYTICS','SEMANTICS','CONTENT','ROI','LTV','LANDING','E-COMMERCE','CRM','ERP','1С','BITRIX','AMOCRM','MARKETPLACE','ARCHITECTURE','UML','BPMN','SCRUM','AGILE','QA','JMETER','POSTMAN','TESTRAIL','ISO 12207','ЛНА','ОХРАНА ТРУДА','ПДН','152-ФЗ','61-ФЗ','ТК РФ','ГОСТ','СУОТ','ПВТР','РКН','КАДРЫ','ВОИНСКИЙ УЧЁТ','</>','{','}','()','=>','<>','/*','*/','//','const','let','fn','API','SDK','JSON','HTML','SQL','JS','TS','DB','001','100','010'],W=0,H=0,fs=15,cols=0,dr=[],sp=[],cw=[],hc=['rgba(255,255,255,0.85)','rgba(245,183,0,0.85)','rgba(255,224,122,0.85)','rgba(16,185,129,0.75)','rgba(6,182,212,0.75)','rgba(209,212,218,0.7)'],gc=['rgba(255,255,255,0.4)','rgba(245,183,0,0.5)','rgba(255,224,122,0.4)','rgba(16,185,129,0.4)','rgba(6,182,212,0.4)','rgba(209,212,218,0.3)'];function pw(){return words[(Math.random()*words.length)|0]}function rs(){var r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);W=Math.max(1,Math.floor(r.width));H=Math.max(1,Math.floor(r.height));c.width=Math.floor(W*d);c.height=Math.floor(H*d);ctx.setTransform(d,0,0,d,0,0);fs=W<640?12:W<1024?14:15;cols=Math.floor(W/(fs*1.6));dr=new Array(cols);sp=new Array(cols);cw=new Array(cols);for(var i=0;i<cols;i++){dr[i]=Math.random()*(H/fs);sp[i]=.3+Math.random()*.4;cw[i]=pw()}ctx.fillStyle='#14171C';ctx.fillRect(0,0,W,H)}function drw(){ctx.fillStyle='rgba(20,23,28,0.06)';ctx.fillRect(0,0,W,H);ctx.font=fs+'px "Courier New", monospace';ctx.textBaseline='top';ctx.textAlign='left';for(var i=0;i<cols;i++){var wd=cw[i],x=i*fs*1.6,row=Math.floor(dr[i]),ch=wd.charAt(row%wd.length),ci=i%hc.length;ctx.fillStyle=hc[ci];ctx.shadowColor=gc[ci];ctx.shadowBlur=5;ctx.fillText(ch,x,row*fs);ctx.shadowBlur=0;dr[i]+=sp[i];if(row*fs>H&&Math.random()>.985){dr[i]=0;sp[i]=.3+Math.random()*.4;cw[i]=pw()}}}rs();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(rs,200)});if(window.ResizeObserver)new ResizeObserver(rs).observe(c);setInterval(drw,80)})();
-
-(function(){var b=document.getElementById('burgerBtn'),n=document.getElementById('mobileNav');if(!b||!n)return;function setState(o){n.classList.toggle('open',o);document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false')}b.addEventListener('click',function(){setState(!n.classList.contains('open'))});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setState(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open'))setState(false)})})();
-
-(function(){var h=document.getElementById('siteHeader');if(!h)return;function s(){if(window.scrollY>30)h.classList.add('scrolled');else h.classList.remove('scrolled')}window.addEventListener('scroll',s,{passive:true});s()})();
-
-(function(){var modal=document.getElementById('leadModal');if(!modal)return;var lastFocus=null;function openModal(){lastFocus=document.activeElement;var sbw=(window.CSS&&CSS.supports&&CSS.supports('scrollbar-gutter','stable'))?0:(window.innerWidth-document.documentElement.clientWidth);document.documentElement.style.setProperty('--sbw',sbw+'px');modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');var st=document.getElementById('formStatus');if(st){st.className='form-status';st.textContent=''}requestAnimationFrame(function(){var f=modal.querySelector('input, select, textarea, button');if(f)f.focus({preventScroll:true})})}function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');document.documentElement.style.removeProperty('--sbw');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}window.__openLeadModal=openModal;document.addEventListener('click',function(e){var t=e.target.closest('[data-open-modal]');if(t){e.preventDefault();var mn=document.getElementById('mobileNav');if(mn&&mn.classList.contains('open')){document.body.classList.remove('menu-open');mn.classList.remove('open');var bb=document.getElementById('burgerBtn');if(bb)bb.setAttribute('aria-expanded','false')}openModal();return}});modal.querySelectorAll('[data-close-modal]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();closeModal()})});modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()})})();
-
-(function(){var WORKER_URL='https://albe.faralenatmir.workers.dev';var form=document.getElementById('leadForm');if(!form)return;var nameInput=document.getElementById('nameInput'),contactInput=document.getElementById('contactInput'),serviceSelect=document.getElementById('serviceSelect'),promoInput=document.getElementById('promoInput'),commentInput=document.getElementById('commentInput'),consentInput=document.getElementById('consentInput'),consentLabel=consentInput?consentInput.closest('.form-consent-label'):null,hintEl=document.getElementById('contactHint'),statusEl=document.getElementById('formStatus'),submitBtn=form.querySelector('.form-submit'),typeBtns=form.querySelectorAll('.contact-type-btn'),currentType='phone';var cfg={phone:{placeholder:'+7 (999) 123-45-67',hint:'Пример: <strong>+7 (999) 123-45-67</strong>'},whatsapp:{placeholder:'+7 (999) 123-45-67',hint:'Номер WhatsApp: <strong>+7 (999) 123-45-67</strong>'},max:{placeholder:'+7 (999) 123-45-67',hint:'Номер MAX: <strong>+7 (999) 123-45-67</strong>'},telegram:{placeholder:'@username',hint:'Username Telegram: <strong>@username</strong>'}};function fp(v){var d=v.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(!d.startsWith('7'))d='7'+d;d=d.slice(0,11);var r='+7';if(d.length>1)r+=' ('+d.slice(1,4);if(d.length>=4)r+=') '+d.slice(4,7);if(d.length>=7)r+='-'+d.slice(7,9);if(d.length>=9)r+='-'+d.slice(9,11);return r}function ft(v){return '@'+v.replace(/[^a-zA-Z0-9_]/g,'')}function ecv(){return currentType==='telegram'?'@':'+7 ('}function se(m){statusEl.className='form-status error show';statusEl.textContent=m}function ss(m){statusEl.className='form-status success show';statusEl.textContent=m}function cs(){statusEl.className='form-status';statusEl.textContent=''}function applyType(t){currentType=t;typeBtns.forEach(function(b){b.classList.toggle('active',b.dataset.type===t)});var c=cfg[t];contactInput.placeholder=c.placeholder;hintEl.innerHTML=c.hint;contactInput.value=ecv()}typeBtns.forEach(function(b){b.addEventListener('click',function(){applyType(b.dataset.type);contactInput.focus()})});contactInput.addEventListener('input',function(e){e.target.value=currentType==='telegram'?ft(e.target.value):fp(e.target.value)});contactInput.addEventListener('focus',function(){if(!contactInput.value)contactInput.value=ecv()});if(consentInput){consentInput.addEventListener('change',function(){if(consentInput.checked&&consentLabel)consentLabel.classList.remove('invalid')})}applyType('phone');form.addEventListener('submit',async function(e){e.preventDefault();cs();var name=nameInput.value.trim(),contact=contactInput.value.trim(),service=serviceSelect.value,promo=promoInput?promoInput.value.trim():'',comment=commentInput?commentInput.value.trim():'';if(name.length<2){se('Укажите имя (минимум 2 символа)');nameInput.focus();return}var digits=contact.replace(/\D/g,'');if(currentType==='telegram'){if(contact.replace('@','').length<4){se('Укажите Telegram-username (от 4 символов)');contactInput.focus();return}}else if(digits.length!==11){se('Проверьте номер — должен быть 11 цифр');contactInput.focus();return}if(!service){se('Выберите услугу из списка');serviceSelect.focus();return}if(!consentInput||!consentInput.checked){if(consentLabel)consentLabel.classList.add('invalid');se('Необходимо согласие на обработку персональных данных');if(consentInput)consentInput.focus();return}submitBtn.disabled=true;var orig=submitBtn.textContent;submitBtn.textContent='Отправляем...';try{var resp=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,contactType:currentType,contact:contact,service:service,promo:promo,comment:comment})});var raw=await resp.text();var data=null;try{data=raw?JSON.parse(raw):null}catch(err){se('Ошибка HTTP '+resp.status+'.');return}if(resp.ok&&data&&data.ok){ss('✓ Заявка отправлена! Свяжемся в течение рабочего дня.');form.reset();if(consentLabel)consentLabel.classList.remove('invalid');applyType('phone')}else{var reason=(data&&data.error)?data.error:('HTTP '+resp.status);se('Ошибка: '+reason+'. Напишите в Telegram @albe_web.')}}catch(err){se('Ошибка сети. Напишите в Telegram @albe_web или на digitalalbe@gmail.com')}finally{submitBtn.disabled=false;submitBtn.textContent=orig}})})();
 
 /* Blog card expand/collapse */
 (function(){document.querySelectorAll('[data-blog-toggle]').forEach(function(btn){function toggle(){var card=btn.closest('[data-blog-card]');if(!card)return;var body=card.querySelector('.blog-card-body');if(!body)return;var open=card.classList.toggle('expanded');btn.setAttribute('aria-expanded',open?'true':'false');if(open){body.style.maxHeight=body.scrollHeight+'px';var lbl=btn.querySelector('.blog-card-toggle-label');if(lbl)lbl.textContent='Свернуть'}else{body.style.maxHeight='0px';var l2=btn.querySelector('.blog-card-toggle-label');if(l2)l2.textContent='Читать'}}btn.addEventListener('click',toggle);btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}})})})();
