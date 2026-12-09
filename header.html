@@ -1,6 +1,5 @@
 <!-- ============================================================
      ALBE DIGITAL — HEADER (подключается ко всем страницам)
-     Содержит: site-header, mobile-nav, модалку заявки и весь JS к ним
      ============================================================ -->
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
@@ -105,31 +104,23 @@
 
       <!-- ============ БАННЕР «ЗАЯВКА ОТПРАВЛЕНА» ============ -->
       <div class="lead-success-banner" id="leadSuccessBanner" hidden aria-live="polite">
-        <div class="lead-success-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <h3 class="lead-success-title">Заявка отправлена!</h3>
-        <p class="lead-success-text">
-          Свяжемся с вами в течение рабочего дня.<br>
-          А пока — наши контакты, будем рады ответить быстрее:
-        </p>
-        <ul class="lead-success-contacts">
-          <li>
+        <div class="lead-success-title">Заявка отправлена!</div>
+        <div class="lead-success-text">Свяжемся с вами в течение рабочего дня. А пока — наши контакты, будем рады ответить быстрее:</div>
+        <div class="lead-success-contacts">
+          <div class="lead-success-row">
             <span class="lead-success-label">Телефон</span>
             <a href="tel:+79959870353">+7 (995) 987-03-53</a>
-          </li>
-          <li>
+          </div>
+          <div class="lead-success-row">
             <span class="lead-success-label">Email</span>
             <a href="mailto:digitalalbe@gmail.com">digitalalbe@gmail.com</a>
-          </li>
-          <li>
+          </div>
+          <div class="lead-success-row">
             <span class="lead-success-label">Telegram</span>
             <a href="https://t.me/albe_web" target="_blank" rel="noopener">@albe_web</a>
-          </li>
-        </ul>
-        <button type="button" class="lead-success-close" data-close-modal>Закрыть</button>
+          </div>
+        </div>
+        <button type="button" class="form-submit" data-close-modal>Закрыть</button>
       </div>
       <!-- ============ /БАННЕР ============ -->
 
@@ -138,62 +129,46 @@
 </div>
 
 <style>
-/* === Баннер «Заявка отправлена» в модалке === */
-.lead-success-banner{
-  padding: 8px 0 0;
-  text-align: center;
-  animation: leadSuccessIn .3s ease;
-}
+/* === Баннер «Заявка отправлена» — в стиле формы === */
 .lead-success-banner[hidden]{ display: none; }
 
-@keyframes leadSuccessIn{
-  from{ opacity: 0; transform: translateY(8px); }
-  to  { opacity: 1; transform: translateY(0); }
+.lead-success-banner{
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
-
-.lead-success-icon{
-  width: 64px; height: 64px;
-  margin: 0 auto 18px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 50%;
-  background: #0f172a;
-  color: #fff;
-}
-.lead-success-icon svg{ display: block; }
 
 .lead-success-title{
-  margin: 0 0 8px;
   font-size: 20px;
   font-weight: 700;
-  letter-spacing: -.01em;
   color: #0f172a;
+  margin: 0 0 10px;
+  line-height: 1.3;
 }
 
 .lead-success-text{
-  margin: 0 0 22px;
   font-size: 14px;
   line-height: 1.55;
   color: #64748b;
+  margin: 0 0 20px;
 }
 
 .lead-success-contacts{
-  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   margin: 0 0 20px;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-  text-align: left;
 }
 
-.lead-success-contacts li{
+.lead-success-row{
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 13px 16px;
-  background: #f8fafc;
+  padding: 12px 14px;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: 10px;
+  background: #fff;
 }
 
 .lead-success-label{
@@ -202,34 +177,17 @@
   color: #64748b;
 }
 
-.lead-success-contacts a{
+.lead-success-row a{
   font-size: 15px;
   font-weight: 600;
   color: #0f172a;
   text-decoration: none;
   transition: color .2s ease;
 }
-.lead-success-contacts a:hover{ color: #2563eb; }
+.lead-success-row a:hover{ color: #2563eb; }
 
-.lead-success-close{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 14px 20px;
-  border: none;
-  border-radius: 12px;
-  background: #0f172a;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background .2s ease;
-}
-.lead-success-close:hover{ background: #1e293b; }
-
-@media (max-width: 480px){
-  .lead-success-contacts li{
+@media (max-width: 420px){
+  .lead-success-row{
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
@@ -344,7 +302,6 @@
   function formatTelegram(v){return '@'+v.replace(/[^a-zA-Z0-9_]/g,'')}
   function emptyContactValue(){return currentType==='telegram'?'@':'+7 ('}
   function showError(m){statusEl.className='form-status error show';statusEl.textContent=m}
-  function showSuccess(m){statusEl.className='form-status success show';statusEl.textContent=m}
   function clearStatus(){statusEl.className='form-status';statusEl.textContent=''}
   function applyType(type){currentType=type;typeBtns.forEach(function(b){b.classList.toggle('active',b.dataset.type===type)});var cfg=typeConfig[type];contactInput.placeholder=cfg.placeholder;hintEl.innerHTML=cfg.hint;contactInput.value=emptyContactValue()}
   typeBtns.forEach(function(b){b.addEventListener('click',function(){applyType(b.dataset.type);contactInput.focus()})});
@@ -362,7 +319,7 @@
     if(!service){showError('Выберите услугу из списка');serviceSelect.focus();return}
     if(!consentInput||!consentInput.checked){if(consentLabel)consentLabel.classList.add('invalid');showError('Необходимо согласие на обработку персональных данных');if(consentInput)consentInput.focus();return}
 
-    /* ===== БАННЕР СРАЗУ, НЕ ДОЖИДАЯСЬ FETCH ===== */
+    /* ===== форма скрывается, баннер показывается на её месте ===== */
     var banner=document.getElementById('leadSuccessBanner');
     var formEl=document.getElementById('leadForm');
     if(banner&&formEl){
