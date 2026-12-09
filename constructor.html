@@ -23,6 +23,7 @@
 <meta name="twitter:image" content="https://albe.digital/og-constructor.jpg">
 <link rel="preload" href="/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Бесплатный конструктор сайтов ALBE DIGITAL","url":"https://albe.digital/tools/constructor","description":"Онлайн-конструктор для создания сайтов-визиток, лендингов и интернет-магазинов без кода. Готовые шаблоны, выбор ниши и стиля.","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"creator":{"@type":"Organization","name":"ALBE DIGITAL","url":"https://albe.digital"}}</script>
 <style>
 @font-face{font-family:'Geist';src:url('/Geist-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -41,7 +42,7 @@ p{line-height:1.7;color:var(--muted)}
 .site-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.65;display:block}
 main{position:relative;z-index:1}
 .site-header{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(20,23,28,.72);backdrop-filter:var(--blur-lg);-webkit-backdrop-filter:var(--blur-lg);border-bottom:var(--brd);transition:background .3s,box-shadow .3s}
-.site-header.is-scrolled{background:rgba(20,23,28,.95);box-shadow:0 4px 30px rgba(0,0,0,.3)}
+.site-header.is-scrolled,.site-header.scrolled{background:rgba(20,23,28,.95);box-shadow:0 4px 30px rgba(0,0,0,.3)}
 .header-inner{width:100%;padding-left:var(--pad);padding-right:var(--pad);height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .logo{display:inline-flex;align-items:center;font-family:var(--ff-geist);font-size:1.35rem;font-weight:500;letter-spacing:.06em;color:#fff;white-space:nowrap;line-height:1}
 .logo span.accent{color:var(--gold);margin-left:.35em}
@@ -279,8 +280,6 @@ body.modal-open .site-header{right:var(--sbw,0px)}
 .cookie-btn-accept{background:var(--gold);color:var(--bg-3);border-color:var(--gold)}
 .cookie-btn-reject{background:transparent;color:var(--muted);border-color:rgba(255,255,255,.2)}
 @media(max-width:640px){.cookie-banner{padding:16px var(--pad)}.cookie-banner-actions{width:100%}.cookie-btn{flex:1;text-align:center}}
-
-/* --- Кнопки «Открыть сайт» и «Инструкция» --- */
 .ctor-open-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;background:var(--green);border:1px solid var(--green);color:#04231a;font-family:inherit;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:all var(--tr-fast);white-space:nowrap;line-height:1}
 .ctor-open-btn:hover{background:#0ea472;border-color:#0ea472;color:#031a12;transform:translateY(-1px);box-shadow:0 8px 22px rgba(16,185,129,.4)}
 .ctor-open-btn svg{width:14px;height:14px;flex-shrink:0}
@@ -288,8 +287,6 @@ body.modal-open .site-header{right:var(--sbw,0px)}
 .ctor-guide-btn:hover{background:rgba(6,182,212,.1);border-color:var(--cyan);color:#67e8f9;transform:translateY(-1px)}
 .ctor-guide-btn svg{width:14px;height:14px;flex-shrink:0}
 @media(max-width:640px){.ctor-open-btn,.ctor-guide-btn,.ctor-code-btn{flex:1 1 100%;justify-content:center}}
-
-/* --- Модальное окно инструкции --- */
 .guide-dialog{max-width:720px}
 .guide-body{display:flex;flex-direction:column;gap:12px}
 .guide-step{border:1px solid var(--w-07);border-left:2px solid var(--gold);background:var(--w-02);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
@@ -655,34 +652,10 @@ body.modal-open .site-header{right:var(--sbw,0px)}
 </head>
 <body>
 <canvas id="siteCanvas" class="site-canvas" aria-hidden="true"></canvas>
-<header class="site-header" id="pageHeader">
-  <div class="header-inner">
-    <a href="/" class="logo">ALBE<span class="accent">DIGITAL</span></a>
-    <nav class="main-nav">
-      <a href="/">Главная</a>
-      <a href="/#cases">Кейсы</a>
-      <a href="/services">Услуги</a>
-      <a href="/ready-sites">Готовые сайты</a>
-      <a href="/about">О нас</a>
-      <a href="/blog/">Блог</a>
-      <a href="/#contacts">Контакты</a>
-      <button type="button" class="nav-cta-ghost" data-open-modal data-service="Конструктор шаблонов">Оставить заявку</button>
-      <button type="button" class="nav-cta" data-open-modal data-service="Разработка">Разработать сайт</button>
-    </nav>
-    <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false"><span></span></button>
-  </div>
-</header>
-<nav class="mobile-nav" id="mobileNav">
-  <a href="/">Главная</a>
-  <a href="/#cases">Кейсы</a>
-  <a href="/services">Услуги</a>
-  <a href="/ready-sites">Готовые сайты</a>
-  <a href="/about">О нас</a>
-  <a href="/blog/">Блог</a>
-  <a href="/#contacts">Контакты</a>
-  <button type="button" class="nav-cta" data-open-modal data-service="Разработка">Разработать сайт</button>
-  <button type="button" class="nav-cta-ghost" data-open-modal data-service="Конструктор шаблонов" style="margin-top:8px">Оставить заявку</button>
-</nav>
+
+<!-- ===== ШАПКА ПОДКЛЮЧАЕТСЯ ИЗ /header.html ===== -->
+<div id="header-placeholder"></div>
+
 <main>
   <section class="ctor-section">
     <div class="ctor-head">
@@ -905,60 +878,6 @@ body.modal-open .site-header{right:var(--sbw,0px)}
   </div>
 </div>
 
-<!-- Модальное окно: заявка -->
-<div class="modal-backdrop" id="leadModal" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-header">
-      <div>
-        <h2 id="leadModalTitle">Оставить заявку</h2>
-        <p class="modal-sub">Расскажите о задаче — ответим в течение рабочего дня.</p>
-      </div>
-      <button type="button" class="modal-close" data-lead-close aria-label="Закрыть"></button>
-    </div>
-    <div class="modal-body">
-      <form class="lead-form" id="leadForm" novalidate>
-        <div class="form-group">
-          <label class="form-label" for="leadName">Имя</label>
-          <input class="form-input" id="leadName" name="name" type="text" placeholder="Как к вам обращаться" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Способ связи</label>
-          <div class="contact-type-tabs" id="contactTypeTabs">
-            <button type="button" class="contact-type-btn active" data-contact="phone">Телефон</button>
-            <button type="button" class="contact-type-btn" data-contact="telegram">Telegram</button>
-            <button type="button" class="contact-type-btn" data-contact="whatsapp">WhatsApp</button>
-            <button type="button" class="contact-type-btn" data-contact="email">E-mail</button>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="leadContact">Контакт</label>
-          <input class="form-input" id="leadContact" name="contact" type="text" placeholder="+7 (___) ___-__-__" required>
-          <div class="form-hint" id="contactHint">Укажите номер телефона</div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="leadService">Что нужно</label>
-          <select class="form-select" id="leadService" name="service">
-            <option value="Разработка">Разработка сайта</option>
-            <option value="Конструктор шаблонов">Конструктор шаблонов</option>
-            <option value="Консультация">Консультация</option>
-            <option value="Другое">Другое</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="leadMessage">Комментарий</label>
-          <textarea class="form-textarea form-input" id="leadMessage" name="message" rows="3" placeholder="Коротко о задаче"></textarea>
-        </div>
-        <label class="form-consent-label">
-          <input type="checkbox" id="leadConsent" required>
-          <span class="form-consent-text">Согласен с <a href="/privacy">политикой конфиденциальности</a> и обработкой персональных данных</span>
-        </label>
-        <div class="form-status" id="leadStatus"></div>
-        <button type="submit" class="form-submit" id="leadSubmit">Отправить заявку</button>
-      </form>
-    </div>
-  </div>
-</div>
-
 <!-- Модальное окно: инструкция по запуску -->
 <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" aria-hidden="true">
   <div class="modal-dialog guide-dialog">
@@ -1021,6 +940,18 @@ body.modal-open .site-header{right:var(--sbw,0px)}
   </div>
 </div>
 
+<!-- ===== ПОДВАЛ ПОДКЛЮЧАЕТСЯ ИЗ /footer.html ===== -->
+<div id="footer-placeholder" aria-label="Подвал сайта"></div>
+<noscript>
+  <footer style="padding:24px;text-align:center;border-top:1px solid rgba(255,255,255,.08);background:rgba(18,21,26,.92)">
+    <div style="margin-bottom:8px;color:#83878E;font-size:.85rem">© 2026 ALBE DIGITAL</div>
+    <div style="font-size:.85rem"><a href="/privacy" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Политика конфиденциальности</a>·<a href="https://t.me/albe_web" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Telegram</a></div>
+  </footer>
+</noscript>
+
+<script src="/js/header-loader.js" defer></script>
+<script src="/js/footer-loader.js" defer></script>
+
 <!-- CONSTRUCTOR SCRIPT -->
 <script>
 (function(){
@@ -1030,7 +961,6 @@ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelect
 var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
 var fmt=function(s){return esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');};
 
-/* ============ ДАННЫЕ НИШ ============ */
 var NICHE={
 studio:{label:'Студия',brand:'NEXA',kicker:'Дизайн-студия',title:'Создаём *сильные бренды*',text:'Брендинг, сайты и упаковка для компаний, которым важно выглядеть точно и современно.',cta1:'Обсудить проект',cta2:'Смотреть работы',metaNum:'12',metaNote:'лет на рынке',
  stats:[['120+','проектов'],['12','лет опыта'],['8','в команде'],['4.9','средний рейтинг']],
@@ -1094,7 +1024,6 @@ shop:{label:'Магазин',brand:'STORE',kicker:'Интернет-магази
  products:[['Куртка Oversize','12 900 ₽','NEW'],['Худи Basic','7 400 ₽',''],['Футболка Logo','3 200 ₽',''],['Брюки Wide','9 800 ₽',''],['Сумка Mini','5 600 ₽','SALE'],['Кепка Classic','2 400 ₽','']]}
 };
 
-/* ============ ОПЦИИ UI ============ */
 var BGS=[['Тёмный','#191C22'],['Графит','#12151A'],['Уголь','#0B0D10'],['Крем','#F5F1EA'],['Белый','#FFFFFF'],['Песок','#EFE7DA'],['Хаки','#1E241F'],['Найт','#0E1626'],['Бордо','#1F1114'],['Лаванда','#F1EEFB']];
 var PALETTES=[['Золото','#F5B700','#FFD24A'],['Синий','#3B82F6','#60A5FA'],['Зелёный','#10B981','#34D399'],['Бирюза','#06B6D4','#22D3EE'],['Фиолет','#8B5CF6','#A78BFA'],['Розовый','#EC4899','#F472B6'],['Красный','#EF4444','#F87171'],['Оранж','#F97316','#FB923C'],['Лайм','#84CC16','#A3E635'],['Индиго','#6366F1','#818CF8'],['Мокко','#B08968','#D4A373'],['Сталь','#94A3B8','#CBD5E1']];
 var BLOCKS=[['stats','Статистика'],['features','Преимущества'],['services','Услуги'],['cases','Кейсы'],['reviews','Отзывы'],['team','Команда'],['pricing','Тарифы'],['faq','FAQ'],['cta','CTA-баннер']];
@@ -1103,14 +1032,12 @@ var DESIGNS=[['none','A','Классика','Базовый шаблон'],['min
 var DEF={type:'landing',niche:'studio',brand:'',header:'default',transparent:'0',sticky:'1',blocks:['stats','features','services','cases','reviews','pricing','faq','cta'],design:'minimal',zebra:false,bg:'#191C22',bg2:'#12151A',palette:0,font:'sans',cardRadius:'12',btnRadius:'8',shadow:'soft',typo:'normal',density:'comfortable',motion:'1',heroKicker:'',heroTitle:'',heroEm:'',heroText:'',heroCta1:'',heroCta2:''};
 var state=JSON.parse(JSON.stringify(DEF));
 
-/* ============ УТИЛИТЫ ЦВЕТА ============ */
 function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
 function rgb2hex(r){return '#'+r.map(function(v){var s=Math.max(0,Math.min(255,Math.round(v))).toString(16);return s.length<2?'0'+s:s;}).join('');}
 function mix(a,b,t){var A=hex2rgb(a),B=hex2rgb(b);return rgb2hex([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t]);}
 function lum(h){var c=hex2rgb(h);return (0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255;}
 function rgba(h,a){var c=hex2rgb(h);return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';}
 
-/* ============ ПОСТРОЕНИЕ UI ============ */
 function chips(el,name,items,cls){
   if(!el)return;
   el.innerHTML=items.map(function(it){
@@ -1184,7 +1111,6 @@ function syncUI(){
   syncZebra();
 }
 
-/* ============ РЕНДЕР ПРЕВЬЮ ============ */
 function render(){
   var pv=$('#pvViewport');if(!pv)return;
   var n=NICHE[state.niche]||NICHE.studio;
@@ -1224,7 +1150,6 @@ function render(){
   } else titleHtml=fmt(titleRaw);
 
   var html='';
-  /* header */
   var hCls='pv-header'+(state.header==='centered'?' header-centered':state.header==='split'?' header-split':state.header==='minimal'?' header-minimal':'')+(state.transparent==='1'?' header-transparent':'')+(state.sticky==='1'?' is-sticky':'');
   var initials=esc(brand.replace(/[^A-Za-zА-Яа-я0-9]/g,'').slice(0,2).toUpperCase()||'A');
   html+='<header class="'+hCls+'"><div class="pv-logo"><span class="mark">'+initials+'</span>'+esc(brand)+'</div>'+
@@ -1233,7 +1158,6 @@ function render(){
   if(state.type==='shop'){
     html+=shopHtml(n,brand);
   } else {
-    /* hero */
     html+='<section class="pv-hero" data-letter="'+esc((brand[0]||'A').toUpperCase())+'">'+
       '<div class="pv-hero-content"><div class="pv-kicker">'+esc(kicker)+'</div>'+
       '<h1>'+titleHtml+'</h1><p>'+esc(text)+'</p>'+
@@ -1249,7 +1173,6 @@ function render(){
     });
   }
 
-  /* footer */
   html+='<footer class="pv-footer-albe"><div class="pv-footer-grid">'+
     '<div class="pv-footer-brand"><div class="pv-footer-logo">'+esc(brand)+'<span>.</span></div><p>'+esc(text)+'</p>'+
     '<div class="pv-footer-req"><span>ОГРН 0000000000000</span><span>ИНН 0000000000</span></div></div>'+
@@ -1343,7 +1266,6 @@ function updateMeta(){
   $('#previewMeta').textContent=size+' KB · '+state.blocks.length+' блоков';
 }
 
-/* ============ ЭКСПОРТ ============ */
 function buildStandaloneHtml(){
   var node=document.getElementById('pvViewport');
   if(!node)return '';
@@ -1357,7 +1279,6 @@ function buildStandaloneHtml(){
   return '<!DOCTYPE html>\n<html lang="ru">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>'+title+'</title>\n<style>'+css+'</style>\n</head>\n<body style="margin:0;background:#14171C">\n'+clone.outerHTML+'\n'+faq+'\n</body>\n</html>';
 }
 
-/* ============ КНОПКИ ============ */
 $('#openSiteBtn').addEventListener('click',function(){
   var html=buildStandaloneHtml();
   var blob=new Blob([html],{type:'text/html;charset=utf-8'});
@@ -1389,7 +1310,6 @@ $('#downloadCodeBtn').addEventListener('click',function(){
   setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
 });
 
-/* ============ МОДАЛКИ ============ */
 function openModal(m){
   if(!m)return;
   var sbw=window.innerWidth-document.documentElement.clientWidth;
@@ -1407,7 +1327,7 @@ function closeModal(m){
 }
 $$('.modal-backdrop').forEach(function(m){
   m.addEventListener('click',function(e){
-    if(e.target===m||e.target.closest('.modal-close')||e.target.closest('[data-code-close]')||e.target.closest('[data-guide-close]')||e.target.closest('[data-lead-close]'))closeModal(m);
+    if(e.target===m||e.target.closest('.modal-close')||e.target.closest('[data-code-close]')||e.target.closest('[data-guide-close]'))closeModal(m);
   });
 });
 document.addEventListener('keydown',function(e){
@@ -1415,55 +1335,6 @@ document.addEventListener('keydown',function(e){
 });
 $('#openGuideBtn').addEventListener('click',function(){openModal($('#guideModal'));});
 
-$$('[data-open-modal]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var s=b.getAttribute('data-service');
-    if(s){var sel=$('#leadService');if(sel){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===s){sel.selectedIndex=i;break;}}}}
-    closeModal($('#mobileNav'));
-    document.body.classList.remove('menu-open');
-    openModal($('#leadModal'));
-  });
-});
-
-/* форма */
-var contactType='phone';
-var HINTS={phone:'Укажите номер телефона',telegram:'@username в Telegram',whatsapp:'Номер WhatsApp',email:'you@example.com'};
-$$('.contact-type-btn').forEach(function(b){
-  b.addEventListener('click',function(){
-    $$('.contact-type-btn').forEach(function(x){x.classList.remove('active');});
-    b.classList.add('active');
-    contactType=b.getAttribute('data-contact');
-    $('#contactHint').textContent=HINTS[contactType];
-  });
-});
-$('#leadForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  var st=$('#leadStatus');
-  var name=$('#leadName').value.trim();
-  var contact=$('#leadContact').value.trim();
-  if(name.length<2||contact.length<3||!$('#leadConsent').checked){
-    st.className='form-status error show';
-    st.textContent='Заполните имя, контакт и подтвердите согласие.';
-    return;
-  }
-  st.className='form-status success show';
-  st.textContent='Заявка отправлена. Свяжемся с вами в течение рабочего дня.';
-  this.reset();
-  $('#contactHint').textContent=HINTS.phone;
-  $$('.contact-type-btn').forEach(function(x,i){x.classList.toggle('active',i===0);});
-});
-
-/* ============ ХЕДЕР / МЕНЮ ============ */
-var hdr=$('#pageHeader');
-window.addEventListener('scroll',function(){hdr.classList.toggle('is-scrolled',window.scrollY>10);},{passive:true});
-var burger=$('#burgerBtn'),mnav=$('#mobileNav');
-burger.addEventListener('click',function(){
-  var open=mnav.classList.toggle('open');
-  document.body.classList.toggle('menu-open',open);
-  burger.setAttribute('aria-expanded',open?'true':'false');
-});
-
-/* ============ COOKIE ============ */
 try{
   if(!localStorage.getItem('albe_cookie')){
     setTimeout(function(){$('#cookieBanner').classList.add('show');},1200);
@@ -1476,7 +1347,6 @@ function hideCookie(v){
 $('#cookieAccept').addEventListener('click',function(){hideCookie('accept');});
 $('#cookieReject').addEventListener('click',function(){hideCookie('reject');});
 
-/* ============ КОНТРОЛЫ КОНСТРУКТОРА ============ */
 var cfg=$('.ctor-config');
 cfg.addEventListener('change',function(e){
   var t=e.target,nm=t.name;
@@ -1524,7 +1394,6 @@ $('#resetBtn').addEventListener('click',function(){
   syncUI();render();
 });
 
-/* view toggle */
 $$('.ctor-view-toggle button').forEach(function(b){
   b.addEventListener('click',function(){
     $$('.ctor-view-toggle button').forEach(function(x){x.classList.remove('active');});
@@ -1533,7 +1402,6 @@ $$('.ctor-view-toggle button').forEach(function(b){
   });
 });
 
-/* faq в превью */
 $('#pvViewport').addEventListener('click',function(e){
   var f=e.target.closest('.pv-faq-item');
   if(f&&e.target.closest('.q'))f.classList.toggle('open');
@@ -1543,7 +1411,6 @@ $('#pvViewport').addEventListener('click',function(e){
   if(fc){var f2=$('.pv-shop-filters');if(f2)f2.classList.remove('open');}
 });
 
-/* ============ CANVAS ФОН ============ */
 (function(){
   var cv=$('#siteCanvas');if(!cv)return;
   var ctx=cv.getContext('2d'),pts=[],w,h;
@@ -1567,7 +1434,6 @@ $('#pvViewport').addEventListener('click',function(e){
   tick();
 })();
 
-/* ============ СТАРТ ============ */
 buildUI();
 render();
 })();
