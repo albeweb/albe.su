@@ -378,10 +378,9 @@
     showInfo('Отправляем заявку…');
 
     try {
-      /* no-cors + явный Content-Type: application/x-www-form-urlencoded.
-         Content-Type входит в safelisted — preflight не будет, CORS не заблокирует.
-         Явный заголовок нужен, чтобы Apps Script распарсил тело в e.parameter,
-         а не отдал его как сырой text/plain. */
+      /* text/plain — «простой» запрос, браузер не делает preflight OPTIONS.
+         redirect: 'follow' — проходим 302 Apps Script на googleusercontent.
+         Без no-cors — на мобильных Safari/Chrome это даёт Failed to fetch. */
       var params = new URLSearchParams();
       params.append('name', name);
       params.append('contactType', currentType);
@@ -390,14 +389,17 @@
       params.append('promo', promo);
       params.append('comment', comment);
 
-      await fetch(GAS_URL, {
+      var resp = await fetch(GAS_URL, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: params.toString()
       });
 
-      /* При no-cors ответ прочитать нельзя — считаем успехом, если fetch не упал. */
+      if(!resp.ok){
+        throw new Error('HTTP ' + resp.status);
+      }
+
       clearStatus();
 
       var formDialog    = document.getElementById('leadFormDialog');
