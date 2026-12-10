@@ -51,7 +51,12 @@
       <button type="button" class="modal-close" data-close-modal aria-label="Закрыть"></button>
     </div>
     <div class="modal-body">
-      <form class="lead-form" id="leadForm" novalidate>
+      <form class="lead-form" id="leadForm"
+            action="https://script.google.com/macros/s/AKfycbzDOrDkpD6l4UzP_y5OoPqVbPYiqHovI6CBTTfGMOTMLSm2bt7rLLFKajevK2GMIot2zQ/exec"
+            method="POST"
+            enctype="application/x-www-form-urlencoded"
+            target="gasTarget"
+            novalidate>
         <div class="form-group">
           <label class="form-label" for="nameInput">Ваше имя</label>
           <input class="form-input" type="text" id="nameInput" name="name" placeholder="Как к вам обращаться" autocomplete="name" required>
@@ -65,6 +70,8 @@
             <button type="button" class="contact-type-btn" data-type="telegram">Telegram</button>
           </div>
         </div>
+        <!-- contactType отправляется вместе с формой -->
+        <input type="hidden" id="contactTypeInput" name="contactType" value="phone">
         <div class="form-group">
           <label class="form-label" for="contactInput">Контакт</label>
           <input class="form-input" type="text" id="contactInput" name="contact" inputmode="tel" autocomplete="tel" required>
@@ -144,6 +151,9 @@
   <!-- ============ /ДИАЛОГ УСПЕХА ============ -->
 
 </div>
+
+<!-- Невидимый iframe — приёмник ответа Apps Script. Не удалять. -->
+<iframe name="gasTarget" id="gasTarget" style="display:none" title="form-target"></iframe>
 
 <script>
 /* --- Бургер-меню --- */
@@ -239,26 +249,26 @@
 </script>
 
 <script>
-/* --- Отправка формы в Google Таблицу через Apps Script --- */
+/* --- Отправка формы: нативный POST в скрытый iframe + ответ через postMessage.
+       Никакого fetch, никаких CORS-ограничений, никаких no-cors. --- */
 (function(){
-  /* URL веб-приложения Apps Script (должен заканчиваться на /exec) */
-  var GAS_URL = 'https://script.google.com/macros/s/AKfycbzDOrDkpD6l4UzP_y5OoPqVbPYiqHovI6CBTTfGMOTMLSm2bt7rLLFKajevK2GMIot2zQ/exec';
-
   var form = document.getElementById('leadForm');
   if(!form) return;
 
-  var nameInput    = document.getElementById('nameInput');
-  var contactInput = document.getElementById('contactInput');
-  var serviceSelect= document.getElementById('serviceSelect');
-  var promoInput   = document.getElementById('promoInput');
-  var commentInput = document.getElementById('commentInput');
-  var consentInput = document.getElementById('consentInput');
-  var consentLabel = consentInput ? consentInput.closest('.form-consent-label') : null;
-  var hintEl       = document.getElementById('contactHint');
-  var statusEl     = document.getElementById('formStatus');
-  var submitBtn    = form.querySelector('.form-submit');
-  var typeBtns     = form.querySelectorAll('.contact-type-btn');
-  var currentType  = 'phone';
+  var nameInput     = document.getElementById('nameInput');
+  var contactInput  = document.getElementById('contactInput');
+  var serviceSelect = document.getElementById('serviceSelect');
+  var promoInput    = document.getElementById('promoInput');
+  var commentInput  = document.getElementById('commentInput');
+  var consentInput  = document.getElementById('consentInput');
+  var consentLabel  = consentInput ? consentInput.closest('.form-consent-label') : null;
+  var contactTypeIn = document.getElementById('contactTypeInput');
+  var hintEl        = document.getElementById('contactHint');
+  var statusEl      = document.getElementById('formStatus');
+  var submitBtn     = form.querySelector('.form-submit');
+  var typeBtns      = form.querySelectorAll('.contact-type-btn');
+  var iframe        = document.getElementById('gasTarget');
+  var currentType   = 'phone';
 
   var typeConfig = {
     phone:    { placeholder:'+7 (999) 123-45-67', hint:'Пример: <strong>+7 (999) 123-45-67</strong>',        inputmode:'tel'  },
@@ -297,6 +307,7 @@
 
   function applyType(type){
     currentType = type;
+    if(contactTypeIn) contactTypeIn.value = type;
     typeBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.type === type); });
     var cfg = typeConfig[type];
     contactInput.placeholder = cfg.placeholder;
@@ -329,17 +340,55 @@
 
   applyType('phone');
 
-  form.addEventListener('submit', async function(e){
+  /* Слушаем ответ от Apps Script (postMessage из iframe). */
+  window.addEventListener('message', function(event){
+    if (!/googleusercontent\.com|script\.google\.com/.test(event.origin)) return;
+    if (event.source !== iframe.contentWindow) return;
+    if (!event.data || typeof event.data.ok === 'undefined') return;
+    finishRequest(event.data);
+  });
+
+  var activeRequest = null;
+  var TIMEOUT_MS = 15000;
+
+  function finishRequest(result){
+    if (!activeRequest) return;
+    var req = activeRequest;
+    activeRequest = null;
+    clearTimeout(req.timer);
+    if (req.prevText !== undefined) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = req.prevText;
+    }
+
+    if (result.ok) {
+      clearStatus();
+
+      var formDialog    = document.getElementById('leadFormDialog');
+      var successDialog = document.getElementById('leadSuccessDialog');
+      if(formDialog)    formDialog.hidden    = true;
+      if(successDialog) successDialog.hidden = false;
+
+      var backdrop = document.getElementById('leadModal');
+      if(backdrop) backdrop.scrollTop = 0;
+
+      form.reset();
+      if(consentLabel) consentLabel.classList.remove('invalid');
+      applyType('phone');
+    } else {
+      showError('Не удалось отправить: ' + (result.error || 'неизвестная ошибка') +
+                '. Попробуйте ещё раз или напишите нам в Telegram @albe_web.');
+    }
+  }
+
+  form.addEventListener('submit', function(e){
     e.preventDefault();
     clearStatus();
 
     var name    = nameInput.value.trim();
     var contact = contactInput.value.trim();
     var service = serviceSelect.value;
-    var promo   = promoInput ? promoInput.value.trim() : '';
-    var comment = commentInput ? commentInput.value.trim() : '';
 
-    /* --- валидация --- */
     if(name.length < 2){
       showError('Укажите имя (минимум 2 символа)');
       nameInput.focus();
@@ -371,57 +420,28 @@
       return;
     }
 
-    /* --- блокируем кнопку на время запроса --- */
+    if (activeRequest) return; // защита от двойного submit
+
     var prevText = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Отправляем…';
     showInfo('Отправляем заявку…');
 
-    try {
-      /* text/plain — «простой» запрос, браузер не делает preflight OPTIONS.
-         redirect: 'follow' — проходим 302 Apps Script на googleusercontent.
-         Без no-cors — на мобильных Safari/Chrome это даёт Failed to fetch. */
-      var params = new URLSearchParams();
-      params.append('name', name);
-      params.append('contactType', currentType);
-      params.append('contact', contact);
-      params.append('service', service);
-      params.append('promo', promo);
-      params.append('comment', comment);
+    activeRequest = {
+      prevText: prevText,
+      timer: setTimeout(function(){
+        if (!activeRequest) return;
+        activeRequest = null;
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevText;
+        showError('Сервер не отвечает. Попробуйте ещё раз или напишите нам в Telegram @albe_web.');
+      }, TIMEOUT_MS)
+    };
 
-      var resp = await fetch(GAS_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: params.toString()
-      });
-
-      if(!resp.ok){
-        throw new Error('HTTP ' + resp.status);
-      }
-
-      clearStatus();
-
-      var formDialog    = document.getElementById('leadFormDialog');
-      var successDialog = document.getElementById('leadSuccessDialog');
-      if(formDialog)    formDialog.hidden    = true;
-      if(successDialog) successDialog.hidden = false;
-
-      var backdrop = document.getElementById('leadModal');
-      if(backdrop) backdrop.scrollTop = 0;
-
-      form.reset();
-      if(consentLabel) consentLabel.classList.remove('invalid');
-      applyType('phone');
-
-    } catch(err){
-      console.error('[lead] network error:', err);
-      showError('Не удалось соединиться с сервером заявок. ' +
-                'Проверьте подключение к интернету или напишите нам в Telegram @albe_web.');
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = prevText;
-    }
+    /* Нативная отправка формы в скрытый iframe.
+       Браузер шлёт настоящий POST application/x-www-form-urlencoded — как обычная HTML-форма.
+       Apps Script видит поля в e.parameter и возвращает HTML с postMessage-ответом. */
+    form.submit();
   });
 })();
 </script>
