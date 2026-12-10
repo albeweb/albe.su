@@ -94,7 +94,7 @@
         </div>
         <div class="form-group" id="siteUrlGroup" hidden>
           <label class="form-label" for="siteUrlInput">Адрес сайта <span class="form-optional">(для аудита)</span></label>
-          <input class="form-input" type="url" id="siteUrlInput" name="siteUrl" placeholder="https://example.com" autocomplete="url">
+          <input class="form-input" type="text" id="siteUrlInput" name="siteUrl" placeholder="https://example.com" autocomplete="url" inputmode="url">
           <small class="form-hint">Укажите адрес сайта, который нужно проверить</small>
         </div>
         <div class="form-group">
@@ -467,7 +467,6 @@
 
     if (activeRequest) return;
 
-    /* Только цифры для телефона/WA/MAX. Telegram оставляем как есть. */
     if (currentType !== 'telegram') {
       contactInput.value = contactInput.value.replace(/\D/g, '');
     }
