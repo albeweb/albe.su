@@ -239,10 +239,10 @@
 </script>
 
 <script>
-/* --- Отправка формы: success показываем ТОЛЬКО после успешного ответа Worker'а --- */
+/* --- Отправка формы в Google Таблицу через Apps Script --- */
 (function(){
-  /* ⚠️ ЗАМЕНИТЕ НА ВАШ КАСТОМНЫЙ ДОМЕН, ПРИВЯЗАННЫЙ К WORKER'у В CLOUDFLARE */
-  var WORKER_URL = 'https://api.albe.su';
+  /* URL веб-приложения Apps Script (должен заканчиваться на /exec) */
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbwLpyDQtWo_nlQ-nUL35tEFRGQVME5qBcLcG6LgEAtxZh2Qwoea-Zlf6ZzyB20Rxio/exec';
 
   var form = document.getElementById('leadForm');
   if(!form) return;
@@ -378,17 +378,19 @@
     showInfo('Отправляем заявку…');
 
     try {
-      var resp = await fetch(WORKER_URL, {
+      /* Apps Script принимает form-urlencoded — так браузер не делает preflight-запрос CORS */
+      var params = new URLSearchParams();
+      params.append('name', name);
+      params.append('contactType', currentType);
+      params.append('contact', contact);
+      params.append('service', service);
+      params.append('promo', promo);
+      params.append('comment', comment);
+
+      var resp = await fetch(GAS_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name,
-          contactType: currentType,
-          contact: contact,
-          service: service,
-          promo: promo,
-          comment: comment
-        })
+        body: params,
+        redirect: 'follow'
       });
 
       var raw  = await resp.text();
@@ -396,8 +398,8 @@
       try { data = raw ? JSON.parse(raw) : null; } catch(_){ /* не JSON */ }
 
       if(!(resp.ok && data && data.ok)){
-        var msg = (data && (data.error || data.message)) || ('HTTP ' + resp.status);
-        console.error('[lead] worker error:', msg, '\nraw:', raw);
+        var msg = (data && data.error) || ('HTTP ' + resp.status);
+        console.error('[lead] gas error:', msg, '\nraw:', raw);
         showError('Не удалось отправить: ' + msg +
                   '. Попробуйте ещё раз или напишите нам в Telegram @albe_web.');
         return; // ← форма остаётся открытой, success НЕ показываем
