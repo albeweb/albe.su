@@ -85,12 +85,17 @@
             <option value="Цифровой маркетинг">Цифровой маркетинг</option>
             <option value="SEO оптимизация">SEO-оптимизация</option>
             <option value="SEO продвижение">SEO-продвижение</option>
-            <option value="Бесплатный аудит сайта">Бесплатный аудит сайта</option>
+            <option value="Бесплатный аудит">Бесплатный аудит</option>
             <option value="Дизайн">Премиальный веб дизайн</option>
             <option value="Локально-нормативные акты">Локально-нормативные акты</option>
             <option value="AI реклама">AI реклама / AI-оптимизация</option>
             <option value="Пока не знаю">Пока не знаю</option>
           </select>
+        </div>
+        <div class="form-group" id="siteUrlGroup" hidden>
+          <label class="form-label" for="siteUrlInput">Адрес сайта <span class="form-optional">(для аудита)</span></label>
+          <input class="form-input" type="url" id="siteUrlInput" name="siteUrl" placeholder="https://example.com" autocomplete="url">
+          <small class="form-hint">Укажите адрес сайта, который нужно проверить</small>
         </div>
         <div class="form-group">
           <label class="form-label" for="promoInput">Промокод <span class="form-optional">(если есть)</span></label>
@@ -207,6 +212,7 @@
         for(var i=0;i<select.options.length;i++){
           if(select.options[i].value===prefillService){select.selectedIndex=i;break}
         }
+        if (select.dispatchEvent) select.dispatchEvent(new Event('change'));
       }
     }
     requestAnimationFrame(function(){
@@ -256,6 +262,8 @@
   var nameInput     = document.getElementById('nameInput');
   var contactInput  = document.getElementById('contactInput');
   var serviceSelect = document.getElementById('serviceSelect');
+  var siteUrlGroup  = document.getElementById('siteUrlGroup');
+  var siteUrlInput  = document.getElementById('siteUrlInput');
   var promoInput    = document.getElementById('promoInput');
   var commentInput  = document.getElementById('commentInput');
   var consentInput  = document.getElementById('consentInput');
@@ -336,6 +344,18 @@
     });
   }
 
+  /* Показываем поле "Адрес сайта", только если выбрана услуга с "аудит". */
+  function toggleSiteUrlField(){
+    var isAudit = serviceSelect.value.toLowerCase().indexOf('аудит') !== -1;
+    if (siteUrlGroup) siteUrlGroup.hidden = !isAudit;
+    if (siteUrlInput) {
+      siteUrlInput.required = isAudit;
+      if (!isAudit) siteUrlInput.value = '';
+    }
+  }
+  serviceSelect.addEventListener('change', toggleSiteUrlField);
+  toggleSiteUrlField();
+
   applyType('phone');
 
   var activeRequest = null;
@@ -362,6 +382,7 @@
     form.reset();
     if(consentLabel) consentLabel.classList.remove('invalid');
     applyType('phone');
+    toggleSiteUrlField();
   }
 
   function completeError(msg){
@@ -380,7 +401,6 @@
     showError(msg);
   }
 
-  /* Основной путь: postMessage из Apps Script (через window.top). */
   window.addEventListener('message', function(event){
     if (!event.data || typeof event.data.ok === 'undefined') return;
     if (event.data.ok) {
@@ -391,8 +411,6 @@
     }
   });
 
-  /* Резервный путь: если postMessage не долетел, но iframe загрузился —
-     значит, запрос прошёл, Apps Script ответил. Считаем успехом. */
   iframe.addEventListener('load', function(){
     if (!activeRequest) return;
     setTimeout(function(){
@@ -407,6 +425,7 @@
     var name    = nameInput.value.trim();
     var contact = contactInput.value.trim();
     var service = serviceSelect.value;
+    var siteUrl = siteUrlInput ? siteUrlInput.value.trim() : '';
 
     if(name.length < 2){
       showError('Укажите имя (минимум 2 символа)');
@@ -431,6 +450,13 @@
       showError('Выберите услугу из списка');
       serviceSelect.focus();
       return;
+    }
+    if(service.toLowerCase().indexOf('аудит') !== -1){
+      if(siteUrl.length < 4){
+        showError('Укажите адрес сайта для аудита');
+        if(siteUrlInput) siteUrlInput.focus();
+        return;
+      }
     }
     if(!consentInput || !consentInput.checked){
       if(consentLabel) consentLabel.classList.add('invalid');
