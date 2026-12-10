@@ -1,6 +1,3 @@
-<!-- ============================================================
-     ALBE DIGITAL — HEADER
-     ============================================================ -->
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
     <a href="/" class="logo" aria-label="ALBE DIGITAL — на главную">ALBE<span class="accent">DIGITAL</span></a>
@@ -40,8 +37,6 @@
 </nav>
 
 <div class="modal-backdrop" id="leadModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
-
-  <!-- ============ ДИАЛОГ ФОРМЫ ============ -->
   <div class="modal-dialog" id="leadFormDialog">
     <div class="modal-header">
       <div>
@@ -92,18 +87,13 @@
             <option value="Пока не знаю">Пока не знаю</option>
           </select>
         </div>
-        <div class="form-group" id="siteUrlGroup" hidden>
-          <label class="form-label" for="siteUrlInput">Адрес сайта <span class="form-optional">(для аудита)</span></label>
-          <input class="form-input" type="text" id="siteUrlInput" name="siteUrl" placeholder="https://example.com" autocomplete="url" inputmode="url">
-          <small class="form-hint">Укажите адрес сайта, который нужно проверить</small>
-        </div>
         <div class="form-group">
           <label class="form-label" for="promoInput">Промокод <span class="form-optional">(если есть)</span></label>
           <input class="form-input" type="text" id="promoInput" name="promo" placeholder="Например, ALBE" autocomplete="off">
         </div>
         <div class="form-group">
           <label class="form-label" for="commentInput">Комментарий <span class="form-optional">(необязательно)</span></label>
-          <textarea class="form-input form-textarea" id="commentInput" name="comment" rows="3" placeholder="Кратко о задаче, сроках, бюджете"></textarea>
+          <textarea class="form-input form-textarea" id="commentInput" name="comment" rows="3" placeholder="Кратко о задаче, сроках, бюджете. Можете вставить сюда URL вашего сайта для аудита."></textarea>
         </div>
         <div class="form-group form-consent">
           <label class="form-consent-label">
@@ -116,9 +106,7 @@
       </form>
     </div>
   </div>
-  <!-- ============ /ДИАЛОГ ФОРМЫ ============ -->
 
-  <!-- ============ ДИАЛОГ УСПЕХА ============ -->
   <div class="modal-dialog" id="leadSuccessDialog" hidden aria-labelledby="leadSuccessTitle">
     <div class="modal-header">
       <div>
@@ -152,347 +140,11 @@
       <button type="button" class="form-submit" data-close-modal style="margin-top:20px;">Закрыть</button>
     </div>
   </div>
-  <!-- ============ /ДИАЛОГ УСПЕХА ============ -->
-
 </div>
 
-<!-- Невидимый iframe — приёмник ответа Apps Script. Не удалять. -->
 <iframe name="gasTarget" id="gasTarget" style="display:none" title="form-target"></iframe>
 
-<script>
-/* --- Бургер-меню --- */
-(function(){
-  var b=document.getElementById('burgerBtn'),n=document.getElementById('mobileNav');
-  if(!b||!n)return;
-  function setState(o){n.classList.toggle('open',o);document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false')}
-  b.addEventListener('click',function(){setState(!n.classList.contains('open'))});
-  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setState(false)})});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open'))setState(false)});
-})();
-</script>
-
-<script>
-/* --- Скролл шапки --- */
-(function(){
-  var h=document.getElementById('siteHeader');
-  if(!h)return;
-  function s(){if(window.scrollY>30)h.classList.add('scrolled');else h.classList.remove('scrolled')}
-  window.addEventListener('scroll',s,{passive:true});
-  s();
-})();
-</script>
-
-<script>
-/* --- Модалка заявки + делегирование кликов по [data-open-modal] --- */
-(function(){
-  var modal=document.getElementById('leadModal');
-  if(!modal)return;
-  var promoInput=document.getElementById('promoInput');
-  var lastFocus=null;
-
-  function openModal(prefillPromo,prefillService){
-    lastFocus=document.activeElement;
-
-    var formDialog=document.getElementById('leadFormDialog');
-    var successDialog=document.getElementById('leadSuccessDialog');
-    if(formDialog)formDialog.hidden=false;
-    if(successDialog)successDialog.hidden=true;
-
-    var sbw=(window.CSS&&CSS.supports&&CSS.supports('scrollbar-gutter','stable'))?0:(window.innerWidth-document.documentElement.clientWidth);
-    document.documentElement.style.setProperty('--sbw',sbw+'px');
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden','false');
-    document.body.classList.add('modal-open');
-    var statusEl=document.getElementById('formStatus');
-    if(statusEl){statusEl.className='form-status';statusEl.textContent=''}
-    if(prefillPromo&&promoInput){promoInput.value=prefillPromo}
-    if(prefillService){
-      var select=document.getElementById('serviceSelect');
-      if(select){
-        for(var i=0;i<select.options.length;i++){
-          if(select.options[i].value===prefillService){select.selectedIndex=i;break}
-        }
-        if (select.dispatchEvent) select.dispatchEvent(new Event('change'));
-      }
-    }
-    requestAnimationFrame(function(){
-      var firstInput=modal.querySelector('#leadFormDialog input, #leadFormDialog select, #leadFormDialog textarea, #leadFormDialog button');
-      if(firstInput)firstInput.focus({preventScroll:true});
-    });
-  }
-
-  function closeModal(){
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden','true');
-    document.body.classList.remove('modal-open');
-    document.documentElement.style.removeProperty('--sbw');
-    if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
-  }
-
-  window.__openLeadModal=openModal;
-
-  document.addEventListener('click',function(e){
-    var el=e.target.closest('[data-open-modal]');
-    if(!el)return;
-    e.preventDefault();
-    var mobileNav=document.getElementById('mobileNav');
-    if(mobileNav&&mobileNav.classList.contains('open')){
-      document.body.classList.remove('menu-open');
-      mobileNav.classList.remove('open');
-      var burger=document.getElementById('burgerBtn');
-      if(burger)burger.setAttribute('aria-expanded','false');
-    }
-    openModal(undefined,el.dataset.service);
-  });
-
-  modal.querySelectorAll('[data-close-modal]').forEach(function(el){
-    el.addEventListener('click',function(e){e.preventDefault();closeModal()});
-  });
-  modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
-})();
-</script>
-
-<script>
-/* --- Отправка формы: нативный POST в скрытый iframe + ответ через postMessage. --- */
-(function(){
-  var form = document.getElementById('leadForm');
-  if(!form) return;
-
-  var nameInput     = document.getElementById('nameInput');
-  var contactInput  = document.getElementById('contactInput');
-  var serviceSelect = document.getElementById('serviceSelect');
-  var siteUrlGroup  = document.getElementById('siteUrlGroup');
-  var siteUrlInput  = document.getElementById('siteUrlInput');
-  var promoInput    = document.getElementById('promoInput');
-  var commentInput  = document.getElementById('commentInput');
-  var consentInput  = document.getElementById('consentInput');
-  var consentLabel  = consentInput ? consentInput.closest('.form-consent-label') : null;
-  var contactTypeIn = document.getElementById('contactTypeInput');
-  var hintEl        = document.getElementById('contactHint');
-  var statusEl      = document.getElementById('formStatus');
-  var submitBtn     = form.querySelector('.form-submit');
-  var typeBtns      = form.querySelectorAll('.contact-type-btn');
-  var iframe        = document.getElementById('gasTarget');
-  var currentType   = 'phone';
-
-  var typeConfig = {
-    phone:    { placeholder:'+7 (999) 123-45-67', hint:'Пример: <strong>+7 (999) 123-45-67</strong>',        inputmode:'tel'  },
-    whatsapp: { placeholder:'+7 (999) 123-45-67', hint:'Номер WhatsApp: <strong>+7 (999) 123-45-67</strong>',  inputmode:'tel'  },
-    max:      { placeholder:'+7 (999) 123-45-67', hint:'Номер в MAX: <strong>+7 (999) 123-45-67</strong>',     inputmode:'tel'  },
-    telegram: { placeholder:'@username',           hint:'Username Telegram: <strong>@username</strong>',        inputmode:'text' }
-  };
-
-  function formatPhone(v){
-    var d = v.replace(/\D/g,'');
-    if(d.startsWith('8')) d = '7' + d.slice(1);
-    if(!d.startsWith('7')) d = '7' + d;
-    d = d.slice(0,11);
-    var r = '+7';
-    if(d.length > 1)  r += ' (' + d.slice(1,4);
-    if(d.length >= 4) r += ') ' + d.slice(4,7);
-    if(d.length >= 7) r += '-' + d.slice(7,9);
-    if(d.length >= 9) r += '-' + d.slice(9,11);
-    return r;
-  }
-  function formatTelegram(v){ return '@' + v.replace(/[^a-zA-Z0-9_]/g,''); }
-  function emptyContactValue(){ return currentType === 'telegram' ? '@' : '+7 ('; }
-
-  function showError(m){
-    statusEl.className = 'form-status error show';
-    statusEl.textContent = m;
-  }
-  function showInfo(m){
-    statusEl.className = 'form-status show';
-    statusEl.textContent = m;
-  }
-  function clearStatus(){
-    statusEl.className = 'form-status';
-    statusEl.textContent = '';
-  }
-
-  function applyType(type){
-    currentType = type;
-    if(contactTypeIn) contactTypeIn.value = type;
-    typeBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.type === type); });
-    var cfg = typeConfig[type];
-    contactInput.placeholder = cfg.placeholder;
-    contactInput.setAttribute('inputmode', cfg.inputmode);
-    hintEl.innerHTML = cfg.hint;
-    contactInput.value = emptyContactValue();
-  }
-
-  typeBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      applyType(b.dataset.type);
-      contactInput.focus();
-    });
-  });
-
-  contactInput.addEventListener('input', function(e){
-    e.target.value = currentType === 'telegram'
-      ? formatTelegram(e.target.value)
-      : formatPhone(e.target.value);
-  });
-  contactInput.addEventListener('focus', function(){
-    if(!contactInput.value) contactInput.value = emptyContactValue();
-  });
-
-  if(consentInput){
-    consentInput.addEventListener('change', function(){
-      if(consentInput.checked && consentLabel) consentLabel.classList.remove('invalid');
-    });
-  }
-
-  /* Показываем поле "Адрес сайта", только если выбрана услуга с "аудит". */
-  function toggleSiteUrlField(){
-    var isAudit = serviceSelect.value.toLowerCase().indexOf('аудит') !== -1;
-    if (siteUrlGroup) siteUrlGroup.hidden = !isAudit;
-    if (siteUrlInput) {
-      siteUrlInput.required = isAudit;
-      if (!isAudit) siteUrlInput.value = '';
-    }
-  }
-  serviceSelect.addEventListener('change', toggleSiteUrlField);
-  toggleSiteUrlField();
-
-  applyType('phone');
-
-  var activeRequest = null;
-  var TIMEOUT_MS = 20000;
-
-  function completeSuccess(){
-    if (!activeRequest) return;
-    var req = activeRequest;
-    activeRequest = null;
-    clearTimeout(req.timer);
-    submitBtn.disabled = false;
-    submitBtn.textContent = req.prevText;
-
-    clearStatus();
-
-    var formDialog    = document.getElementById('leadFormDialog');
-    var successDialog = document.getElementById('leadSuccessDialog');
-    if(formDialog)    formDialog.hidden    = true;
-    if(successDialog) successDialog.hidden = false;
-
-    var backdrop = document.getElementById('leadModal');
-    if(backdrop) backdrop.scrollTop = 0;
-
-    form.reset();
-    if(consentLabel) consentLabel.classList.remove('invalid');
-    applyType('phone');
-    toggleSiteUrlField();
-  }
-
-  function completeError(msg){
-    if (!activeRequest) return;
-    var req = activeRequest;
-    activeRequest = null;
-    clearTimeout(req.timer);
-    submitBtn.disabled = false;
-    submitBtn.textContent = req.prevText;
-
-    if (currentType === 'telegram') {
-      contactInput.value = formatTelegram(contactInput.value);
-    } else {
-      contactInput.value = formatPhone(contactInput.value);
-    }
-    showError(msg);
-  }
-
-  window.addEventListener('message', function(event){
-    if (!event.data || typeof event.data.ok === 'undefined') return;
-    if (event.data.ok) {
-      completeSuccess();
-    } else {
-      completeError('Не удалось отправить: ' + (event.data.error || 'неизвестная ошибка') +
-                    '. Попробуйте ещё раз или напишите нам в Telegram @albe_web.');
-    }
-  });
-
-  iframe.addEventListener('load', function(){
-    if (!activeRequest) return;
-    setTimeout(function(){
-      if (activeRequest) completeSuccess();
-    }, 700);
-  });
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    clearStatus();
-
-    var name    = nameInput.value.trim();
-    var contact = contactInput.value.trim();
-    var service = serviceSelect.value;
-    var siteUrl = siteUrlInput ? siteUrlInput.value.trim() : '';
-
-    if(name.length < 2){
-      showError('Укажите имя (минимум 2 символа)');
-      nameInput.focus();
-      return;
-    }
-    if(currentType === 'telegram'){
-      if(contact.replace(/^@/,'').length < 4){
-        showError('Укажите Telegram-username (от 4 символов)');
-        contactInput.focus();
-        return;
-      }
-    } else {
-      var digits = contact.replace(/\D/g,'');
-      if(digits.length !== 11){
-        showError('Проверьте номер — должен быть 11 цифр');
-        contactInput.focus();
-        return;
-      }
-    }
-    if(!service){
-      showError('Выберите услугу из списка');
-      serviceSelect.focus();
-      return;
-    }
-    if(service.toLowerCase().indexOf('аудит') !== -1){
-      if(siteUrl.length < 4){
-        showError('Укажите адрес сайта для аудита');
-        if(siteUrlInput) siteUrlInput.focus();
-        return;
-      }
-    }
-    if(!consentInput || !consentInput.checked){
-      if(consentLabel) consentLabel.classList.add('invalid');
-      showError('Необходимо согласие на обработку персональных данных');
-      if(consentInput) consentInput.focus();
-      return;
-    }
-
-    if (activeRequest) return;
-
-    if (currentType !== 'telegram') {
-      contactInput.value = contactInput.value.replace(/\D/g, '');
-    }
-
-    var prevText = submitBtn.textContent;
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Отправляем…';
-    showInfo('Отправляем заявку…');
-
-    activeRequest = {
-      prevText: prevText,
-      timer: setTimeout(function(){
-        if (!activeRequest) return;
-        activeRequest = null;
-        submitBtn.disabled = false;
-        submitBtn.textContent = prevText;
-        if (currentType === 'telegram') {
-          contactInput.value = formatTelegram(contactInput.value);
-        } else {
-          contactInput.value = formatPhone(contactInput.value);
-        }
-        showError('Сервер не отвечает. Попробуйте ещё раз или напишите нам в Telegram @albe_web.');
-      }, TIMEOUT_MS)
-    };
-
-    form.submit();
-  });
-})();
-</script>
+<script>(function(){var b=document.getElementById('burgerBtn'),n=document.getElementById('mobileNav');if(!b||!n)return;function setState(o){n.classList.toggle('open',o);document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false')}b.addEventListener('click',function(){setState(!n.classList.contains('open'))});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setState(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open'))setState(false)})})();</script>
+<script>(function(){var h=document.getElementById('siteHeader');if(!h)return;function s(){if(window.scrollY>30)h.classList.add('scrolled');else h.classList.remove('scrolled')}window.addEventListener('scroll',s,{passive:true});s()})();</script>
+<script>(function(){var modal=document.getElementById('leadModal');if(!modal)return;var promoInput=document.getElementById('promoInput');var lastFocus=null;function openModal(prefillPromo,prefillService){lastFocus=document.activeElement;var formDialog=document.getElementById('leadFormDialog');var successDialog=document.getElementById('leadSuccessDialog');if(formDialog)formDialog.hidden=false;if(successDialog)successDialog.hidden=true;var sbw=(window.CSS&&CSS.supports&&CSS.supports('scrollbar-gutter','stable'))?0:(window.innerWidth-document.documentElement.clientWidth);document.documentElement.style.setProperty('--sbw',sbw+'px');modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');var statusEl=document.getElementById('formStatus');if(statusEl){statusEl.className='form-status';statusEl.textContent=''}if(prefillPromo&&promoInput){promoInput.value=prefillPromo}if(prefillService){var select=document.getElementById('serviceSelect');if(select){for(var i=0;i<select.options.length;i++){if(select.options[i].value===prefillService){select.selectedIndex=i;break}}if(select.dispatchEvent)select.dispatchEvent(new Event('change'))}}requestAnimationFrame(function(){var firstInput=modal.querySelector('#leadFormDialog input, #leadFormDialog select, #leadFormDialog textarea, #leadFormDialog button');if(firstInput)firstInput.focus({preventScroll:true})})}function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');document.documentElement.style.removeProperty('--sbw');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}window.__openLeadModal=openModal;document.addEventListener('click',function(e){var el=e.target.closest('[data-open-modal]');if(!el)return;e.preventDefault();var mobileNav=document.getElementById('mobileNav');if(mobileNav&&mobileNav.classList.contains('open')){document.body.classList.remove('menu-open');mobileNav.classList.remove('open');var burger=document.getElementById('burgerBtn');if(burger)burger.setAttribute('aria-expanded','false')}openModal(undefined,el.dataset.service)});modal.querySelectorAll('[data-close-modal]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();closeModal()})});modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()})})();</script>
+<script>(function(){var form=document.getElementById('leadForm');if(!form)return;var nameInput=document.getElementById('nameInput');var contactInput=document.getElementById('contactInput');var serviceSelect=document.getElementById('serviceSelect');var promoInput=document.getElementById('promoInput');var commentInput=document.getElementById('commentInput');var consentInput=document.getElementById('consentInput');var consentLabel=consentInput?consentInput.closest('.form-consent-label'):null;var contactTypeIn=document.getElementById('contactTypeInput');var hintEl=document.getElementById('contactHint');var statusEl=document.getElementById('formStatus');var submitBtn=form.querySelector('.form-submit');var typeBtns=form.querySelectorAll('.contact-type-btn');var iframe=document.getElementById('gasTarget');var currentType='phone';var typeConfig={phone:{placeholder:'+7 (999) 123-45-67',hint:'Пример: <strong>+7 (999) 123-45-67</strong>',inputmode:'tel'},whatsapp:{placeholder:'+7 (999) 123-45-67',hint:'Номер WhatsApp: <strong>+7 (999) 123-45-67</strong>',inputmode:'tel'},max:{placeholder:'+7 (999) 123-45-67',hint:'Номер в MAX: <strong>+7 (999) 123-45-67</strong>',inputmode:'tel'},telegram:{placeholder:'@username',hint:'Username Telegram: <strong>@username</strong>',inputmode:'text'}};function formatPhone(v){var d=v.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(!d.startsWith('7'))d='7'+d;d=d.slice(0,11);var r='+7';if(d.length>1)r+=' ('+d.slice(1,4);if(d.length>=4)r+=') '+d.slice(4,7);if(d.length>=7)r+='-'+d.slice(7,9);if(d.length>=9)r+='-'+d.slice(9,11);return r}function formatTelegram(v){return '@'+v.replace(/[^a-zA-Z0-9_]/g,'')}function emptyContactValue(){return currentType==='telegram'?'@':'+7 ('}function showError(m){statusEl.className='form-status error show';statusEl.textContent=m}function showInfo(m){statusEl.className='form-status show';statusEl.textContent=m}function clearStatus(){statusEl.className='form-status';statusEl.textContent=''}function applyType(type){currentType=type;if(contactTypeIn)contactTypeIn.value=type;typeBtns.forEach(function(b){b.classList.toggle('active',b.dataset.type===type)});var cfg=typeConfig[type];contactInput.placeholder=cfg.placeholder;contactInput.setAttribute('inputmode',cfg.inputmode);hintEl.innerHTML=cfg.hint;contactInput.value=emptyContactValue()}typeBtns.forEach(function(b){b.addEventListener('click',function(){applyType(b.dataset.type);contactInput.focus()})});contactInput.addEventListener('input',function(e){e.target.value=currentType==='telegram'?formatTelegram(e.target.value):formatPhone(e.target.value)});contactInput.addEventListener('focus',function(){if(!contactInput.value)contactInput.value=emptyContactValue()});if(consentInput){consentInput.addEventListener('change',function(){if(consentInput.checked&&consentLabel)consentLabel.classList.remove('invalid')})}applyType('phone');var activeRequest=null;var TIMEOUT_MS=20000;function completeSuccess(){if(!activeRequest)return;var req=activeRequest;activeRequest=null;clearTimeout(req.timer);submitBtn.disabled=false;submitBtn.textContent=req.prevText;clearStatus();var formDialog=document.getElementById('leadFormDialog');var successDialog=document.getElementById('leadSuccessDialog');if(formDialog)formDialog.hidden=true;if(successDialog)successDialog.hidden=false;var backdrop=document.getElementById('leadModal');if(backdrop)backdrop.scrollTop=0;form.reset();if(consentLabel)consentLabel.classList.remove('invalid');applyType('phone')}function completeError(msg){if(!activeRequest)return;var req=activeRequest;activeRequest=null;clearTimeout(req.timer);submitBtn.disabled=false;submitBtn.textContent=req.prevText;if(currentType==='telegram'){contactInput.value=formatTelegram(contactInput.value)}else{contactInput.value=formatPhone(contactInput.value)}showError(msg)}window.addEventListener('message',function(event){if(!event.data||typeof event.data.ok==='undefined')return;if(event.data.ok){completeSuccess()}else{completeError('Не удалось отправить: '+(event.data.error||'неизвестная ошибка')+'. Попробуйте ещё раз или напишите нам в Telegram @albe_web.')}});iframe.addEventListener('load',function(){if(!activeRequest)return;setTimeout(function(){if(activeRequest)completeSuccess()},700)});form.addEventListener('submit',function(e){e.preventDefault();clearStatus();var name=nameInput.value.trim();var contact=contactInput.value.trim();var service=serviceSelect.value;if(name.length<2){showError('Укажите имя (минимум 2 символа)');nameInput.focus();return}if(currentType==='telegram'){if(contact.replace(/^@/,'').length<4){showError('Укажите Telegram-username (от 4 символов)');contactInput.focus();return}}else{var digits=contact.replace(/\D/g,'');if(digits.length!==11){showError('Проверьте номер — должен быть 11 цифр');contactInput.focus();return}}if(!service){showError('Выберите услугу из списка');serviceSelect.focus();return}if(!consentInput||!consentInput.checked){if(consentLabel)consentLabel.classList.add('invalid');showError('Необходимо согласие на обработку персональных данных');if(consentInput)consentInput.focus();return}if(activeRequest)return;if(currentType!=='telegram'){contactInput.value=contactInput.value.replace(/\D/g,'')}var prevText=submitBtn.textContent;submitBtn.disabled=true;submitBtn.textContent='Отправляем…';showInfo('Отправляем заявку…');activeRequest={prevText:prevText,timer:setTimeout(function(){if(!activeRequest)return;activeRequest=null;submitBtn.disabled=false;submitBtn.textContent=prevText;if(currentType==='telegram'){contactInput.value=formatTelegram(contactInput.value)}else{contactInput.value=formatPhone(contactInput.value)}showError('Сервер не отвечает. Попробуйте ещё раз или напишите нам в Telegram @albe_web.')},TIMEOUT_MS)};form.submit()})})();</script>
