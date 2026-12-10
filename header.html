@@ -248,9 +248,7 @@
 </script>
 
 <script>
-/* --- Отправка формы: нативный POST в скрытый iframe + ответ через postMessage.
-       Перед отправкой контакт очищается: только цифры для телефона/WhatsApp/MAX,
-       @username — для Telegram. --- */
+/* --- Отправка формы: нативный POST в скрытый iframe + ответ через postMessage. --- */
 (function(){
   var form = document.getElementById('leadForm');
   if(!form) return;
@@ -340,52 +338,67 @@
 
   applyType('phone');
 
-  /* Слушаем ответ от Apps Script (postMessage из iframe). */
-  window.addEventListener('message', function(event){
-    if (!/googleusercontent\.com|script\.google\.com/.test(event.origin)) return;
-    if (event.source !== iframe.contentWindow) return;
-    if (!event.data || typeof event.data.ok === 'undefined') return;
-    finishRequest(event.data);
-  });
-
   var activeRequest = null;
-  var TIMEOUT_MS = 15000;
+  var TIMEOUT_MS = 20000;
 
-  function finishRequest(result){
+  function completeSuccess(){
     if (!activeRequest) return;
     var req = activeRequest;
     activeRequest = null;
     clearTimeout(req.timer);
-    if (req.prevText !== undefined) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = req.prevText;
-    }
+    submitBtn.disabled = false;
+    submitBtn.textContent = req.prevText;
 
-    if (result.ok) {
-      clearStatus();
+    clearStatus();
 
-      var formDialog    = document.getElementById('leadFormDialog');
-      var successDialog = document.getElementById('leadSuccessDialog');
-      if(formDialog)    formDialog.hidden    = true;
-      if(successDialog) successDialog.hidden = false;
+    var formDialog    = document.getElementById('leadFormDialog');
+    var successDialog = document.getElementById('leadSuccessDialog');
+    if(formDialog)    formDialog.hidden    = true;
+    if(successDialog) successDialog.hidden = false;
 
-      var backdrop = document.getElementById('leadModal');
-      if(backdrop) backdrop.scrollTop = 0;
+    var backdrop = document.getElementById('leadModal');
+    if(backdrop) backdrop.scrollTop = 0;
 
-      form.reset();
-      if(consentLabel) consentLabel.classList.remove('invalid');
-      applyType('phone');
-    } else {
-      /* Восстанавливаем визуальное форматирование — при отправке контакт был "чистым". */
-      if (currentType === 'telegram') {
-        contactInput.value = formatTelegram(contactInput.value);
-      } else {
-        contactInput.value = formatPhone(contactInput.value);
-      }
-      showError('Не удалось отправить: ' + (result.error || 'неизвестная ошибка') +
-                '. Попробуйте ещё раз или напишите нам в Telegram @albe_web.');
-    }
+    form.reset();
+    if(consentLabel) consentLabel.classList.remove('invalid');
+    applyType('phone');
   }
+
+  function completeError(msg){
+    if (!activeRequest) return;
+    var req = activeRequest;
+    activeRequest = null;
+    clearTimeout(req.timer);
+    submitBtn.disabled = false;
+    submitBtn.textContent = req.prevText;
+
+    if (currentType === 'telegram') {
+      contactInput.value = formatTelegram(contactInput.value);
+    } else {
+      contactInput.value = formatPhone(contactInput.value);
+    }
+    showError(msg);
+  }
+
+  /* Основной путь: postMessage из Apps Script (через window.top). */
+  window.addEventListener('message', function(event){
+    if (!event.data || typeof event.data.ok === 'undefined') return;
+    if (event.data.ok) {
+      completeSuccess();
+    } else {
+      completeError('Не удалось отправить: ' + (event.data.error || 'неизвестная ошибка') +
+                    '. Попробуйте ещё раз или напишите нам в Telegram @albe_web.');
+    }
+  });
+
+  /* Резервный путь: если postMessage не долетел, но iframe загрузился —
+     значит, запрос прошёл, Apps Script ответил. Считаем успехом. */
+  iframe.addEventListener('load', function(){
+    if (!activeRequest) return;
+    setTimeout(function(){
+      if (activeRequest) completeSuccess();
+    }, 700);
+  });
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -428,8 +441,7 @@
 
     if (activeRequest) return;
 
-    /* Чистим контакт перед отправкой: только цифры для телефона/WA/MAX,
-       @username — для Telegram. form.submit() зафиксирует это значение. */
+    /* Только цифры для телефона/WA/MAX. Telegram оставляем как есть. */
     if (currentType !== 'telegram') {
       contactInput.value = contactInput.value.replace(/\D/g, '');
     }
@@ -446,7 +458,6 @@
         activeRequest = null;
         submitBtn.disabled = false;
         submitBtn.textContent = prevText;
-        /* Возвращаем форматирование, чтобы форма выглядела нормально. */
         if (currentType === 'telegram') {
           contactInput.value = formatTelegram(contactInput.value);
         } else {
@@ -456,8 +467,6 @@
       }, TIMEOUT_MS)
     };
 
-    /* Нативная отправка в скрытый iframe. form.submit() синхронно
-       снимает данные с полей — уходит именно очищенный контакт. */
     form.submit();
   });
 })();
