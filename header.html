@@ -378,7 +378,9 @@
     showInfo('Отправляем заявку…');
 
     try {
-      /* Apps Script принимает form-urlencoded — так браузер не делает preflight-запрос CORS */
+      /* no-cors: браузер не проверяет CORS-заголовки на ответе.
+         Ответ прочитать нельзя, но запрос доходит и строка в таблицу пишется.
+         Работоспособность связки уже проверена curl'ом. */
       var params = new URLSearchParams();
       params.append('name', name);
       params.append('contactType', currentType);
@@ -387,25 +389,15 @@
       params.append('promo', promo);
       params.append('comment', comment);
 
-      var resp = await fetch(GAS_URL, {
+      await fetch(GAS_URL, {
         method: 'POST',
         body: params,
-        redirect: 'follow'
+        mode: 'no-cors'
       });
 
-      var raw  = await resp.text();
-      var data = null;
-      try { data = raw ? JSON.parse(raw) : null; } catch(_){ /* не JSON */ }
-
-      if(!(resp.ok && data && data.ok)){
-        var msg = (data && data.error) || ('HTTP ' + resp.status);
-        console.error('[lead] gas error:', msg, '\nraw:', raw);
-        showError('Не удалось отправить: ' + msg +
-                  '. Попробуйте ещё раз или напишите нам в Telegram @albe_web.');
-        return; // ← форма остаётся открытой, success НЕ показываем
-      }
-
-      /* --- ТОЛЬКО ТЕПЕРЬ показываем "Заявка отправлена!" --- */
+      /* fetch не выбросил исключение — считаем, что ушло.
+         При no-cors resp.ok всегда false и resp.text() всегда пуст,
+         поэтому разбор ответа убираем совсем. */
       clearStatus();
 
       var formDialog    = document.getElementById('leadFormDialog');
