@@ -70,7 +70,6 @@
             <button type="button" class="contact-type-btn" data-type="telegram">Telegram</button>
           </div>
         </div>
-        <!-- contactType отправляется вместе с формой -->
         <input type="hidden" id="contactTypeInput" name="contactType" value="phone">
         <div class="form-group">
           <label class="form-label" for="contactInput">Контакт</label>
@@ -250,7 +249,8 @@
 
 <script>
 /* --- Отправка формы: нативный POST в скрытый iframe + ответ через postMessage.
-       Никакого fetch, никаких CORS-ограничений, никаких no-cors. --- */
+       Перед отправкой контакт очищается: только цифры для телефона/WhatsApp/MAX,
+       @username — для Telegram. --- */
 (function(){
   var form = document.getElementById('leadForm');
   if(!form) return;
@@ -376,6 +376,12 @@
       if(consentLabel) consentLabel.classList.remove('invalid');
       applyType('phone');
     } else {
+      /* Восстанавливаем визуальное форматирование — при отправке контакт был "чистым". */
+      if (currentType === 'telegram') {
+        contactInput.value = formatTelegram(contactInput.value);
+      } else {
+        contactInput.value = formatPhone(contactInput.value);
+      }
       showError('Не удалось отправить: ' + (result.error || 'неизвестная ошибка') +
                 '. Попробуйте ещё раз или напишите нам в Telegram @albe_web.');
     }
@@ -420,7 +426,13 @@
       return;
     }
 
-    if (activeRequest) return; // защита от двойного submit
+    if (activeRequest) return;
+
+    /* Чистим контакт перед отправкой: только цифры для телефона/WA/MAX,
+       @username — для Telegram. form.submit() зафиксирует это значение. */
+    if (currentType !== 'telegram') {
+      contactInput.value = contactInput.value.replace(/\D/g, '');
+    }
 
     var prevText = submitBtn.textContent;
     submitBtn.disabled = true;
@@ -434,13 +446,18 @@
         activeRequest = null;
         submitBtn.disabled = false;
         submitBtn.textContent = prevText;
+        /* Возвращаем форматирование, чтобы форма выглядела нормально. */
+        if (currentType === 'telegram') {
+          contactInput.value = formatTelegram(contactInput.value);
+        } else {
+          contactInput.value = formatPhone(contactInput.value);
+        }
         showError('Сервер не отвечает. Попробуйте ещё раз или напишите нам в Telegram @albe_web.');
       }, TIMEOUT_MS)
     };
 
-    /* Нативная отправка формы в скрытый iframe.
-       Браузер шлёт настоящий POST application/x-www-form-urlencoded — как обычная HTML-форма.
-       Apps Script видит поля в e.parameter и возвращает HTML с postMessage-ответом. */
+    /* Нативная отправка в скрытый iframe. form.submit() синхронно
+       снимает данные с полей — уходит именно очищенный контакт. */
     form.submit();
   });
 })();
