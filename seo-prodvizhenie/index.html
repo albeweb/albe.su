@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>SEO-оптимизация сайта в СПб — технический аудит, скорость, Core Web Vitals | ALBE DIGITAL</title>
+<meta name="description" content="SEO-оптимизация сайта в Санкт-Петербурге: технический аудит, скорость, Core Web Vitals (LCP, INP, CLS), микроразметка Schema.org, индексация, исправление ошибок. Бесплатная диагностика. От 40 000 ₽, 150+ проектов.">
+<meta name="keywords" content="seo оптимизация сайта спб, заказать seo оптимизацию сайта, техническая seo оптимизация спб, seo аудит сайта бесплатно спб, бесплатный аудит сайта заказать, seo оптимизация цена спб, оптимизация сайта под поисковые запросы, seo оптимизация корпоративного сайта, проверка seo сайта бесплатно, аудит сайта на ошибки спб, seo оптимизация интернет-магазина спб, ускорение сайта core web vitals, seo оптимизация под google спб, исправление seo ошибок сайта, заказать технический аудит сайта, seo оптимизация лендинга, оптимизация сайта под мобильные, бесплатный seo аудит онлайн, albe digital">
+<meta name="author" content="ALBE DIGITAL">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#14171C">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://albe.su/seo-optimizatsiya/">
+<link rel="preload" href="/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/zen-dots.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ALBE DIGITAL">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="SEO-оптимизация сайта в СПб — технический аудит, скорость, Core Web Vitals | ALBE DIGITAL">
+<meta property="og:description" content="Техническая SEO-оптимизация: скорость, Core Web Vitals, микроразметка, индексация, исправление ошибок. Бесплатная диагностика. От 40 000 ₽.">
+<meta property="og:url" content="https://albe.su/seo-optimizatsiya/">
+<meta property="og:image" content="https://albe.su/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SEO-оптимизация сайта в СПб — ALBE DIGITAL">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@albe_web">
+<meta name="twitter:creator" content="@albe_web">
+<meta name="twitter:title" content="SEO-оптимизация сайта в СПб — ALBE DIGITAL">
+<meta name="twitter:description" content="Технический аудит, скорость, Core Web Vitals, микроразметка, индексация. Бесплатная диагностика. От 40 000 ₽.">
+<meta name="twitter:url" content="https://albe.su/seo-optimizatsiya/">
+<meta name="twitter:image" content="https://albe.su/images/og-image.jpg">
+
+<style>
+/* ============ /seo-optimizatsiya/ — page-specific CSS ============
+   База (.section, .section-header, .hero-stats, .stat-*, .mission-*,
+   .competences-*, .tech-item, .steps-*, .step-*, .cases-*, .case-*,
+   .faq-*, .service-*, .contacts-cta, .reveal) — из /style.css
+   =============================================================== */
+
+/* Цветовые акценты секций */
+#approach{--sec-a:245,183,0}
+#what{--sec-a:16,185,129}
+#cwi{--sec-a:6,182,212}
+#tools{--sec-a:139,92,246}
+#process{--sec-a:245,183,0}
+#cases{--sec-a:16,185,129}
+#pricing{--sec-a:6,182,212}
+#faq{--sec-a:139,92,246}
+#related{--sec-a:245,183,0}
+
+/* HERO-ABOUT */
+.hero-about{position:relative;padding:150px 0 70px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 30% 30%,rgba(18,21,26,.65) 0%,rgba(18,21,26,.25) 55%,transparent 85%)}
+.hero-about::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(245,183,0,.5),transparent);box-shadow:0 0 20px rgba(245,183,0,.4)}
+.hero-eyebrow{font-family:var(--ff-geist);font-size:.72rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.hero-about h1{font-family:var(--ff-geist);font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:26px;max-width:960px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.hero-about h1 .grad{background:linear-gradient(135deg,var(--gold) 0%,#FFE07A 55%,var(--gold-2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 40px rgba(245,183,0,.35))}
+.hero-about .lead{font-size:clamp(1rem,1.5vw,1.18rem);color:var(--muted);max-width:820px;line-height:1.75;margin-bottom:36px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero-about .lead strong{color:var(--gold);font-weight:500}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.hero-tag{position:relative;display:inline-block;padding:11px 18px;font-size:.84rem;font-weight:500;letter-spacing:.02em;color:var(--gold);border:1px solid rgba(245,183,0,.35);background:rgba(20,23,28,.6);backdrop-filter:blur(6px);transition:all var(--tr-fast)}
+.hero-tag:nth-child(2){color:var(--green);border-color:rgba(16,185,129,.35)}
+.hero-tag:nth-child(3){color:var(--cyan);border-color:rgba(6,182,212,.35)}
+.hero-tag:nth-child(4){color:var(--purple);border-color:rgba(139,92,246,.35)}
+.hero-tag:nth-child(5){color:var(--gold);border-color:rgba(245,183,0,.35)}
+.hero-tag:nth-child(6){color:var(--green);border-color:rgba(16,185,129,.35)}
+.hero-tag:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,183,0,.2);background:rgba(20,23,28,.85)}
+.hero-about .hero-stats{opacity:1;animation:none;margin:0;max-width:520px}
+
+/* MISSION-COPY */
+.mission-copy{max-width:900px}
+.mission-copy p{font-size:1.02rem;line-height:1.78;color:var(--muted);margin-bottom:20px}
+.mission-copy p:last-child{margin-bottom:0}
+.mission-copy strong{color:var(--gold);font-weight:500}
+
+/* CWI-таблица (уникальный блок для этой страницы) */
+.cwi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cwi-card{padding:28px;background:var(--card-bg);border:var(--brd);border-top:2px solid rgb(var(--sec-a));position:relative;transition:all var(--tr-slow)}
+.cwi-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.5);border-color:rgba(var(--sec-a),.45)}
+.cwi-code{font-family:'Courier New',monospace;font-size:1.3rem;font-weight:700;color:rgb(var(--sec-a));letter-spacing:.04em;margin-bottom:8px;text-shadow:0 0 20px rgba(var(--sec-a),.4)}
+.cwi-name{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.16em;font-weight:500;margin-bottom:16px;display:block}
+.cwi-card h3{font-size:1.05rem;margin-bottom:10px}
+.cwi-card p{font-size:.9rem;color:var(--muted);line-height:1.65;margin-bottom:14px}
+.cwi-threshold{display:flex;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:var(--brd)}
+.cwi-badge{font-size:.72rem;padding:5px 12px;background:rgba(var(--sec-a),.08);border:1px solid rgba(var(--sec-a),.28);color:rgb(var(--sec-a));font-weight:500;letter-spacing:.02em}
+.cwi-badge.bad{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.3);color:#fca5a5}
+.cwi-badge.ok{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.3);color:#a7f3d0}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pricing-card{padding:32px 24px;background:var(--card-bg);border:var(--brd);position:relative;transition:all var(--tr-slow);display:flex;flex-direction:column}
+.pricing-card.featured{border-color:rgba(245,183,0,.5);background:linear-gradient(180deg,rgba(245,183,0,.06),var(--card-bg))}
+.pricing-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.45);border-color:rgba(var(--sec-a),.4)}
+.pricing-name{font-family:var(--ff-geist);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:rgb(var(--sec-a));font-weight:500;margin-bottom:12px;display:block}
+.pricing-card h3{font-size:1.1rem;margin-bottom:10px;line-height:1.3}
+.pricing-price{font-family:var(--ff-geist);font-weight:500;font-size:clamp(1.3rem,2.5vw,1.7rem);color:#fff;line-height:1.1;margin-bottom:4px}
+.pricing-period{font-size:.78rem;color:var(--dim);margin-bottom:18px;display:block}
+.pricing-list{display:flex;flex-direction:column;gap:10px;margin:18px 0 24px;padding-top:18px;border-top:var(--brd);flex:1}
+.pricing-list li{font-size:.84rem;color:var(--muted);padding-left:20px;position:relative;line-height:1.5}
+.pricing-list li::before{content:'';position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:rgb(var(--sec-a));box-shadow:0 0 8px rgba(var(--sec-a),.6)}
+.pricing-cta{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:14px 20px;background:rgb(var(--sec-a));color:var(--bg-3);font-family:inherit;font-weight:500;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;transition:all var(--tr-mid);border:none;text-decoration:none;text-align:center;cursor:pointer}
+.pricing-cta:hover{background:rgba(var(--sec-a),.85);transform:translateY(-2px);box-shadow:0 10px 30px rgba(var(--sec-a),.4);color:var(--bg-3)}
+
+/* Обёртка для service-item */
+a.service-item{color:inherit;text-decoration:none;display:grid}
+a.service-item:hover{color:inherit}
+
+/* Адаптив */
+@media(max-width:1100px){.cwi-grid{grid-template-columns:1fr 1fr}.pricing-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.hero-about{padding:110px 0 50px}.hero-about .hero-stats{max-width:100%}}
+@media(max-width:640px){.cwi-grid,.pricing-grid{grid-template-columns:1fr}.pricing-card{padding:20px}.hero-tag{padding:9px 14px;font-size:.8rem}}
+</style>
+</head>
+<body>
+
+<canvas id="siteCanvas" class="site-canvas" aria-hidden="true"></canvas>
+
+<!-- ===== ШАПКА ПОДКЛЮЧАЕТСЯ ИЗ /header.html ===== -->
+<div id="header-placeholder"></div>
+
+<main>
+
+  <!-- Хлебные крошки -->
+  <nav aria-label="Хлебные крошки" style="position:relative;z-index:2;padding:100px 0 0;font-size:.8rem;color:var(--dim)">
+    <div class="container">
+      <a href="/" style="color:var(--muted)">Главная</a>
+      <span style="margin:0 8px;opacity:.5">/</span>
+      <span style="color:var(--gold)">SEO-оптимизация</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-about">
+    <div class="container">
+      <div class="hero-eyebrow">SEO-оптимизация сайта</div>
+      <h1>SEO-оптимизация сайта в СПб — <span class="grad">технический «ремонт» под Яндекс и Google</span></h1>
+      <p class="lead">Приводим сайт в соответствие с требованиями поисковых систем: <strong>скорость</strong>, <strong>Core Web Vitals</strong>, микроразметка, индексация, исправление ошибок 4xx/5xx, дубли, мобильная версия. Не «продвижение с обещаниями» — конкретный технический результат, который можно проверить в Search Console и Вебмастере. От 40 000 ₽.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Технический аудит</span>
+        <span class="hero-tag">Core Web Vitals</span>
+        <span class="hero-tag">PageSpeed 90+</span>
+        <span class="hero-tag">Schema.org</span>
+        <span class="hero-tag">Индексация</span>
+        <span class="hero-tag">Бесплатная диагностика</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-number">200+</div><div class="stat-label">пунктов чек-листа</div></div>
+        <div class="stat-item"><div class="stat-number">90+</div><div class="stat-label">PageSpeed</div></div>
+        <div class="stat-item"><div class="stat-number">14</div><div class="stat-label">дней на аудит</div></div>
+        <div class="stat-item"><div class="stat-number">150+</div><div class="stat-label">проектов</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 — ПОДХОД -->
+  <section id="approach" class="section" data-wm="01">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="01 — ПОДХОД">Что такое SEO-оптимизация и чем она отличается от продвижения</h2>
+      </div>
+      <div class="mission-copy">
+        <p><strong>SEO-продвижение</strong> — это системная работа над ростом позиций: семантика, контент, ссылки, поведенческие факторы, KPI. Это долгий процесс, измеряется месяцами.</p>
+        <p><strong>SEO-оптимизация</strong> — это приведение сайта в соответствие с техническими требованиями поисковых систем. Это «ремонт»: устраняем ошибки, ускоряем загрузку, чиним индексацию, размечаем структуру. Результат можно измерить сразу — в Search Console, Вебмастере, PageSpeed Insights.</p>
+        <p><strong>Зачем это нужно.</strong> Если сайт медленный, с ошибками 404, дублями и кривой микроразметкой — любые вложения в продвижение уходят в песок. Поисковики просто не могут нормально его проиндексировать и ранжировать. Поэтому SEO-оптимизация — это <strong>фундамент</strong>, без которого нет смысла вкладываться в контент и ссылки.</p>
+        <p><strong>Что мы делаем.</strong> Проверяем 200+ параметров: скорость, Core Web Vitals, краулинговый бюджет, индексацию, robots.txt, sitemap.xml, дубли, канонизацию, микроразметку, мобильную версию, HTTPS, ошибки сервера, редиректы, битые ссылки. На выходе — отчёт с приоритетами и исправленный сайт.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — ЧТО ВХОДИТ -->
+  <section id="what" class="section" data-wm="02">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="02 — ЧТО ВХОДИТ">Что входит в SEO-оптимизацию</h2>
+      </div>
+      <div class="mission-grid">
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div class="advantage-number">01</div>
+          <h3 class="advantage-title">Скорость сайта</h3>
+          <p class="advantage-text">Оптимизация LCP, INP, CLS. Сжатие изображений, lazy-load, кэширование, CDN, минификация CSS/JS.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+          <div class="advantage-number">02</div>
+          <h3 class="advantage-title">Индексация</h3>
+          <p class="advantage-text">robots.txt, sitemap.xml, канонизация, устранение дублей, краулинговый бюджет, ошибки 4xx/5xx.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <div class="advantage-number">03</div>
+          <h3 class="advantage-title">Микроразметка</h3>
+          <p class="advantage-text">Schema.org (JSON-LD), Open Graph, Twitter Cards. Расширенные сниппеты в выдаче Яндекса и Google.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div class="advantage-number">04</div>
+          <h3 class="advantage-title">HTTPS и безопасность</h3>
+          <p class="advantage-text">SSL-сертификат, HSTS, редиректы HTTP→HTTPS, защита от вредоносного кода, заголовки безопасности.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+          <div class="advantage-number">05</div>
+          <h3 class="advantage-title">Мобильная версия</h3>
+          <p class="advantage-text">Адаптив, мобильная выдача, Mobile-First Indexing, touch-таргеты, читаемость без зума.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div>
+          <div class="advantage-number">06</div>
+          <h3 class="advantage-title">Редиректы и ссылки</h3>
+          <p class="advantage-text">Устранение цепочек 301/302, битых ссылок, «мягких 404», настройка ЧПУ, склейка зеркал.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+          <div class="advantage-number">07</div>
+          <h3 class="advantage-title">Структура URL и навигация</h3>
+          <p class="advantage-text">ЧПУ, хлебные крошки, внутренняя перелинковка, семантическая структура, меню, фильтры.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div class="advantage-number">08</div>
+          <h3 class="advantage-title">Аналитика и отчёты</h3>
+          <p class="advantage-text">Яндекс.Метрика, Search Console, Вебмастер. Настройка целей, мониторинг ошибок, отчёт до/после.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — CORE WEB VITALS -->
+  <section id="cwi" class="section" data-wm="03">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="03 — CORE WEB VITALS">Core Web Vitals — метрики, которые влияют на ранжирование</h2>
+      </div>
+      <p class="mission-copy" style="margin-bottom:32px;max-width:none">Google и Яндекс используют Core Web Vitals как сигнал качества страницы. Если LCP, INP или CLS в красной зоне — сайт теряет позиции независимо от контента и ссылок. Мы выводим все три метрики в зелёную зону и фиксируем результат в отчёте.</p>
+      <div class="cwi-grid">
+        <div class="cwi-card">
+          <div class="cwi-code">LCP</div>
+          <span class="cwi-name">Largest Contentful Paint</span>
+          <h3>Скорость загрузки главного контента</h3>
+          <p>Время до отображения самого крупного элемента (изображение, заголовок, блок). Показывает, как быстро пользователь видит «главное» на странице.</p>
+          <div class="cwi-threshold">
+            <span class="cwi-badge bad">плохо: &gt; 4.0 с</span>
+            <span class="cwi-badge ok">норма: &lt; 2.5 с</span>
+          </div>
+        </div>
+        <div class="cwi-card">
+          <div class="cwi-code">INP</div>
+          <span class="cwi-name">Interaction to Next Paint</span>
+          <h3>Отзывчивость интерфейса</h3>
+          <p>Время отклика на действия пользователя: клики, тапы, ввод. Заменил FID с марта 2024. Показывает, насколько «тормозит» сайт при взаимодействии.</p>
+          <div class="cwi-threshold">
+            <span class="cwi-badge bad">плохо: &gt; 500 мс</span>
+            <span class="cwi-badge ok">норма: &lt; 200 мс</span>
+          </div>
+        </div>
+        <div class="cwi-card">
+          <div class="cwi-code">CLS</div>
+          <span class="cwi-name">Cumulative Layout Shift</span>
+          <h3>Визуальная стабильность</h3>
+          <p>Суммарное смещение элементов при загрузке. Показывает, «прыгает» ли контент, пока страница грузится. Плохой CLS — случайные клики и раздражение.</p>
+          <div class="cwi-threshold">
+            <span class="cwi-badge bad">плохо: &gt; 0.25</span>
+            <span class="cwi-badge ok">норма: &lt; 0.1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — ИНСТРУМЕНТЫ -->
+  <section id="tools" class="section" data-wm="04">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="04 — ИНСТРУМЕНТЫ">Чем проверяем и оптимизируем</h2>
+      </div>
+      <div class="competences-grid">
+        <div class="competence-card">
+          <h3>Технический аудит</h3>
+          <p>Краулинг и анализ</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">Screaming Frog</div><div class="tech-item">Sitebulb</div><div class="tech-item">Netpeak Spider</div><div class="tech-item">Ahrefs Site Audit</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Скорость и CWV</h3>
+          <p>Core Web Vitals</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">PageSpeed Insights</div><div class="tech-item">Lighthouse</div><div class="tech-item">WebPageTest</div><div class="tech-item">GTmetrix</div><div class="tech-item">Chrome UX Report</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Индексация</h3>
+          <p>Вебмастер и GSC</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">Яндекс.Вебмастер</div><div class="tech-item">Google Search Console</div><div class="tech-item">Bing Webmaster</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Микроразметка</h3>
+          <p>Schema.org</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">JSON-LD</div><div class="tech-item">Schema Markup Validator</div><div class="tech-item">Rich Results Test</div><div class="tech-item">Open Graph</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Аналитика</h3>
+          <p>Метрики и отчёты</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">Яндекс.Метрика</div><div class="tech-item">GA4</div><div class="tech-item">Looker Studio</div><div class="tech-item">Topvisor</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Реализация</h3>
+          <p>Правки на сайте</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">HTML / CSS</div><div class="tech-item">JavaScript</div><div class="tech-item">React / Next.js</div><div class="tech-item">Node.js</div><div class="tech-item">.htaccess / Nginx</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — ПРОЦЕСС -->
+  <section id="process" class="section" data-wm="05">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="05 — ПРОЦЕСС">Как проходит SEO-оптимизация</h2>
+      </div>
+      <div class="steps-container">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Бесплатная диагностика</h3>
+            <p>Проверяем скорость, индексацию, ошибки. Показываем, где сайт «болеет» и сколько это стоит бизнесу.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div>
+            <h3>Технический аудит</h3>
+            <p>200+ пунктов: краулинг, скорость, CWV, микроразметка, редиректы, дубли, битые ссылки.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Приоритизация и план</h3>
+            <p>Разделяем на «срочное» и «важное». Фиксируем сроки, ответственных и ожидаемый эффект.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div>
+            <h3>Исправления на сайте</h3>
+            <p>Вносим правки: код, конфиги сервера, разметка, редиректы, скорость. Еженедельные отчёты.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 — КЕЙСЫ -->
+  <section id="cases" class="section" data-wm="06">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="06 — КЕЙСЫ">Результаты SEO-оптимизации</h2>
+        <a href="/ready-sites/" class="section-more-btn">Все кейсы →</a>
+      </div>
+      <div class="cases-grid">
+        <article class="case-card">
+          <div class="case-media"><img src="/images/01.webp" alt="Albe Digital — SEO-оптимизация лендинга на чистом коде" loading="lazy" width="640" height="360"></div>
+          <div class="case-body">
+            <div class="case-num">01 / ЛЕНДИНГ</div>
+            <div class="case-title-row"><h3>Albe Digital</h3><span class="case-tag">Agency</span></div>
+            <p class="case-desc">Премиальный лендинг на чистом коде. PageSpeed 98/100, Core Web Vitals в зелёной зоне, полное SEO и Schema.org.</p>
+            <div class="case-tech"><span>HTML</span><span>CSS</span><span>JS</span></div>
+            <a href="https://albe.su/" class="case-visit" target="_blank" rel="noopener">Смотреть сайт ↗</a>
+            <div class="case-metrics">
+              <div class="case-metric"><span class="label">PageSpeed</span><span class="value">98</span></div>
+              <div class="case-metric"><span class="label">CWV</span><span class="value">зелёный</span></div>
+              <div class="case-metric"><span class="label">Срок</span><span class="value">21 день</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-media"><img src="/images/02.webp" alt="Электротранспорт BY — техническая оптимизация e-commerce каталога" loading="lazy" width="640" height="360"></div>
+          <div class="case-body">
+            <div class="case-num">02 / E-COMMERCE</div>
+            <div class="case-title-row"><h3>Электротранспорт BY</h3><span class="case-tag">E-com</span></div>
+            <p class="case-desc">Интернет-магазин электротранспорта. Оптимизация каталога, ускорение загрузки, SEO-микроразметка Product/Offer.</p>
+            <div class="case-tech"><span>React</span><span>Laravel</span><span>MySQL</span></div>
+            <div class="case-metrics">
+              <div class="case-metric"><span class="label">Скорость</span><span class="value">+65%</span></div>
+              <div class="case-metric"><span class="label">Конверсия</span><span class="value">+50%</span></div>
+              <div class="case-metric"><span class="label">Срок</span><span class="value">30 дней</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-media"><img src="/images/06.webp" alt="Kingwoods Сочи — SEO-оптимизация сайта недвижимости" loading="lazy" width="640" height="360"></div>
+          <div class="case-body">
+            <div class="case-num">03 / НЕДВИЖИМОСТЬ</div>
+            <div class="case-title-row"><h3>Kingwoods Сочи</h3><span class="case-tag">Realty</span></div>
+            <p class="case-desc">Сайт застройщика. Оптимизация 3D-туров и галерей, lazy-load, канонизация пагинации, микроразметка объектов.</p>
+            <div class="case-tech"><span>Next.js</span><span>Three.js</span><span>CMS</span></div>
+            <a href="https://sochi.kingwoods.ru/" class="case-visit" target="_blank" rel="noopener">Смотреть сайт ↗</a>
+            <div class="case-metrics">
+              <div class="case-metric"><span class="label">LCP</span><span class="value">1.8 с</span></div>
+              <div class="case-metric"><span class="label">Заявки</span><span class="value">+85%</span></div>
+              <div class="case-metric"><span class="label">Срок</span><span class="value">75 дней</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-media"><img src="/images/07.webp" alt="Sculptor Beauty Studio — SEO-оптимизация сайта студии красоты" loading="lazy" width="640" height="360"></div>
+          <div class="case-body">
+            <div class="case-num">04 / BEAUTY</div>
+            <div class="case-title-row"><h3>Sculptor Beauty Studio</h3><span class="case-tag">Beauty</span></div>
+            <p class="case-desc">Сайт студии красоты. Оптимизация изображений, микроразметка услуг, ускорение мобильной версии, Schema.org LocalBusiness.</p>
+            <div class="case-tech"><span>WordPress</span><span>React</span><span>API</span></div>
+            <a href="https://sculptorspb.ru/" class="case-visit" target="_blank" rel="noopener">Смотреть сайт ↗</a>
+            <div class="case-metrics">
+              <div class="case-metric"><span class="label">Скорость</span><span class="value">+60%</span></div>
+              <div class="case-metric"><span class="label">Записи</span><span class="value">+60%</span></div>
+              <div class="case-metric"><span class="label">Срок</span><span class="value">30 дней</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-media"><img src="/images/09.webp" alt="AnatoMia SPA — SEO-оптимизация клиники с YMYL-контентом" loading="lazy" width="640" height="360"></div>
+          <div class="case-body">
+            <div class="case-num">05 / КЛИНИКА</div>
+            <div class="case-title-row"><h3>AnatoMia SPA</h3><span class="case-tag">Clinic</span></div>
+            <p class="case-desc">Сайт клиники. YMYL-оптимизация, E-E-A-T, микроразметка медицинских услуг, исправление ошибок индексации.</p>
+            <div class="case-tech"><span>React</span><span>Laravel</span><span>CMS</span></div>
+            <a href="https://anatomiaspb.ru/" class="case-visit" target="_blank" rel="noopener">Смотреть сайт ↗</a>
+            <div class="case-metrics">
+              <div class="case-metric"><span class="label">Индексация</span><span class="value">+120%</span></div>
+              <div class="case-metric"><span class="label">Записи</span><span class="value">+55%</span></div>
+              <div class="case-metric"><span class="label">Срок</span><span class="value">35 дней</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-media"><img src="/images/03.webp" alt="Pickup Center — техническая оптимизация авто-сайта с каталогом" loading="lazy" width="640" height="360"></div>
+          <div class="case-body">
+            <div class="case-num">06 / АВТО</div>
+            <div class="case-title-row"><h3>Pickup Center</h3><span class="case-tag">Auto</span></div>
+            <p class="case-desc">Сайт по продаже автомобилей. Оптимизация каталога и фильтров, фасетное индексирование, Schema.org Product.</p>
+            <div class="case-tech"><span>Next.js</span><span>Node.js</span><span>PostgreSQL</span></div>
+            <a href="https://www.pickup-center.ru/" class="case-visit" target="_blank" rel="noopener">Смотреть сайт ↗</a>
+            <div class="case-metrics">
+              <div class="case-metric"><span class="label">Каталог</span><span class="value">+40%</span></div>
+              <div class="case-metric"><span class="label">Заявки</span><span class="value">+40%</span></div>
+              <div class="case-metric"><span class="label">Срок</span><span class="value">45 дней</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 — СТОИМОСТЬ -->
+  <section id="pricing" class="section" data-wm="07">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="07 — СТОИМОСТЬ">Стоимость SEO-оптимизации</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <span class="pricing-name">АУДИТ</span>
+          <h3>Технический аудит сайта</h3>
+          <div class="pricing-price">от 40 000 ₽</div>
+          <span class="pricing-period">/ проект · 7–14 дней</span>
+          <ul class="pricing-list">
+            <li>Краулинг 200+ пунктов</li>
+            <li>Анализ скорости и CWV</li>
+            <li>Проверка индексации</li>
+            <li>Аудит микроразметки</li>
+            <li>Отчёт с приоритетами</li>
+            <li>Видеоразбор результатов</li>
+          </ul>
+          <a href="/audit-sayta/" class="pricing-cta">Бесплатно →</a>
+        </div>
+        <div class="pricing-card featured">
+          <span class="pricing-name">ОПТИМИЗАЦИЯ</span>
+          <h3>Техническая оптимизация</h3>
+          <div class="pricing-price">от 80 000 ₽</div>
+          <span class="pricing-period">/ проект · 3–6 недель</span>
+          <ul class="pricing-list">
+            <li>Всё из тарифа «Аудит»</li>
+            <li>Исправление ошибок</li>
+            <li>Ускорение до CWV-зелёной</li>
+            <li>Настройка индексации</li>
+            <li>Микроразметка Schema.org</li>
+            <li>Отчёт до/после</li>
+          </ul>
+          <a href="/#calculator" class="pricing-cta">Рассчитать →</a>
+        </div>
+        <div class="pricing-card">
+          <span class="pricing-name">ПОДДЕРЖКА</span>
+          <h3>Постоянный мониторинг</h3>
+          <div class="pricing-price">от 30 000 ₽</div>
+          <span class="pricing-period">/ месяц</span>
+          <ul class="pricing-list">
+            <li>Мониторинг CWV 24/7</li>
+            <li>Алерты об ошибках</li>
+            <li>Ежемесячный аудит</li>
+            <li>Исправление новых ошибок</li>
+            <li>Обновления безопасности</li>
+            <li>Отчёт в Looker Studio</li>
+          </ul>
+          <a href="/#calculator" class="pricing-cta">Рассчитать →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 — FAQ -->
+  <section id="faq" class="section" data-wm="08">
+    <div class="container">
+      <div class="faq-layout">
+        <aside class="faq-aside">
+          <span class="faq-num-big">08 — FAQ</span>
+          <h2>Частые вопросы о SEO-оптимизации</h2>
+          <p>Отвечаем на ключевые вопросы о технической оптимизации, сроках, цене и разнице с продвижением. Не нашли свой — напишите напрямую.</p>
+          <a href="https://t.me/albe_web" class="faq-cta" target="_blank" rel="noopener">Задать вопрос →</a>
+        </aside>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">01</span><span class="faq-title">Чем SEO-оптимизация отличается от SEO-продвижения?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">SEO-оптимизация — это «ремонт» сайта: скорость, индексация, ошибки, микроразметка, CWV. Результат можно проверить сразу в Search Console и Вебмастере. SEO-продвижение — это долгосрочная работа над позициями: семантика, контент, ссылки, поведенческие. Если нужно и то, и другое — <a href="/seo-prodvizhenie/" style="color:var(--gold);border-bottom:1px solid rgba(245,183,0,.35)">подробнее о продвижении</a>.<div class="faq-tags"><span class="faq-tag">оптимизация</span><span class="faq-tag">продвижение</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">02</span><span class="faq-title">Сколько стоит SEO-оптимизация сайта?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Технический аудит — от 40 000 ₽, полная оптимизация с исправлениями — от 80 000 ₽, постоянный мониторинг — от 30 000 ₽/мес. Точную смету даём после бесплатной диагностики.<div class="faq-tags"><span class="faq-tag">от 40 000 ₽</span><span class="faq-tag">бесплатная диагностика</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">03</span><span class="faq-title">Сколько времени занимает оптимизация?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Технический аудит — 7–14 дней. Полная оптимизация с исправлениями — 3–6 недель. Скорость и CWV обычно выводим в зелёную зону за 2–3 недели. Постоянный мониторинг — на ежемесячной основе.<div class="faq-tags"><span class="faq-tag">3–6 недель</span><span class="faq-tag">аудит 7–14 дней</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">04</span><span class="faq-title">Что такое Core Web Vitals и почему это важно?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Core Web Vitals — это три метрики Google: LCP (скорость загрузки главного контента), INP (отзывчивость интерфейса), CLS (визуальная стабильность). Они напрямую влияют на ранжирование. Если метрики в красной зоне — сайт теряет позиции даже с хорошим контентом.<div class="faq-tags"><span class="faq-tag">LCP</span><span class="faq-tag">INP</span><span class="faq-tag">CLS</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">05</span><span class="faq-title">Можно ли сделать SEO-оптимизацию без продвижения?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, это отдельная услуга. Оптимизация — это «ремонт»: скорость, индексация, ошибки. После неё сайт лучше индексируется и ранжируется даже без активного продвижения. Многие клиенты начинают с оптимизации, а потом подключают продвижение.<div class="faq-tags"><span class="faq-tag">отдельная услуга</span><span class="faq-tag">фундамент</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">06</span><span class="faq-title">Даёте ли гарантию на оптимизацию?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да. Гарантируем вывод Core Web Vitals в зелёную зону, исправление заявленных ошибок, настройку индексации. Фиксируем результат в договоре: до/после в PageSpeed Insights и Search Console. Если что-то не исправлено — доводим бесплатно.<div class="faq-tags"><span class="faq-tag">CWV в зелёной</span><span class="faq-tag">в договоре</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">07</span><span class="faq-title">Работаете с сайтами на CMS?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, работаем с WordPress, Bitrix, Tilda, OpenCart, Joomla, Drupal и кастомными CMS. Ограничения есть — не всё можно исправить без доступа к коду. Но большинство задач решаемы. Для сложных случаев рекомендуем редизайн с переносом на чистый код.<div class="faq-tags"><span class="faq-tag">WordPress</span><span class="faq-tag">Bitrix</span><span class="faq-tag">Tilda</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">08</span><span class="faq-title">Что делать, если сайт под фильтром?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Проводим диагностику: смотрим санкции в Вебмастере и Search Console, анализируем трафик, ссылки, технику. Понимаем причину: Минциус, Баден-Баден, переоптимизация, ссылочный фильтр, Google Spam Update. Разрабатываем план вывода.<div class="faq-tags"><span class="faq-tag">Минциус</span><span class="faq-tag">санкции</span><span class="faq-tag">выход из фильтра</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">09</span><span class="faq-title">Как проходит бесплатная диагностика?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Оставляете заявку — проводим экспресс-аудит: проверяем скорость, индексацию, критические ошибки, CWV. Показываем результаты и говорим, что нужно исправить в первую очередь. Диагностика бесплатная, без обязательств.<div class="faq-tags"><span class="faq-tag">бесплатно</span><span class="faq-tag">экспресс-аудит</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">10</span><span class="faq-title">Можно ли делать оптимизацию самому?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Часть задач — можно: сжать изображения, настроить sitemap, добавить микроразметку. Но глубокая оптимизация требует доступа к коду, серверу и понимания алгоритмов. Ошибки могут навредить сильнее, чем помочь. Если сомневаетесь — начните с аудита.<div class="faq-tags"><span class="faq-tag">DIY</span><span class="faq-tag">аудит</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">11</span><span class="faq-title">Что входит в ежемесячный мониторинг?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Мониторинг CWV 24/7, алерты об ошибках (4xx/5xx, падение индексации, снижение скорости), ежемесячный аудит, исправление новых ошибок, обновления безопасности, отчёт в Looker Studio.<div class="faq-tags"><span class="faq-tag">24/7</span><span class="faq-tag">алерты</span><span class="faq-tag">отчёт</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">12</span><span class="faq-title">Как начать?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Оставьте заявку или напишите в Telegram @albe_web. Проведём бесплатную диагностику: оценим текущее состояние, покажем критические ошибки и потенциал роста. Подготовим смету и план работ.<div class="faq-tags"><span class="faq-tag">бесплатная диагностика</span><span class="faq-tag">telegram</span></div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 — СМЕЖНЫЕ УСЛУГИ -->
+  <section id="related" class="section" data-wm="09">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="09 — СМЕЖНЫЕ УСЛУГИ">Что ещё мы делаем</h2>
+      </div>
+      <div class="services-list">
+        <a href="/seo-prodvizhenie/" class="service-item">
+          <span class="service-num">01</span>
+          <div class="service-body"><h3>SEO-продвижение</h3><p>ТОП-10 Яндекса за 1 месяц, рекомендации нейросетей за 2 месяца. KPI в договоре.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/audit-sayta/" class="service-item">
+          <span class="service-num">02</span>
+          <div class="service-body"><h3>Бесплатный аудит сайта</h3><p>Проверим SEO, скорость и техническое состояние — бесплатно, с приоритетными рекомендациями.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/razrabotka-saytov/" class="service-item">
+          <span class="service-num">03</span>
+          <div class="service-body"><h3>Разработка сайтов под ключ</h3><p>Чистый код, PageSpeed 90+, SEO-архитектура с первого дня. Лендинги, корпоративные, B2B.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/razrabotka-internet-magazinov/" class="service-item">
+          <span class="service-num">04</span>
+          <div class="service-body"><h3>Интернет-магазины</h3><p>E-commerce с конверсией 15%+, интеграция 1С и маркетплейсов, SEO-каталог.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/web-dizayn/" class="service-item">
+          <span class="service-num">05</span>
+          <div class="service-body"><h3>Премиальный веб-дизайн</h3><p>Уникальный визуальный язык, дизайн-система, микроанимации, 3D-сцены.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/ui-ux/" class="service-item">
+          <span class="service-num">06</span>
+          <div class="service-body"><h3>UI/UX проектирование</h3><p>CJM, прототипы, юзабилити-тестирование, дизайн-гайд, A/B-тесты.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/integraciya-crm/" class="service-item">
+          <span class="service-num">07</span>
+          <div class="service-body"><h3>Интеграция CRM</h3><p>Bitrix24, amoCRM, автоматизация воронки, синхронизация с 1С и ERP.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/ai-optimizatsiya/" class="service-item">
+          <span class="service-num">08</span>
+          <div class="service-body"><h3>AI-оптимизация</h3><p>AI-SEO, GEO/AEO, оптимизация под ChatGPT, Perplexity, Google AI Overviews.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 — CTA -->
+  <section class="section" data-wm="10">
+    <div class="container">
+      <div class="contacts-cta">
+        <p>Готовы начать SEO-оптимизацию? Оставьте заявку — проведём бесплатную диагностику, покажем критические ошибки и подготовим смету с фиксированными сроками. Результат в PageSpeed Insights и Search Console — до/после.</p>
+        <a href="/audit-sayta/" class="contacts-cta-btn">Бесплатная диагностика →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-placeholder" aria-label="Подвал сайта"></div>
+<noscript>
+  <footer style="padding:24px;text-align:center;border-top:1px solid rgba(255,255,255,.08);background:rgba(18,21,26,.92)">
+    <div style="margin-bottom:8px;color:#83878E;font-size:.85rem">© 2026 ALBE DIGITAL</div>
+    <div style="font-size:.85rem">
+      <a href="/privacy" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Политика конфиденциальности</a>·
+      <a href="/privacy" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Пользовательское соглашение</a>·
+      <a href="https://t.me/albe_web" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Telegram</a>
+    </div>
+  </footer>
+</noscript>
+
+<script src="/js/header-loader.js" defer></script>
+<script src="/js/footer-loader.js" defer></script>
+
+<!-- SCHEMA.ORG: Organization -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "@id":"https://albe.su/#organization",
+  "name":"ALBE DIGITAL",
+  "alternateName":"Albe Digital",
+  "url":"https://albe.su/",
+  "logo":"https://albe.su/images/logo.png",
+  "description":"Студия веб-разработки и SEO-оптимизации в Санкт-Петербурге. Технический аудит, Core Web Vitals, микроразметка, индексация, исправление ошибок. 150+ проектов, 7+ лет.",
+  "foundingDate":"2019",
+  "address":{"@type":"PostalAddress","addressLocality":"Санкт-Петербург","addressCountry":"RU"},
+  "areaServed":{"@type":"Country","name":"Россия"},
+  "sameAs":["https://t.me/albe_web"],
+  "contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"digitalalbe@gmail.com","url":"https://t.me/albe_web","availableLanguage":"Russian"}]
+}
+</script>
+
+<!-- SCHEMA.ORG: WebSite -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "@id":"https://albe.su/#website",
+  "url":"https://albe.su/",
+  "name":"ALBE DIGITAL",
+  "inLanguage":"ru-RU",
+  "publisher":{"@id":"https://albe.su/#organization"}
+}
+</script>
+
+<!-- SCHEMA.ORG: WebPage -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebPage",
+  "@id":"https://albe.su/seo-optimizatsiya/#webpage",
+  "url":"https://albe.su/seo-optimizatsiya/",
+  "name":"SEO-оптимизация сайта в СПб — технический аудит, скорость, Core Web Vitals",
+  "description":"SEO-оптимизация сайта в Санкт-Петербурге: технический аудит, скорость, Core Web Vitals, микроразметка Schema.org, индексация, исправление ошибок. Бесплатная диагностика. От 40 000 ₽.",
+  "inLanguage":"ru-RU",
+  "isPartOf":{"@id":"https://albe.su/#website"},
+  "about":{"@id":"https://albe.su/#organization"},
+  "primaryImageOfPage":{"@type":"ImageObject","url":"https://albe.su/images/og-image.jpg","width":1200,"height":630},
+  "breadcrumb":{"@id":"https://albe.su/seo-optimizatsiya/#breadcrumb"}
+}
+</script>
+
+<!-- SCHEMA.ORG: BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "@id":"https://albe.su/seo-optimizatsiya/#breadcrumb",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Главная","item":"https://albe.su/"},
+    {"@type":"ListItem","position":2,"name":"SEO-оптимизация","item":"https://albe.su/seo-optimizatsiya/"}
+  ]
+}
+</script>
+
+<!-- SCHEMA.ORG: Service -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Service",
+  "@id":"https://albe.su/seo-optimizatsiya/#service",
+  "name":"SEO-оптимизация сайта",
+  "alternateName":"Техническая SEO-оптимизация, технический аудит, оптимизация Core Web Vitals",
+  "serviceType":"SEO-оптимизация",
+  "description":"Техническая SEO-оптимизация сайта в Санкт-Петербурге: аудит 200+ пунктов, скорость, Core Web Vitals (LCP, INP, CLS), микроразметка Schema.org, индексация, исправление ошибок 4xx/5xx, дубли, редиректы, мобильная версия. Бесплатная диагностика. От 40 000 ₽.",
+  "provider":{"@id":"https://albe.su/#organization"},
+  "areaServed":{"@type":"Country","name":"Россия"},
+  "availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://albe.su/seo-optimizatsiya/","servicePhone":"+79959870353"},
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.98","reviewCount":"150","bestRating":"5","worstRating":"1"},
+  "offers":{"@type":"AggregateOffer","priceCurrency":"RUB","lowPrice":"40000","highPrice":"300000","offerCount":"3"},
+  "hasOfferCatalog":{
+    "@type":"OfferCatalog",
+    "name":"Услуги SEO-оптимизации",
+    "itemListElement":[
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Технический аудит сайта"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Оптимизация Core Web Vitals"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Ускорение сайта"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Настройка индексации"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Микроразметка Schema.org"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Исправление ошибок 4xx/5xx"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Настройка редиректов и ЧПУ"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Мобильная оптимизация"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Мониторинг 24/7"}}
+    ]
+  }
+}
+</script>
+
+<!-- SCHEMA.ORG: FAQPage -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "@id":"https://albe.su/seo-optimizatsiya/#faq",
+  "mainEntity":[
+    {"@type":"Question","name":"Чем SEO-оптимизация отличается от SEO-продвижения?","acceptedAnswer":{"@type":"Answer","text":"SEO-оптимизация — это «ремонт» сайта: скорость, индексация, ошибки, микроразметка, CWV. Результат можно проверить сразу в Search Console и Вебмастере. SEO-продвижение — это долгосрочная работа над позициями: семантика, контент, ссылки, поведенческие."}},
+    {"@type":"Question","name":"Сколько стоит SEO-оптимизация сайта?","acceptedAnswer":{"@type":"Answer","text":"Технический аудит — от 40 000 ₽, полная оптимизация с исправлениями — от 80 000 ₽, постоянный мониторинг — от 30 000 ₽/мес. Точную смету даём после бесплатной диагностики."}},
+    {"@type":"Question","name":"Сколько времени занимает оптимизация?","acceptedAnswer":{"@type":"Answer","text":"Технический аудит — 7–14 дней. Полная оптимизация с исправлениями — 3–6 недель. Скорость и CWV обычно выводим в зелёную зону за 2–3 недели. Постоянный мониторинг — на ежемесячной основе."}},
+    {"@type":"Question","name":"Что такое Core Web Vitals и почему это важно?","acceptedAnswer":{"@type":"Answer","text":"Core Web Vitals — это три метрики Google: LCP (скорость загрузки главного контента), INP (отзывчивость интерфейса), CLS (визуальная стабильность). Они напрямую влияют на ранжирование. Если метрики в красной зоне — сайт теряет позиции даже с хорошим контентом."}},
+    {"@type":"Question","name":"Можно ли сделать SEO-оптимизацию без продвижения?","acceptedAnswer":{"@type":"Answer","text":"Да, это отдельная услуга. Оптимизация — это «ремонт»: скорость, индексация, ошибки. После неё сайт лучше индексируется и ранжируется даже без активного продвижения. Многие клиенты начинают с оптимизации, а потом подключают продвижение."}},
+    {"@type":"Question","name":"Даёте ли гарантию на оптимизацию?","acceptedAnswer":{"@type":"Answer","text":"Да. Гарантируем вывод Core Web Vitals в зелёную зону, исправление заявленных ошибок, настройку индексации. Фиксируем результат в договоре: до/после в PageSpeed Insights и Search Console. Если что-то не исправлено — доводим бесплатно."}},
+    {"@type":"Question","name":"Работаете с сайтами на CMS?","acceptedAnswer":{"@type":"Answer","text":"Да, работаем с WordPress, Bitrix, Tilda, OpenCart, Joomla, Drupal и кастомными CMS. Ограничения есть — не всё можно исправить без доступа к коду. Но большинство задач решаемы. Для сложных случаев рекомендуем редизайн с переносом на чистый код."}},
+    {"@type":"Question","name":"Что делать, если сайт под фильтром?","acceptedAnswer":{"@type":"Answer","text":"Проводим диагностику: смотрим санкции в Вебмастере и Search Console, анализируем трафик, ссылки, технику. Понимаем причину: Минциус, Баден-Баден, переоптимизация, ссылочный фильтр, Google Spam Update. Разрабатываем план вывода."}},
+    {"@type":"Question","name":"Как проходит бесплатная диагностика?","acceptedAnswer":{"@type":"Answer","text":"Оставляете заявку — проводим экспресс-аудит: проверяем скорость, индексацию, критические ошибки, CWV. Показываем результаты и говорим, что нужно исправить в первую очередь. Диагностика бесплатная, без обязательств."}},
+    {"@type":"Question","name":"Можно ли делать оптимизацию самому?","acceptedAnswer":{"@type":"Answer","text":"Часть задач — можно: сжать изображения, настроить sitemap, добавить микроразметку. Но глубокая оптимизация требует доступа к коду, серверу и понимания алгоритмов. Ошибки могут навредить сильнее, чем помочь. Если сомневаетесь — начните с аудита."}},
+    {"@type":"Question","name":"Что входит в ежемесячный мониторинг?","acceptedAnswer":{"@type":"Answer","text":"Мониторинг CWV 24/7, алерты об ошибках (4xx/5xx, падение индексации, снижение скорости), ежемесячный аудит, исправление новых ошибок, обновления безопасности, отчёт в Looker Studio."}},
+    {"@type":"Question","name":"Как начать?","acceptedAnswer":{"@type":"Answer","text":"Оставьте заявку или напишите в Telegram @albe_web. Проведём бесплатную диагностику: оценим текущее состояние, покажем критические ошибки и потенциал роста. Подготовим смету и план работ."}}
+  ]
+}
+</script>
+
+<script>
+// FAQ accordion
+(function(){
+  document.querySelectorAll('.faq-item').forEach(function(it){
+    var l=it.querySelector('.faq-lid'),i=it.querySelector('.faq-inside');
+    l.addEventListener('click',function(){
+      var o=it.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(x){
+        x.classList.remove('open');
+        x.querySelector('.faq-inside').style.maxHeight='0px';
+        var h=x.querySelector('.faq-lid');if(h)h.setAttribute('aria-expanded','false');
+      });
+      if(!o){it.classList.add('open');i.style.maxHeight=i.scrollHeight+'px';l.setAttribute('aria-expanded','true')}
+      else{l.setAttribute('aria-expanded','false')}
+    });
+  });
+})();
+
+// Reveal on scroll
+(function(){
+  if(!window.matchMedia||!('IntersectionObserver' in window))return;
+  if(!window.matchMedia('(min-width:901px)').matches)return;
+  var sel='.section-header, .mission-advantage-card, .cwi-card, .competence-card, .step-card, .case-card, .pricing-card, .faq-item, .service-item, .contacts-cta';
+  var els=Array.prototype.slice.call(document.querySelectorAll(sel));
+  if(!els.length)return;
+  document.body.classList.add('reveal-init');
+  els.forEach(function(el){el.classList.add('reveal');});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target;io.unobserve(el);
+      el.classList.add('reveal--visible');
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -60px 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+
+// Canvas background
+(function(){
+  var c=document.getElementById('siteCanvas');if(!c)return;
+  var ctx=c.getContext('2d',{alpha:true}),
+      words=['LCP','INP','CLS','PAGESPEED','LIGHTHOUSE','SCREAMING FROG','SITE BULB','SCHEMA.ORG','JSON-LD','ROBOTS.TXT','SITEMAP','CANONICAL','HTTPS','HSTS','301','302','404','500','LCP<2.5S','INP<200MS','CLS<0.1','CORE WEB VITALS','METRIKA','GA4','SEARCH CONSOLE','WEBMASTER','TOP VISOR','LOOKER','HTML','CSS','JS','TS','REACT','NEXT.JS','NODE.JS','API','REST','CDN','CACHE','LAZY-LOAD','GZIP','BROTLI','</>','{','}','()','=>','const','let','fn'],
+      W=0,H=0,fs=15,cols=0,dr=[],sp=[],cw=[],
+      hc=['rgba(255,255,255,0.85)','rgba(245,183,0,0.85)','rgba(255,224,122,0.85)','rgba(16,185,129,0.75)','rgba(6,182,212,0.75)','rgba(209,212,218,0.7)'],
+      gc=['rgba(255,255,255,0.4)','rgba(245,183,0,0.5)','rgba(255,224,122,0.4)','rgba(16,185,129,0.4)','rgba(6,182,212,0.4)','rgba(209,212,218,0.3)'];
+  function pw(){return words[(Math.random()*words.length)|0]}
+  function rs(){
+    var r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+    W=Math.max(1,Math.floor(r.width));H=Math.max(1,Math.floor(r.height));
+    c.width=Math.floor(W*d);c.height=Math.floor(H*d);
+    ctx.setTransform(d,0,0,d,0,0);
+    fs=W<640?12:W<1024?14:15;
+    cols=Math.floor(W/(fs*1.6));
+    dr=new Array(cols);sp=new Array(cols);cw=new Array(cols);
+    for(var i=0;i<cols;i++){dr[i]=Math.random()*(H/fs);sp[i]=.3+Math.random()*.4;cw[i]=pw()}
+    ctx.fillStyle='#14171C';ctx.fillRect(0,0,W,H);
+  }
+  function drw(){
+    ctx.fillStyle='rgba(20,23,28,0.06)';ctx.fillRect(0,0,W,H);
+    ctx.font=fs+'px "Courier New", monospace';ctx.textBaseline='top';ctx.textAlign='left';
+    for(var i=0;i<cols;i++){
+      var wd=cw[i],x=i*fs*1.6,row=Math.floor(dr[i]),ch=wd.charAt(row%wd.length),ci=i%hc.length;
+      ctx.fillStyle=hc[ci];ctx.shadowColor=gc[ci];ctx.shadowBlur=5;
+      ctx.fillText(ch,x,row*fs);ctx.shadowBlur=0;
+      dr[i]+=sp[i];
+      if(row*fs>H&&Math.random()>.985){dr[i]=0;sp[i]=.3+Math.random()*.4;cw[i]=pw()}
+    }
+  }
+  rs();
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(rs,200)});
+  if(window.ResizeObserver)new ResizeObserver(rs).observe(c);
+  setInterval(drw,80);
+})();
+</script>
+</body>
+</html>
