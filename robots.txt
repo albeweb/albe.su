@@ -1,6 +1,6 @@
 # ================================================================
 # robots.txt для https://albe.su
-# Обновлено: 12 декабря 2026
+# Обновлено: 13 декабря 2026
 # ================================================================
 
 User-agent: *
@@ -21,7 +21,6 @@ Disallow: /*?from=
 Disallow: /*&from=
 Disallow: /*_openstat
 Disallow: /*erid
-Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&fbclid&gclid&yclid&from&_openstat&erid
 
 User-agent: Yandex
 Allow: /
