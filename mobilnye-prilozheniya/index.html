@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Разработка мобильных приложений в СПб — iOS, Android, React Native | ALBE DIGITAL</title>
+<meta name="description" content="Разработка мобильных приложений в Санкт-Петербурге: iOS (Swift), Android (Kotlin), кроссплатформенные на React Native и Flutter. От 350 000 ₽, 6–12 недель. Дизайн, разработка, публикация в App Store и Google Play, поддержка. 150+ проектов.">
+<meta name="keywords" content="разработка мобильных приложений спб, заказать мобильное приложение санкт-петербург, разработка приложения ios спб, разработка android приложения спб, кроссплатформенное приложение react native спб, разработка мобильного приложения цена, приложение на flutter заказать, студия мобильной разработки спб, заказать приложение для бизнеса спб, поддержка мобильного приложения спб, albe digital">
+<meta name="author" content="ALBE DIGITAL">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#14171C">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://albe.su/mobilnye-prilozheniya/">
+<link rel="preload" href="/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/zen-dots.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ALBE DIGITAL">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Разработка мобильных приложений в СПб — iOS, Android, React Native">
+<meta property="og:description" content="iOS, Android, React Native, Flutter. От 350 000 ₽, 6–12 недель. Дизайн, разработка, публикация в App Store и Google Play, поддержка.">
+<meta property="og:url" content="https://albe.su/mobilnye-prilozheniya/">
+<meta property="og:image" content="https://albe.su/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Разработка мобильных приложений — ALBE DIGITAL">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@albe_web">
+<meta name="twitter:creator" content="@albe_web">
+<meta name="twitter:title" content="Разработка мобильных приложений — ALBE DIGITAL">
+<meta name="twitter:description" content="iOS, Android, React Native, Flutter. От 350 000 ₽, 6–12 недель.">
+<meta name="twitter:url" content="https://albe.su/mobilnye-prilozheniya/">
+<meta name="twitter:image" content="https://albe.su/images/og-image.jpg">
+
+<style>
+/* ============ /mobilnye-prilozheniya/ — page-specific CSS ============
+   База (.section, .section-header, .hero-stats, .stat-*,
+   .mission-*, .advantage-*, .competences-*, .tech-item,
+   .steps-*, .step-*, .faq-*, .service-*, .contacts-cta,
+   .reveal) — из /style.css
+   ================================================================= */
+
+/* Цветовые акценты секций */
+#approach{--sec-a:139,92,246}
+#what{--sec-a:6,182,212}
+#stack{--sec-a:16,185,129}
+#process{--sec-a:245,183,0}
+#use-cases{--sec-a:139,92,246}
+#pricing{--sec-a:6,182,212}
+#faq{--sec-a:16,185,129}
+#related{--sec-a:245,183,0}
+
+/* HERO-ABOUT */
+.hero-about{position:relative;padding:150px 0 70px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 30% 30%,rgba(18,21,26,.65) 0%,rgba(18,21,26,.25) 55%,transparent 85%)}
+.hero-about::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,.5),transparent);box-shadow:0 0 20px rgba(139,92,246,.4)}
+.hero-eyebrow{font-family:var(--ff-geist);font-size:.72rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--purple);margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--purple);box-shadow:0 0 12px var(--purple)}
+.hero-about h1{font-family:var(--ff-geist);font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:26px;max-width:960px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.hero-about h1 .grad{background:linear-gradient(135deg,var(--purple) 0%,#C4B5FD 55%,#A78BFA 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 40px rgba(139,92,246,.35))}
+.hero-about .lead{font-size:clamp(1rem,1.5vw,1.18rem);color:var(--muted);max-width:820px;line-height:1.75;margin-bottom:36px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero-about .lead strong{color:var(--purple);font-weight:500}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.hero-tag{position:relative;display:inline-block;padding:11px 18px;font-size:.84rem;font-weight:500;letter-spacing:.02em;color:var(--purple);border:1px solid rgba(139,92,246,.35);background:rgba(20,23,28,.6);backdrop-filter:blur(6px);transition:all var(--tr-fast)}
+.hero-tag:nth-child(2){color:var(--cyan);border-color:rgba(6,182,212,.35)}
+.hero-tag:nth-child(3){color:var(--green);border-color:rgba(16,185,129,.35)}
+.hero-tag:nth-child(4){color:var(--gold);border-color:rgba(245,183,0,.35)}
+.hero-tag:nth-child(5){color:var(--purple);border-color:rgba(139,92,246,.35)}
+.hero-tag:nth-child(6){color:var(--cyan);border-color:rgba(6,182,212,.35)}
+.hero-tag:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(139,92,246,.2);background:rgba(20,23,28,.85)}
+.hero-about .hero-stats{opacity:1;animation:none;margin:0;max-width:520px}
+.hero-about .stat-item:nth-child(1) .stat-number{color:var(--purple);text-shadow:0 0 24px rgba(139,92,246,.55)}
+.hero-about .stat-item:nth-child(2) .stat-number{color:var(--cyan);text-shadow:0 0 24px rgba(6,182,212,.55)}
+.hero-about .stat-item:nth-child(3) .stat-number{color:var(--green);text-shadow:0 0 24px rgba(16,185,129,.55)}
+.hero-about .stat-item:nth-child(4) .stat-number{color:var(--gold);text-shadow:0 0 24px rgba(245,183,0,.55)}
+
+/* MISSION-COPY */
+.mission-copy{max-width:900px}
+.mission-copy p{font-size:1.02rem;line-height:1.78;color:var(--muted);margin-bottom:20px}
+.mission-copy p:last-child{margin-bottom:0}
+.mission-copy strong{color:var(--purple);font-weight:500}
+
+/* PLATFORMS (3 карточки — iOS / Android / Cross) */
+.platforms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.platform-card{padding:32px 28px;background:var(--card-bg);border:var(--brd);border-top:3px solid rgb(var(--sec-a));position:relative;transition:all var(--tr-slow)}
+.platform-card:hover{border-color:rgba(var(--sec-a),.45);transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.platform-icon{width:56px;height:56px;border-radius:var(--radius-md);background:rgba(var(--sec-a),.08);border:1px solid rgba(var(--sec-a),.3);display:grid;place-items:center;color:rgb(var(--sec-a));margin-bottom:18px}
+.platform-tag{font-family:var(--ff-geist);font-size:.64rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgb(var(--sec-a));margin-bottom:10px;display:block}
+.platform-card h3{font-size:1.15rem;margin-bottom:10px;line-height:1.3}
+.platform-card p{font-size:.9rem;color:var(--muted);line-height:1.65;margin:0 0 14px}
+.platform-price{font-family:var(--ff-geist);font-weight:500;font-size:1.3rem;color:rgb(var(--sec-a));padding-top:14px;border-top:var(--brd);margin-top:auto;display:block}
+
+/* USE-CASES (сценарии применения) */
+.use-cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.use-case-card{padding:28px;background:var(--card-bg);border:var(--brd);border-top:2px solid rgb(var(--sec-a));position:relative;transition:all var(--tr-slow)}
+.use-case-card:hover{border-color:rgba(var(--sec-a),.45);transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.use-case-tag{font-family:var(--ff-geist);font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgb(var(--sec-a));padding:5px 10px;border:1px solid rgba(var(--sec-a),.3);background:rgba(var(--sec-a),.06);display:inline-block;margin-bottom:14px}
+.use-case-card h3{font-size:1.08rem;margin-bottom:12px;line-height:1.35}
+.use-case-card p{font-size:.9rem;color:var(--muted);line-height:1.65;margin:0 0 14px}
+.use-case-base{font-size:.78rem;color:var(--dim);padding-top:14px;border-top:var(--brd);margin-top:auto}
+.use-case-base strong{color:rgb(var(--sec-a));font-weight:500}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pricing-card{padding:32px 24px;background:var(--card-bg);border:var(--brd);position:relative;transition:all var(--tr-slow);display:flex;flex-direction:column}
+.pricing-card.featured{border-color:rgba(139,92,246,.5);background:linear-gradient(180deg,rgba(139,92,246,.06),var(--card-bg))}
+.pricing-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.45);border-color:rgba(var(--sec-a),.4)}
+.pricing-name{font-family:var(--ff-geist);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:rgb(var(--sec-a));font-weight:500;margin-bottom:12px;display:block}
+.pricing-card h3{font-size:1.1rem;margin-bottom:10px;line-height:1.3}
+.pricing-price{font-family:var(--ff-geist);font-weight:500;font-size:clamp(1.3rem,2.5vw,1.7rem);color:#fff;line-height:1.1;margin-bottom:4px}
+.pricing-period{font-size:.78rem;color:var(--dim);margin-bottom:18px;display:block}
+.pricing-list{display:flex;flex-direction:column;gap:10px;margin:18px 0 24px;padding-top:18px;border-top:var(--brd);flex:1}
+.pricing-list li{font-size:.84rem;color:var(--muted);padding-left:20px;position:relative;line-height:1.5}
+.pricing-list li::before{content:'';position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:rgb(var(--sec-a));box-shadow:0 0 8px rgba(var(--sec-a),.6)}
+.pricing-cta{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:14px 20px;background:rgb(var(--sec-a));color:var(--bg-3);font-family:inherit;font-weight:500;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;transition:all var(--tr-mid);border:none;text-decoration:none;text-align:center;cursor:pointer}
+.pricing-cta:hover{background:rgba(var(--sec-a),.85);transform:translateY(-2px);box-shadow:0 10px 30px rgba(var(--sec-a),.4);color:var(--bg-3)}
+
+/* Обёртка для service-item */
+a.service-item{color:inherit;text-decoration:none;display:grid}
+a.service-item:hover{color:inherit}
+
+/* Адаптив */
+@media(max-width:1100px){.platforms-grid,.use-cases-grid,.pricing-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.hero-about{padding:110px 0 50px}.hero-about .hero-stats{max-width:100%}}
+@media(max-width:640px){.platforms-grid,.use-cases-grid,.pricing-grid{grid-template-columns:1fr}.pricing-card{padding:20px}.hero-tag{padding:9px 14px;font-size:.8rem}}
+</style>
+</head>
+<body>
+
+<canvas id="siteCanvas" class="site-canvas" aria-hidden="true"></canvas>
+
+<!-- ===== ШАПКА ПОДКЛЮЧАЕТСЯ ИЗ /header.html ===== -->
+<div id="header-placeholder"></div>
+
+<main>
+
+  <!-- Хлебные крошки -->
+  <nav aria-label="Хлебные крошки" style="position:relative;z-index:2;padding:100px 0 0;font-size:.8rem;color:var(--dim)">
+    <div class="container">
+      <a href="/" style="color:var(--muted)">Главная</a>
+      <span style="margin:0 8px;opacity:.5">/</span>
+      <span style="color:var(--purple)">Мобильные приложения</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-about">
+    <div class="container">
+      <div class="hero-eyebrow">Разработка мобильных приложений</div>
+      <h1>Разработка мобильных приложений в СПб — <span class="grad">iOS, Android, кроссплатформа</span></h1>
+      <p class="lead">Создаём мобильные приложения полного цикла: от UX-проектирования до публикации в <strong>App Store</strong> и <strong>Google Play</strong>. Нативные (Swift, Kotlin) и кроссплатформенные (React Native, Flutter). Интеграция с CRM, 1С, платёжными системами, push-уведомления, аналитика. От 350 000 ₽, 6–12 недель.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">iOS · Swift</span>
+        <span class="hero-tag">Android · Kotlin</span>
+        <span class="hero-tag">React Native</span>
+        <span class="hero-tag">Flutter</span>
+        <span class="hero-tag">App Store / Google Play</span>
+        <span class="hero-tag">Поддержка</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-number">350К</div><div class="stat-label">от, ₽</div></div>
+        <div class="stat-item"><div class="stat-number">6–12</div><div class="stat-label">недель</div></div>
+        <div class="stat-item"><div class="stat-number">2</div><div class="stat-label">платформы</div></div>
+        <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label">поддержка</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 — ПОДХОД -->
+  <section id="approach" class="section" data-wm="01">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="01 — ПОДХОД">Нативное или кроссплатформенное — что выбрать</h2>
+      </div>
+      <div class="mission-copy">
+        <p><strong>Нативная разработка</strong> (Swift для iOS, Kotlin для Android) — максимальная производительность, полный доступ к API устройства, лучший UX. Подходит для сложных приложений, где важна каждая миллисекунда: игры, AR/VR, приложения с камерой, геолокацией, биометрией.</p>
+        <p><strong>Кроссплатформа</strong> (React Native, Flutter) — один код для iOS и Android, экономия 30–40% бюджета и сроков. По производительности почти не уступает нативной. Подходит для 80% бизнес-приложений: маркетплейсы, сервисы доставки, приложения лояльности, e-commerce.</p>
+        <p><strong>Что рекомендуем.</strong> Для большинства бизнес-задач — кроссплатформа на React Native. Для сложных сценариев (высоконагруженные, с камерой, биометрией) — нативная разработка. Иногда гибрид: React Native для интерфейса, нативные модули для сложных фич.</p>
+        <p><strong>Что делаем мы.</strong> Начинаем с бизнес-задачи, а не с технологии. Проводим аудит процессов, проектируем UX, выбираем стек под задачу. Дальше — дизайн, разработка, тестирование, публикация, поддержка. Один подрядчик на весь цикл — от идеи до обновлений в сторах.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — ПЛАТФОРМЫ -->
+  <section id="what" class="section" data-wm="02">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="02 — ПЛАТФОРМЫ">Три направления разработки</h2>
+      </div>
+      <div class="platforms-grid">
+        <div class="platform-card">
+          <div class="platform-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <span class="platform-tag">iOS</span>
+          <h3>Приложения для iPhone и iPad</h3>
+          <p>Нативная разработка на Swift. Максимальная производительность, доступ ко всем API Apple: Face ID, ARKit, HealthKit, Push, In-App Purchase. Публикация в App Store.</p>
+          <span class="platform-price">от 350 000 ₽</span>
+        </div>
+        <div class="platform-card">
+          <div class="platform-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+          <span class="platform-tag">Android</span>
+          <h3>Приложения для Android</h3>
+          <p>Нативная разработка на Kotlin. Поддержка всех версий Android (6+), Material Design, работа с Google Play Services, Push, In-App Billing, Wear OS. Публикация в Google Play.</p>
+          <span class="platform-price">от 350 000 ₽</span>
+        </div>
+        <div class="platform-card">
+          <div class="platform-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div>
+          <span class="platform-tag">Кроссплатформа</span>
+          <h3>iOS + Android из одного кода</h3>
+          <p>React Native или Flutter. Один код — два приложения. Экономия 30–40% бюджета и сроков, без потери качества. Подходит для 80% бизнес-задач.</p>
+          <span class="platform-price">от 500 000 ₽</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — СТЕК -->
+  <section id="stack" class="section" data-wm="03">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="03 — СТЕК">Технологии</h2>
+      </div>
+      <div class="competences-grid">
+        <div class="competence-card">
+          <h3>iOS</h3>
+          <p>Нативная разработка</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">Swift</div><div class="tech-item">SwiftUI</div><div class="tech-item">UIKit</div><div class="tech-item">Combine</div><div class="tech-item">Core Data</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Android</h3>
+          <p>Нативная разработка</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">Kotlin</div><div class="tech-item">Jetpack Compose</div><div class="tech-item">Coroutines</div><div class="tech-item">Room</div><div class="tech-item">Hilt</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Кроссплатформа</h3>
+          <p>Один код — две платформы</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">React Native</div><div class="tech-item">Expo</div><div class="tech-item">Flutter</div><div class="tech-item">Dart</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Backend</h3>
+          <p>Серверная часть</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">Node.js</div><div class="tech-item">FastAPI</div><div class="tech-item">PostgreSQL</div><div class="tech-item">Redis</div><div class="tech-item">Firebase</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Интеграции</h3>
+          <p>Сервисы</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">Push (FCM / APNs)</div><div class="tech-item">In-App Purchase</div><div class="tech-item">ЮKassa / CloudPayments</div><div class="tech-item">CRM / 1С</div><div class="tech-item">Maps / Geolocation</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Аналитика</h3>
+          <p>Метрики и трекинг</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">Firebase Analytics</div><div class="tech-item">AppMetrica</div><div class="tech-item">Amplitude</div><div class="tech-item">Sentry</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — ПРОЦЕСС -->
+  <section id="process" class="section" data-wm="04">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="04 — ПРОЦЕСС">Как разрабатываем приложение</h2>
+      </div>
+      <div class="steps-container">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Аналитика и UX</h3>
+            <p>Изучаем задачу и ЦА, проектируем сценарии, прототип. Согласуем логику до дизайна.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div>
+            <h3>Дизайн и MVP</h3>
+            <p>UI-дизайн, дизайн-система. Собираем MVP с ключевым сценарием за 3–4 недели.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Разработка и тесты</h3>
+            <p>iOS, Android или кроссплатформа. Интеграции, push, аналитика. QA на реальных устройствах.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div>
+            <h3>Публикация и поддержка</h3>
+            <p>Публикация в App Store и Google Play. Обновления, аналитика, доработки по SLA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — ПРИМЕРЫ -->
+  <section id="use-cases" class="section" data-wm="05">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="05 — ПРИМЕРЫ">Приложения, которые можем разработать</h2>
+        <a href="https://t.me/albe_web" class="section-more-btn" target="_blank" rel="noopener">Обсудить сценарий →</a>
+      </div>
+      <div class="use-cases-grid">
+        <article class="use-case-card">
+          <span class="use-case-tag">E-COMMERCE</span>
+          <h3>Приложение для авто-дилера</h3>
+          <p>Каталог моделей, подбор по параметрам, тест-драйв, онлайн-заявка, интеграция с CRM. Push-уведомления о новых поступлениях и акциях.</p>
+          <div class="use-case-base"><strong>По мотивам:</strong> Pickup Center · <a href="https://www.pickup-center.ru/" target="_blank" rel="noopener" style="color:var(--purple)">pickup-center.ru ↗</a></div>
+        </article>
+        <article class="use-case-card">
+          <span class="use-case-tag">BOOKING</span>
+          <h3>Приложение для клиники</h3>
+          <p>Онлайн-запись, история приёмов, напоминания, чат с врачом, электронная карта. Push-уведомления о записи и результатах анализов.</p>
+          <div class="use-case-base"><strong>По мотивам:</strong> AnatoMia SPA · <a href="https://anatomiaspb.ru/" target="_blank" rel="noopener" style="color:var(--purple)">anatomiaspb.ru ↗</a></div>
+        </article>
+        <article class="use-case-card">
+          <span class="use-case-tag">LOYALTY</span>
+          <h3>Приложение лояльности для сети</h3>
+          <p>Бонусная карта, история покупок, персональные предложения, QR-код, push-акции. Интеграция с кассой и CRM.</p>
+          <div class="use-case-base"><strong>По мотивам:</strong> Sculptor Beauty · <a href="https://sculptorspb.ru/" target="_blank" rel="noopener" style="color:var(--purple)">sculptorspb.ru ↗</a></div>
+        </article>
+        <article class="use-case-card">
+          <span class="use-case-tag">REALTY</span>
+          <h3>Приложение для застройщика</h3>
+          <p>Каталог объектов, 3D-туры, ипотечный калькулятор, бронирование, личный кабинет дольщика. Push о старте продаж новых очередей.</p>
+          <div class="use-case-base"><strong>По мотивам:</strong> Kingwoods Сочи · <a href="https://sochi.kingwoods.ru/" target="_blank" rel="noopener" style="color:var(--purple)">kingwoods.ru ↗</a></div>
+        </article>
+        <article class="use-case-card">
+          <span class="use-case-tag">MARKETPLACE</span>
+          <h3>Приложение для маркетплейса</h3>
+          <p>Каталог, поиск, корзина, оформление, личный кабинет, отслеживание заказов. Интеграция с 1С и CRM, push-уведомления.</p>
+          <div class="use-case-base"><strong>По мотивам:</strong> AVM Motors · <a href="https://avmmotors.by" target="_blank" rel="noopener" style="color:var(--purple)">avmmotors.by ↗</a></div>
+        </article>
+        <article class="use-case-card">
+          <span class="use-case-tag">B2B</span>
+          <h3>B2B-приложение для сервиса</h3>
+          <p>Каталог запчастей, заявка на сервис, история обслуживания, личный кабинет клиента. Интеграция с CRM и складом.</p>
+          <div class="use-case-base"><strong>По мотивам:</strong> ServiceFloor · <a href="/razrabotka-saytov/" style="color:var(--purple)">см. B2B-кейс</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 — СТОИМОСТЬ -->
+  <section id="pricing" class="section" data-wm="06">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="06 — СТОИМОСТЬ">Стоимость разработки приложения</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <span class="pricing-name">MVP</span>
+          <h3>Приложение на одной платформе</h3>
+          <div class="pricing-price">от 350 000 ₽</div>
+          <span class="pricing-period">/ проект · 6–8 недель</span>
+          <ul class="pricing-list">
+            <li>UX-проектирование</li>
+            <li>UI-дизайн</li>
+            <li>MVP с ключевым сценарием</li>
+            <li>Одна платформа (iOS или Android)</li>
+            <li>Push, аналитика</li>
+            <li>Публикация в сторе</li>
+          </ul>
+          <a href="/#calculator" class="pricing-cta">Рассчитать →</a>
+        </div>
+        <div class="pricing-card featured">
+          <span class="pricing-name">КРОССПЛАТФОРМА</span>
+          <h3>iOS + Android из одного кода</h3>
+          <div class="pricing-price">от 500 000 ₽</div>
+          <span class="pricing-period">/ проект · 8–12 недель</span>
+          <ul class="pricing-list">
+            <li>Всё из тарифа «MVP»</li>
+            <li>React Native или Flutter</li>
+            <li>iOS + Android одновременно</li>
+            <li>Интеграция с CRM и 1С</li>
+            <li>Push и in-app payments</li>
+            <li>Публикация в двух сторах</li>
+          </ul>
+          <a href="/#calculator" class="pricing-cta">Рассчитать →</a>
+        </div>
+        <div class="pricing-card">
+          <span class="pricing-name">ENTERPRISE</span>
+          <h3>Нативное приложение со сложной логикой</h3>
+          <div class="pricing-price">от 900 000 ₽</div>
+          <span class="pricing-period">/ проект · от 12 недель</span>
+          <ul class="pricing-list">
+            <li>Всё из «Кроссплатформы»</li>
+            <li>Нативная разработка Swift + Kotlin</li>
+            <li>Камера, биометрия, AR/VR</li>
+            <li>Offline-режим, синхронизация</li>
+            <li>Сложный backend и микросервисы</li>
+            <li>Выделенная команда</li>
+          </ul>
+          <a href="/#calculator" class="pricing-cta">Рассчитать →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 — FAQ -->
+  <section id="faq" class="section" data-wm="07">
+    <div class="container">
+      <div class="faq-layout">
+        <aside class="faq-aside">
+          <span class="faq-num-big">07 — FAQ</span>
+          <h2>Частые вопросы о мобильных приложениях</h2>
+          <p>Отвечаем на ключевые вопросы о платформах, сроках, цене и публикации. Не нашли свой — напишите напрямую.</p>
+          <a href="https://t.me/albe_web" class="faq-cta" target="_blank" rel="noopener">Задать вопрос →</a>
+        </aside>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">01</span><span class="faq-title">Сколько стоит разработка мобильного приложения?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">MVP на одной платформе — от 350 000 ₽, кроссплатформенное iOS + Android — от 500 000 ₽, нативное со сложной логикой — от 900 000 ₽. Точную смету даём после брифинга — бесплатно.<div class="faq-tags"><span class="faq-tag">от 350 000 ₽</span><span class="faq-tag">бесплатная смета</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">02</span><span class="faq-title">Сколько времени занимает разработка?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">MVP — 6–8 недель. Кроссплатформа — 8–12 недель. Нативное со сложной логикой — от 12 недель. Сроки зависят от объёма экранов, интеграций и сложности сценариев. Фиксируем в договоре.<div class="faq-tags"><span class="faq-tag">6–12 недель</span><span class="faq-tag">в договоре</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">03</span><span class="faq-title">Что выбрать: нативное или кроссплатформенное?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Для 80% бизнес-задач — кроссплатформа (React Native / Flutter): один код, экономия 30–40%, почти нативная производительность. Для сложных сценариев (камера, AR/VR, высокие нагрузки) — нативное (Swift / Kotlin). Поможем выбрать после брифинга.<div class="faq-tags"><span class="faq-tag">React Native</span><span class="faq-tag">Flutter</span><span class="faq-tag">Swift</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">04</span><span class="faq-title">Публикуете ли приложение в App Store и Google Play?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, публикация входит в стоимость. Готовим метаданные, скриншоты, иконки, описание. Проходим review. Аккаунты разработчика оформляются на вас или на нас (по договорённости).<div class="faq-tags"><span class="faq-tag">App Store</span><span class="faq-tag">Google Play</span><span class="faq-tag">review</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">05</span><span class="faq-title">Делаете интеграцию с CRM и 1С?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да. Интегрируем приложение с Битрикс24, amoCRM, 1С (каталог, остатки, заказы), платёжными системами (ЮKassa, CloudPayments), push (FCM, APNs), аналитикой (Firebase, AppMetrica).<div class="faq-tags"><span class="faq-tag">CRM</span><span class="faq-tag">1С</span><span class="faq-tag">push</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">06</span><span class="faq-title">Что с поддержкой после запуска?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Обновления под новые версии iOS и Android, исправление багов, доработки, мониторинг крашей, аналитика. По SLA — от 30 000 ₽/мес. Реагируем на инциденты в течение 1–4 часов.<div class="faq-tags"><span class="faq-tag">от 30 000 ₽/мес</span><span class="faq-tag">SLA</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">07</span><span class="faq-title">Можно ли сделать MVP и потом масштабировать?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, это стандартный подход. MVP с ключевым сценарием — 6–8 недель. Проверяем гипотезу, смотрим метрики. Дальше добавляем фичи, расширяем платформы. Так безопаснее и дешевле, чем «всё сразу».<div class="faq-tags"><span class="faq-tag">MVP</span><span class="faq-tag">итерации</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">08</span><span class="faq-title">Есть ли гарантия?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Гарантия на код — 12 месяцев. Исправляем баги бесплатно. Обновления под новые версии OS — в рамках поддержки по SLA. Гарантия на прохождение review в App Store / Google Play — в рамках подготовки.<div class="faq-tags"><span class="faq-tag">12 месяцев</span><span class="faq-tag">review</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">09</span><span class="faq-title">Кто владеет кодом и аккаунтами?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Вы. Передаём весь код, доступы к аккаунтам разработчика (App Store, Google Play), серверам, аналитике. Вы не привязаны к нам — можете развивать проект с любой командой.<div class="faq-tags"><span class="faq-tag">код</span><span class="faq-tag">аккаунты</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">10</span><span class="faq-title">Делаете дизайн приложения?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, входит в стоимость. UX-проектирование, UI-дизайн, дизайн-система, прототип. Figma + документация для разработчиков. Отдельно — можно заказать только дизайн.<div class="faq-tags"><span class="faq-tag">UX/UI</span><span class="faq-tag">Figma</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">11</span><span class="faq-title">Работаете с существующим приложением?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да. Проводим аудит кода и UX, предлагаем план доработок. Если приложение на устаревшем стеке — рекомендуем переписать. Если нужна частичная доработка — берём.<div class="faq-tags"><span class="faq-tag">аудит</span><span class="faq-tag">доработка</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">12</span><span class="faq-title">Что нужно для старта?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Заполните бриф (или напишите в Telegram @albe_web). Нужны: описание задачи, ЦА, ключевые сценарии, референсы (если есть), наличие CRM и 1С. Дальше — брифинг, аудит, прототип.<div class="faq-tags"><span class="faq-tag">бриф</span><span class="faq-tag">telegram</span></div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 — СМЕЖНЫЕ УСЛУГИ -->
+  <section id="related" class="section" data-wm="08">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="08 — СМЕЖНЫЕ УСЛУГИ">Что ещё мы делаем</h2>
+      </div>
+      <div class="services-list">
+        <a href="/ui-ux/" class="service-item">
+          <span class="service-num">01</span>
+          <div class="service-body"><h3>UI/UX проектирование</h3><p>CJM, прототипы, юзабилити-тестирование, дизайн-гайд, A/B-тесты.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/web-dizayn/" class="service-item">
+          <span class="service-num">02</span>
+          <div class="service-body"><h3>Премиальный веб-дизайн</h3><p>Уникальный визуальный язык, дизайн-система, микроанимации, 3D-сцены.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/integraciya-crm/" class="service-item">
+          <span class="service-num">03</span>
+          <div class="service-body"><h3>Интеграция CRM</h3><p>Bitrix24, amoCRM, автоматизация воронки, синхронизация с 1С и ERP.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/razrabotka-saytov/" class="service-item">
+          <span class="service-num">04</span>
+          <div class="service-body"><h3>Разработка сайтов под ключ</h3><p>Чистый код, PageSpeed 90+, SEO-архитектура. Лендинги, корпоративные, B2B-порталы.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/razrabotka-internet-magazinov/" class="service-item">
+          <span class="service-num">05</span>
+          <div class="service-body"><h3>Интернет-магазины</h3><p>E-commerce с конверсией 15%+, интеграция 1С и маркетплейсов, SEO-каталог.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/ai-resheniya/" class="service-item">
+          <span class="service-num">06</span>
+          <div class="service-body"><h3>AI-решения</h3><p>AI-чат-боты, LLM + RAG, рекомендательные системы, компьютерное зрение.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/seo-prodvizhenie/" class="service-item">
+          <span class="service-num">07</span>
+          <div class="service-body"><h3>SEO-продвижение</h3><p>ТОП-10 Яндекса за 1 месяц, рекомендации нейросетей за 2 месяца. KPI в договоре.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/audit-sayta/" class="service-item">
+          <span class="service-num">08</span>
+          <div class="service-body"><h3>Бесплатный аудит</h3><p>Проверим SEO, скорость и техническое состояние — бесплатно, с рекомендациями.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 — CTA -->
+  <section class="section" data-wm="09">
+    <div class="container">
+      <div class="contacts-cta">
+        <p>Готовы обсудить мобильное приложение? Оставьте заявку — проведём бесплатный брифинг, поможем выбрать платформу и стек, покажем прототип и подготовим смету с фиксированными сроками. От 350 000 ₽, 6–12 недель до запуска.</p>
+        <a href="/#calculator" class="contacts-cta-btn">Обсудить проект →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-placeholder" aria-label="Подвал сайта"></div>
+<noscript>
+  <footer style="padding:24px;text-align:center;border-top:1px solid rgba(255,255,255,.08);background:rgba(18,21,26,.92)">
+    <div style="margin-bottom:8px;color:#83878E;font-size:.85rem">© 2026 ALBE DIGITAL</div>
+    <div style="font-size:.85rem">
+      <a href="/privacy" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Политика конфиденциальности</a>·
+      <a href="/privacy" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Пользовательское соглашение</a>·
+      <a href="https://t.me/albe_web" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Telegram</a>
+    </div>
+  </footer>
+</noscript>
+
+<script src="/js/header-loader.js" defer></script>
+<script src="/js/footer-loader.js" defer></script>
+
+<!-- SCHEMA.ORG: Organization -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "@id":"https://albe.su/#organization",
+  "name":"ALBE DIGITAL",
+  "alternateName":"Albe Digital",
+  "url":"https://albe.su/",
+  "logo":"https://albe.su/images/logo.png",
+  "description":"Студия разработки мобильных приложений в Санкт-Петербурге: iOS (Swift), Android (Kotlin), кроссплатформенные на React Native и Flutter. Публикация в App Store и Google Play, поддержка.",
+  "foundingDate":"2019",
+  "address":{"@type":"PostalAddress","addressLocality":"Санкт-Петербург","addressCountry":"RU"},
+  "areaServed":{"@type":"Country","name":"Россия"},
+  "sameAs":["https://t.me/albe_web"],
+  "contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"digitalalbe@gmail.com","url":"https://t.me/albe_web","availableLanguage":"Russian"}]
+}
+</script>
+
+<!-- SCHEMA.ORG: WebSite -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "@id":"https://albe.su/#website",
+  "url":"https://albe.su/",
+  "name":"ALBE DIGITAL",
+  "inLanguage":"ru-RU",
+  "publisher":{"@id":"https://albe.su/#organization"}
+}
+</script>
+
+<!-- SCHEMA.ORG: WebPage -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebPage",
+  "@id":"https://albe.su/mobilnye-prilozheniya/#webpage",
+  "url":"https://albe.su/mobilnye-prilozheniya/",
+  "name":"Разработка мобильных приложений в СПб — iOS, Android, React Native",
+  "description":"Разработка мобильных приложений в Санкт-Петербурге: iOS (Swift), Android (Kotlin), кроссплатформенные на React Native и Flutter. От 350 000 ₽, 6–12 недель. Дизайн, разработка, публикация в App Store и Google Play, поддержка.",
+  "inLanguage":"ru-RU",
+  "isPartOf":{"@id":"https://albe.su/#website"},
+  "about":{"@id":"https://albe.su/#organization"},
+  "primaryImageOfPage":{"@type":"ImageObject","url":"https://albe.su/images/og-image.jpg","width":1200,"height":630},
+  "breadcrumb":{"@id":"https://albe.su/mobilnye-prilozheniya/#breadcrumb"}
+}
+</script>
+
+<!-- SCHEMA.ORG: BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "@id":"https://albe.su/mobilnye-prilozheniya/#breadcrumb",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Главная","item":"https://albe.su/"},
+    {"@type":"ListItem","position":2,"name":"Мобильные приложения","item":"https://albe.su/mobilnye-prilozheniya/"}
+  ]
+}
+</script>
+
+<!-- SCHEMA.ORG: Service -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Service",
+  "@id":"https://albe.su/mobilnye-prilozheniya/#service",
+  "name":"Разработка мобильных приложений",
+  "alternateName":"iOS, Android, React Native, Flutter, кроссплатформенная разработка",
+  "serviceType":"Разработка мобильных приложений",
+  "description":"Разработка мобильных приложений в Санкт-Петербурге: нативные iOS (Swift) и Android (Kotlin), кроссплатформенные на React Native и Flutter. UX/UI-дизайн, интеграции с CRM и 1С, push, публикация в App Store и Google Play, поддержка.",
+  "provider":{"@id":"https://albe.su/#organization"},
+  "areaServed":{"@type":"Country","name":"Россия"},
+  "availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://albe.su/mobilnye-prilozheniya/","servicePhone":"+79959870353"},
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.98","reviewCount":"150","bestRating":"5","worstRating":"1"},
+  "offers":{"@type":"AggregateOffer","priceCurrency":"RUB","lowPrice":"350000","highPrice":"2500000","offerCount":"3"},
+  "hasOfferCatalog":{
+    "@type":"OfferCatalog",
+    "name":"Услуги разработки мобильных приложений",
+    "itemListElement":[
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"iOS-приложения (Swift)"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Android-приложения (Kotlin)"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Кроссплатформа React Native"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Кроссплатформа Flutter"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"UX/UI-дизайн приложения"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Публикация в App Store и Google Play"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Поддержка и обновления"}}
+    ]
+  }
+}
+</script>
+
+<!-- SCHEMA.ORG: FAQPage -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "@id":"https://albe.su/mobilnye-prilozheniya/#faq",
+  "mainEntity":[
+    {"@type":"Question","name":"Сколько стоит разработка мобильного приложения?","acceptedAnswer":{"@type":"Answer","text":"MVP на одной платформе — от 350 000 ₽, кроссплатформенное iOS + Android — от 500 000 ₽, нативное со сложной логикой — от 900 000 ₽. Точную смету даём после брифинга — бесплатно."}},
+    {"@type":"Question","name":"Сколько времени занимает разработка?","acceptedAnswer":{"@type":"Answer","text":"MVP — 6–8 недель. Кроссплатформа — 8–12 недель. Нативное со сложной логикой — от 12 недель. Сроки зависят от объёма экранов, интеграций и сложности сценариев. Фиксируем в договоре."}},
+    {"@type":"Question","name":"Что выбрать: нативное или кроссплатформенное?","acceptedAnswer":{"@type":"Answer","text":"Для 80% бизнес-задач — кроссплатформа (React Native / Flutter): один код, экономия 30–40%, почти нативная производительность. Для сложных сценариев (камера, AR/VR, высокие нагрузки) — нативное (Swift / Kotlin)."}},
+    {"@type":"Question","name":"Публикуете ли приложение в App Store и Google Play?","acceptedAnswer":{"@type":"Answer","text":"Да, публикация входит в стоимость. Готовим метаданные, скриншоты, иконки, описание. Проходим review. Аккаунты разработчика оформляются на вас или на нас (по договорённости)."}},
+    {"@type":"Question","name":"Делаете интеграцию с CRM и 1С?","acceptedAnswer":{"@type":"Answer","text":"Да. Интегрируем приложение с Битрикс24, amoCRM, 1С (каталог, остатки, заказы), платёжными системами (ЮKassa, CloudPayments), push (FCM, APNs), аналитикой (Firebase, AppMetrica)."}},
+    {"@type":"Question","name":"Что с поддержкой после запуска?","acceptedAnswer":{"@type":"Answer","text":"Обновления под новые версии iOS и Android, исправление багов, доработки, мониторинг крашей, аналитика. По SLA — от 30 000 ₽/мес. Реагируем на инциденты в течение 1–4 часов."}},
+    {"@type":"Question","name":"Можно ли сделать MVP и потом масштабировать?","acceptedAnswer":{"@type":"Answer","text":"Да, это стандартный подход. MVP с ключевым сценарием — 6–8 недель. Проверяем гипотезу, смотрим метрики. Дальше добавляем фичи, расширяем платформы. Так безопаснее и дешевле, чем «всё сразу»."}},
+    {"@type":"Question","name":"Есть ли гарантия?","acceptedAnswer":{"@type":"Answer","text":"Гарантия на код — 12 месяцев. Исправляем баги бесплатно. Обновления под новые версии OS — в рамках поддержки по SLA. Гарантия на прохождение review в App Store / Google Play — в рамках подготовки."}},
+    {"@type":"Question","name":"Кто владеет кодом и аккаунтами?","acceptedAnswer":{"@type":"Answer","text":"Вы. Передаём весь код, доступы к аккаунтам разработчика (App Store, Google Play), серверам, аналитике. Вы не привязаны к нам — можете развивать проект с любой командой."}},
+    {"@type":"Question","name":"Делаете дизайн приложения?","acceptedAnswer":{"@type":"Answer","text":"Да, входит в стоимость. UX-проектирование, UI-дизайн, дизайн-система, прототип. Figma + документация для разработчиков. Отдельно — можно заказать только дизайн."}},
+    {"@type":"Question","name":"Работаете с существующим приложением?","acceptedAnswer":{"@type":"Answer","text":"Да. Проводим аудит кода и UX, предлагаем план доработок. Если приложение на устаревшем стеке — рекомендуем переписать. Если нужна частичная доработка — берём."}},
+    {"@type":"Question","name":"Что нужно для старта?","acceptedAnswer":{"@type":"Answer","text":"Заполните бриф (или напишите в Telegram @albe_web). Нужны: описание задачи, ЦА, ключевые сценарии, референсы (если есть), наличие CRM и 1С. Дальше — брифинг, аудит, прототип."}}
+  ]
+}
+</script>
+
+<script>
+// FAQ accordion
+(function(){
+  document.querySelectorAll('.faq-item').forEach(function(it){
+    var l=it.querySelector('.faq-lid'),i=it.querySelector('.faq-inside');
+    l.addEventListener('click',function(){
+      var o=it.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(x){
+        x.classList.remove('open');
+        x.querySelector('.faq-inside').style.maxHeight='0px';
+        var h=x.querySelector('.faq-lid');if(h)h.setAttribute('aria-expanded','false');
+      });
+      if(!o){it.classList.add('open');i.style.maxHeight=i.scrollHeight+'px';l.setAttribute('aria-expanded','true')}
+      else{l.setAttribute('aria-expanded','false')}
+    });
+  });
+})();
+
+// Reveal on scroll
+(function(){
+  if(!window.matchMedia||!('IntersectionObserver' in window))return;
+  if(!window.matchMedia('(min-width:901px)').matches)return;
+  var sel='.section-header, .platform-card, .competence-card, .step-card, .use-case-card, .pricing-card, .faq-item, .service-item, .contacts-cta';
+  var els=Array.prototype.slice.call(document.querySelectorAll(sel));
+  if(!els.length)return;
+  document.body.classList.add('reveal-init');
+  els.forEach(function(el){el.classList.add('reveal');});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target;io.unobserve(el);
+      el.classList.add('reveal--visible');
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -60px 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+
+// Canvas background
+(function(){
+  var c=document.getElementById('siteCanvas');if(!c)return;
+  var ctx=c.getContext('2d',{alpha:true}),
+      words=['IOS','ANDROID','SWIFT','KOTLIN','REACT NATIVE','FLUTTER','EXPO','SWIFTUI','JETPACK','APP STORE','GOOGLE PLAY','PUSH','FCM','APNS','IN-APP','BIOMETRY','ARKIT','MAPS','GEOLOCATION','CAMERA','API','REST','GRAPHQL','NODE.JS','FASTAPI','POSTGRESQL','FIREBASE','APPMETRICA','SENTRY','MVP','UX','UI','FIGMA','PROTOTYPE','</>','{','}','()','=>','const','let','fn','JSON','HTTPS'],
+      W=0,H=0,fs=15,cols=0,dr=[],sp=[],cw=[],
+      hc=['rgba(255,255,255,0.85)','rgba(139,92,246,0.85)','rgba(196,181,253,0.85)','rgba(6,182,212,0.75)','rgba(16,185,129,0.75)','rgba(209,212,218,0.7)'],
+      gc=['rgba(255,255,255,0.4)','rgba(139,92,246,0.5)','rgba(196,181,253,0.4)','rgba(6,182,212,0.4)','rgba(16,185,129,0.4)','rgba(209,212,218,0.3)'];
+  function pw(){return words[(Math.random()*words.length)|0]}
+  function rs(){
+    var r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+    W=Math.max(1,Math.floor(r.width));H=Math.max(1,Math.floor(r.height));
+    c.width=Math.floor(W*d);c.height=Math.floor(H*d);
+    ctx.setTransform(d,0,0,d,0,0);
+    fs=W<640?12:W<1024?14:15;
+    cols=Math.floor(W/(fs*1.6));
+    dr=new Array(cols);sp=new Array(cols);cw=new Array(cols);
+    for(var i=0;i<cols;i++){dr[i]=Math.random()*(H/fs);sp[i]=.3+Math.random()*.4;cw[i]=pw()}
+    ctx.fillStyle='#14171C';ctx.fillRect(0,0,W,H);
+  }
+  function drw(){
+    ctx.fillStyle='rgba(20,23,28,0.06)';ctx.fillRect(0,0,W,H);
+    ctx.font=fs+'px "Courier New", monospace';ctx.textBaseline='top';ctx.textAlign='left';
+    for(var i=0;i<cols;i++){
+      var wd=cw[i],x=i*fs*1.6,row=Math.floor(dr[i]),ch=wd.charAt(row%wd.length),ci=i%hc.length;
+      ctx.fillStyle=hc[ci];ctx.shadowColor=gc[ci];ctx.shadowBlur=5;
+      ctx.fillText(ch,x,row*fs);ctx.shadowBlur=0;
+      dr[i]+=sp[i];
+      if(row*fs>H&&Math.random()>.985){dr[i]=0;sp[i]=.3+Math.random()*.4;cw[i]=pw()}
+    }
+  }
+  rs();
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(rs,200)});
+  if(window.ResizeObserver)new ResizeObserver(rs).observe(c);
+  setInterval(drw,80);
+})();
+</script>
+</body>
+</html>
