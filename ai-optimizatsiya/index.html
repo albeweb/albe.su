@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>AI-оптимизация сайта в СПб — GEO, AEO, llms.txt, ChatGPT, Perplexity | ALBE DIGITAL</title>
+<meta name="description" content="AI-оптимизация сайта в Санкт-Петербурге: GEO и AEO, llms.txt, Schema.org, FAQ-блоки, факты с источниками, авторство. Делаем так, чтобы ChatGPT, Perplexity, Claude и Google AI Overviews рекомендовали ваш сайт. От 90 000 ₽, первые результаты за 2 месяца.">
+<meta name="keywords" content="ai оптимизация сайта спб, ai seo спб, geo aeo оптимизация, оптимизация под chatgpt, оптимизация под perplexity, google ai overviews, llms.txt оптимизация, ai-рекомендации сайта, цитирование в нейросетях, нейросети рекомендуют сайт, ai-агенты для seo, albe digital">
+<meta name="author" content="ALBE DIGITAL">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#14171C">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://albe.su/ai-optimizatsiya/">
+<link rel="preload" href="/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/zen-dots.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ALBE DIGITAL">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="AI-оптимизация сайта в СПб — GEO, AEO, llms.txt, ChatGPT, Perplexity">
+<meta property="og:description" content="GEO/AEO, llms.txt, Schema.org, FAQ, факты. Делаем так, чтобы нейросети рекомендовали ваш сайт. От 90 000 ₽, первые результаты за 2 месяца.">
+<meta property="og:url" content="https://albe.su/ai-optimizatsiya/">
+<meta property="og:image" content="https://albe.su/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI-оптимизация сайта — ALBE DIGITAL">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@albe_web">
+<meta name="twitter:creator" content="@albe_web">
+<meta name="twitter:title" content="AI-оптимизация сайта — ALBE DIGITAL">
+<meta name="twitter:description" content="GEO/AEO, llms.txt, Schema.org, FAQ. Рекомендации ChatGPT, Perplexity, Google AI Overviews.">
+<meta name="twitter:url" content="https://albe.su/ai-optimizatsiya/">
+<meta name="twitter:image" content="https://albe.su/images/og-image.jpg">
+
+<style>
+/* ============ /ai-optimizatsiya/ — page-specific CSS ============
+   База (.section, .section-header, .hero-stats, .stat-*,
+   .mission-*, .advantage-*, .competences-*, .tech-item,
+   .steps-*, .step-*, .faq-*, .service-*, .contacts-cta,
+   .reveal) — из /style.css
+   ============================================================ */
+
+/* Цветовые акценты секций */
+#approach{--sec-a:6,182,212}
+#what{--sec-a:139,92,246}
+#flow{--sec-a:16,185,129}
+#stack{--sec-a:245,183,0}
+#process{--sec-a:6,182,212}
+#use-cases{--sec-a:139,92,246}
+#pricing{--sec-a:16,185,129}
+#faq{--sec-a:245,183,0}
+#related{--sec-a:6,182,212}
+
+/* HERO-ABOUT */
+.hero-about{position:relative;padding:150px 0 70px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 30% 30%,rgba(18,21,26,.65) 0%,rgba(18,21,26,.25) 55%,transparent 85%)}
+.hero-about::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(6,182,212,.5),transparent);box-shadow:0 0 20px rgba(6,182,212,.4)}
+.hero-eyebrow{font-family:var(--ff-geist);font-size:.72rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan);margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.hero-about h1{font-family:var(--ff-geist);font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:26px;max-width:960px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.hero-about h1 .grad{background:linear-gradient(135deg,var(--cyan) 0%,#67E8F9 55%,#22D3EE 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 40px rgba(6,182,212,.35))}
+.hero-about .lead{font-size:clamp(1rem,1.5vw,1.18rem);color:var(--muted);max-width:820px;line-height:1.75;margin-bottom:36px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero-about .lead strong{color:var(--cyan);font-weight:500}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.hero-tag{position:relative;display:inline-block;padding:11px 18px;font-size:.84rem;font-weight:500;letter-spacing:.02em;color:var(--cyan);border:1px solid rgba(6,182,212,.35);background:rgba(20,23,28,.6);backdrop-filter:blur(6px);transition:all var(--tr-fast)}
+.hero-tag:nth-child(2){color:var(--purple);border-color:rgba(139,92,246,.35)}
+.hero-tag:nth-child(3){color:var(--green);border-color:rgba(16,185,129,.35)}
+.hero-tag:nth-child(4){color:var(--gold);border-color:rgba(245,183,0,.35)}
+.hero-tag:nth-child(5){color:var(--cyan);border-color:rgba(6,182,212,.35)}
+.hero-tag:nth-child(6){color:var(--purple);border-color:rgba(139,92,246,.35)}
+.hero-tag:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,182,212,.2);background:rgba(20,23,28,.85)}
+.hero-about .hero-stats{opacity:1;animation:none;margin:0;max-width:520px}
+.hero-about .stat-item:nth-child(1) .stat-number{color:var(--cyan);text-shadow:0 0 24px rgba(6,182,212,.55)}
+.hero-about .stat-item:nth-child(2) .stat-number{color:var(--purple);text-shadow:0 0 24px rgba(139,92,246,.55)}
+.hero-about .stat-item:nth-child(3) .stat-number{color:var(--green);text-shadow:0 0 24px rgba(16,185,129,.55)}
+.hero-about .stat-item:nth-child(4) .stat-number{color:var(--gold);text-shadow:0 0 24px rgba(245,183,0,.55)}
+
+/* MISSION-COPY */
+.mission-copy{max-width:900px}
+.mission-copy p{font-size:1.02rem;line-height:1.78;color:var(--muted);margin-bottom:20px}
+.mission-copy p:last-child{margin-bottom:0}
+.mission-copy strong{color:var(--cyan);font-weight:500}
+
+/* FLOW-схема (как AI находит сайт) */
+.flow-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;position:relative}
+.flow-node{padding:22px 14px;background:var(--card-bg);border:var(--brd);border-top:2px solid rgb(var(--sec-a));text-align:center;position:relative;transition:all var(--tr-fast)}
+.flow-node:hover{border-color:rgba(var(--sec-a),.45);transform:translateY(-3px);background:rgba(33,37,44,1)}
+.flow-icon{width:44px;height:44px;border-radius:var(--radius-round);background:rgba(var(--sec-a),.08);border:1px solid rgba(var(--sec-a),.3);display:grid;place-items:center;color:rgb(var(--sec-a));margin:0 auto 12px;font-family:var(--ff-geist);font-weight:500;font-size:.82rem}
+.flow-node h4{font-size:.9rem;font-weight:500;color:#fff;line-height:1.35;margin-bottom:4px}
+.flow-node p{font-size:.76rem;color:var(--dim);line-height:1.4;margin:0}
+.flow-node:not(:last-child)::after{content:'→';position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:rgb(var(--sec-a));font-size:1rem;z-index:2;background:rgba(18,21,26,.9);width:18px;height:18px;display:grid;place-items:center;border-radius:50%}
+
+/* USE-CASES */
+.use-cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.use-case-card{padding:28px;background:var(--card-bg);border:var(--brd);border-top:2px solid rgb(var(--sec-a));position:relative;transition:all var(--tr-slow)}
+.use-case-card:hover{border-color:rgba(var(--sec-a),.45);transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.use-case-tag{font-family:var(--ff-geist);font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgb(var(--sec-a));padding:5px 10px;border:1px solid rgba(var(--sec-a),.3);background:rgba(var(--sec-a),.06);display:inline-block;margin-bottom:14px}
+.use-case-card h3{font-size:1.08rem;margin-bottom:12px;line-height:1.35}
+.use-case-card p{font-size:.9rem;color:var(--muted);line-height:1.65;margin:0 0 14px}
+.use-case-base{font-size:.78rem;color:var(--dim);padding-top:14px;border-top:var(--brd);margin-top:auto}
+.use-case-base strong{color:rgb(var(--sec-a));font-weight:500}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pricing-card{padding:32px 24px;background:var(--card-bg);border:var(--brd);position:relative;transition:all var(--tr-slow);display:flex;flex-direction:column}
+.pricing-card.featured{border-color:rgba(6,182,212,.5);background:linear-gradient(180deg,rgba(6,182,212,.06),var(--card-bg))}
+.pricing-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.45);border-color:rgba(var(--sec-a),.4)}
+.pricing-name{font-family:var(--ff-geist);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:rgb(var(--sec-a));font-weight:500;margin-bottom:12px;display:block}
+.pricing-card h3{font-size:1.1rem;margin-bottom:10px;line-height:1.3}
+.pricing-price{font-family:var(--ff-geist);font-weight:500;font-size:clamp(1.3rem,2.5vw,1.7rem);color:#fff;line-height:1.1;margin-bottom:4px}
+.pricing-period{font-size:.78rem;color:var(--dim);margin-bottom:18px;display:block}
+.pricing-list{display:flex;flex-direction:column;gap:10px;margin:18px 0 24px;padding-top:18px;border-top:var(--brd);flex:1}
+.pricing-list li{font-size:.84rem;color:var(--muted);padding-left:20px;position:relative;line-height:1.5}
+.pricing-list li::before{content:'';position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:rgb(var(--sec-a));box-shadow:0 0 8px rgba(var(--sec-a),.6)}
+.pricing-cta{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:14px 20px;background:rgb(var(--sec-a));color:var(--bg-3);font-family:inherit;font-weight:500;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;transition:all var(--tr-mid);border:none;text-decoration:none;text-align:center;cursor:pointer}
+.pricing-cta:hover{background:rgba(var(--sec-a),.85);transform:translateY(-2px);box-shadow:0 10px 30px rgba(var(--sec-a),.4);color:var(--bg-3)}
+
+/* Обёртка для service-item */
+a.service-item{color:inherit;text-decoration:none;display:grid}
+a.service-item:hover{color:inherit}
+
+/* Адаптив */
+@media(max-width:1100px){.flow-wrap{grid-template-columns:1fr 1fr}.flow-node:not(:last-child)::after{display:none}.use-cases-grid,.pricing-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.hero-about{padding:110px 0 50px}.hero-about .hero-stats{max-width:100%}}
+@media(max-width:640px){.flow-wrap,.use-cases-grid,.pricing-grid{grid-template-columns:1fr}.pricing-card{padding:20px}.hero-tag{padding:9px 14px;font-size:.8rem}}
+</style>
+</head>
+<body>
+
+<canvas id="siteCanvas" class="site-canvas" aria-hidden="true"></canvas>
+
+<!-- ===== ШАПКА ПОДКЛЮЧАЕТСЯ ИЗ /header.html ===== -->
+<div id="header-placeholder"></div>
+
+<main>
+
+  <!-- Хлебные крошки -->
+  <nav aria-label="Хлебные крошки" style="position:relative;z-index:2;padding:100px 0 0;font-size:.8rem;color:var(--dim)">
+    <div class="container">
+      <a href="/" style="color:var(--muted)">Главная</a>
+      <span style="margin:0 8px;opacity:.5">/</span>
+      <span style="color:var(--cyan)">AI-оптимизация</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-about">
+    <div class="container">
+      <div class="hero-eyebrow">AI-оптимизация сайта</div>
+      <h1>AI-оптимизация сайта в СПб — <span class="grad">GEO, AEO и рекомендации нейросетей</span></h1>
+      <p class="lead">Люди всё чаще ищут не в Яндексе, а в <strong>ChatGPT, Perplexity, Claude и Google AI Overviews</strong>. Если нейросеть не цитирует ваш сайт — вас для этого канала не существует. Мы делаем AI-оптимизацию: <strong>llms.txt, Schema.org, FAQ-блоки, факты с источниками, авторство</strong>. Первые цитирования — через 2–4 месяца. От 90 000 ₽.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">GEO</span>
+        <span class="hero-tag">AEO</span>
+        <span class="hero-tag">llms.txt</span>
+        <span class="hero-tag">ChatGPT · Perplexity</span>
+        <span class="hero-tag">Google AI Overviews</span>
+        <span class="hero-tag">AI-агенты для SEO</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-number">2–4</div><div class="stat-label">мес до цитат</div></div>
+        <div class="stat-item"><div class="stat-number">90К</div><div class="stat-label">от, ₽</div></div>
+        <div class="stat-item"><div class="stat-number">-25%</div><div class="stat-label">традиц. поиска к 2026</div></div>
+        <div class="stat-item"><div class="stat-number">1</div><div class="stat-label">канал будущего</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 — ПОДХОД -->
+  <section id="approach" class="section" data-wm="01">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="01 — ПОДХОД">Почему AI-поиск — это новый SEO</h2>
+      </div>
+      <div class="mission-copy">
+        <p><strong>Gartner прогнозирует:</strong> к 2026 году объём традиционного поиска сократится на 25%. Пользователи уходят в AI-ассистентов — ChatGPT, Perplexity, Claude, Google AI Overviews. Они не показывают 10 ссылок — они <strong>дают один ответ</strong>, и цитируют 3–5 источников.</p>
+        <p><strong>Если вас нет в этих источниках — вас нет в новом канале.</strong> Пользователь спрашивает «какая студия делает сайты под ключ в СПб» — и нейросеть рекомендует 2–3 компании. Не Яндекс.ТОП-10, а конкретные бренды. Это новый «нулевой экран».</p>
+        <p><strong>Как нейросеть выбирает, кого цитировать.</strong> Не по «ссылкам» и «поведенческим факторам». По <strong>понятности и авторитетности контента</strong>: чёткие ответы на вопросы, факты с источниками, явное авторство, структура, микроразметка. Если ваш сайт «читается» моделью — она берёт информацию и цитирует вас.</p>
+        <p><strong>GEO и AEO — два направления.</strong> <strong>GEO</strong> (Generative Engine Optimization) — оптимизация под генеративные движки: ChatGPT, Perplexity, Google AI Overviews. <strong>AEO</strong> (Answer Engine Optimization) — оптимизация под «ответные» движки: структура FAQ, прямой ответ, сниппеты. Работаем по обоим направлениям.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — ЧТО ВХОДИТ -->
+  <section id="what" class="section" data-wm="02">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="02 — ЧТО ВХОДИТ">Что входит в AI-оптимизацию</h2>
+      </div>
+      <div class="mission-grid">
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 21V9"/></svg></div>
+          <div class="advantage-number">01</div>
+          <h3 class="advantage-title">llms.txt</h3>
+          <p class="advantage-text">Файл-подсказка для AI-ботов: что на сайте, как читать, что можно цитировать. Аналог robots.txt, но для LLM.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l10 10-10 10L2 12z"/></svg></div>
+          <div class="advantage-number">02</div>
+          <h3 class="advantage-title">Schema.org</h3>
+          <p class="advantage-text">JSON-LD разметка: Organization, Service, FAQPage, Product, Article, BreadcrumbList. Расширенные сниппеты и понятность для AI.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="advantage-number">03</div>
+          <h3 class="advantage-title">FAQ-блоки</h3>
+          <p class="advantage-text">Прямые ответы на вопросы — короткие, чёткие, с фактами. Именно такие блоки нейросети цитируют чаще всего.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div class="advantage-number">04</div>
+          <h3 class="advantage-title">Факты с источниками</h3>
+          <p class="advantage-text">Конкретные цифры, даты, ссылки на исследования. Нейросети больше доверяют проверяемым данным, чем «мы лучшие на рынке».</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="7" r="4"/><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/></svg></div>
+          <div class="advantage-number">05</div>
+          <h3 class="advantage-title">Автор и дата</h3>
+          <p class="advantage-text">Реальное авторство, экспертиза, дата публикации и обновления. AI-модели больше доверяют сайтам с явными авторами.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg></div>
+          <div class="advantage-number">06</div>
+          <h3 class="advantage-title">Структура контента</h3>
+          <p class="advantage-text">Чёткие заголовки, короткие абзацы, списки, таблицы. Модель легко «выдёргивает» ответ из такого контента.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div>
+          <div class="advantage-number">07</div>
+          <h3 class="advantage-title">AI-агенты для SEO</h3>
+          <p class="advantage-text">Внутренние агенты для генерации метатегов, кластеризации семантики, аудита контента. Ускоряют работу в 3–5 раз.</p>
+        </div>
+        <div class="mission-advantage-card">
+          <div class="advantage-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+          <div class="advantage-number">08</div>
+          <h3 class="advantage-title">Мониторинг цитирований</h3>
+          <p class="advantage-text">Регулярно проверяем, где нейросети цитируют ваш сайт, по каким запросам, что рекомендуют конкуренты. Ежемесячный отчёт.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — СХЕМА -->
+  <section id="flow" class="section" data-wm="03">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="03 — СХЕМА">Как нейросеть находит и цитирует сайт</h2>
+      </div>
+      <div class="flow-wrap">
+        <div class="flow-node">
+          <div class="flow-icon">01</div>
+          <h4>Запрос</h4>
+          <p>Пользователь спрашивает ChatGPT</p>
+        </div>
+        <div class="flow-node">
+          <div class="flow-icon">02</div>
+          <h4>Поиск</h4>
+          <p>Модель ищет источники</p>
+        </div>
+        <div class="flow-node">
+          <div class="flow-icon">03</div>
+          <h4>Чтение</h4>
+          <p>Читает llms.txt и страницы</p>
+        </div>
+        <div class="flow-node">
+          <div class="flow-icon">04</div>
+          <h4>Цитата</h4>
+          <p>Берёт факты и рекомендует вас</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — СТЕК -->
+  <section id="stack" class="section" data-wm="04">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="04 — СТЕК">Инструменты и форматы</h2>
+      </div>
+      <div class="competences-grid">
+        <div class="competence-card">
+          <h3>AI-поиск</h3>
+          <p>Где цитируют</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">ChatGPT</div><div class="tech-item">Perplexity</div><div class="tech-item">Claude</div><div class="tech-item">Google AI Overviews</div><div class="tech-item">Yandex Neuro</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Форматы</h3>
+          <p>Что читают модели</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">llms.txt</div><div class="tech-item">Schema.org (JSON-LD)</div><div class="tech-item">FAQPage</div><div class="tech-item">Open Graph</div><div class="tech-item">RSS / Atom</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Контент</h3>
+          <p>Что цитируют</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">FAQ-блоки</div><div class="tech-item">Списки и таблицы</div><div class="tech-item">Факты с источниками</div><div class="tech-item">Кейсы с цифрами</div><div class="tech-item">Авторство и дата</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>AI-агенты</h3>
+          <p>Автоматизация SEO</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">OpenAI API</div><div class="tech-item">Claude API</div><div class="tech-item">YandexGPT API</div><div class="tech-item">LangChain</div><div class="tech-item">Custom GPTs</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>Мониторинг</h3>
+          <p>Проверка цитат</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">Prompt tracking</div><div class="tech-item">AI-referral</div><div class="tech-item">Метрика</div><div class="tech-item">GA4</div><div class="tech-item">Google Search Console</div>
+          </div>
+        </div>
+        <div class="competence-card">
+          <h3>SEO-база</h3>
+          <p>Основа</p>
+          <div class="competence-tech-list">
+            <div class="tech-item">Schema Validator</div><div class="tech-item">Rich Results Test</div><div class="tech-item">PageSpeed Insights</div><div class="tech-item">Screaming Frog</div><div class="tech-item">llms.txt generator</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — ПРОЦЕСС -->
+  <section id="process" class="section" data-wm="05">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="05 — ПРОЦЕСС">Как проходит AI-оптимизация</h2>
+      </div>
+      <div class="steps-container">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Аудит</h3>
+            <p>Проверяем, цитируют ли вас сейчас, кто конкуренты в AI-ответах, что мешает моделям читать сайт.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div>
+            <h3>Структура и разметка</h3>
+            <p>Добавляем llms.txt, Schema.org, FAQ-блоки, факты с источниками, авторство. Убираем «воду».</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Запуск и первая проверка</h3>
+            <p>Отправляем сайт в AI-индексы, проверяем через 2–4 недели, начинают ли модели цитировать.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div>
+            <h3>Мониторинг и рост</h3>
+            <p>Каждый месяц — проверка цитирований, добавление новых фактов, расширение контента под AI-запросы.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 — ПРИМЕРЫ -->
+  <section id="use-cases" class="section" data-wm="06">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="06 — ПРИМЕРЫ">AI-оптимизация в действии</h2>
+        <a href="https://t.me/albe_web" class="section-more-btn" target="_blank" rel="noopener">Обсудить сценарий →</a>
+      </div>
+      <div class="use-cases-grid">
+        <article class="use-case-card">
+          <span class="use-case-tag">МУЗЫКА · КЕЙС</span>
+          <h3>BALM — рекомендации ChatGPT</h3>
+          <p>Сайт музыканта. Настроили llms.txt, структуру, FAQ. Через 2 месяца ChatGPT начал рекомендовать сайт в ответ на «фоновую музыку». Реальный кейс — не «по мотивам».</p>
+          <div class="use-case-base"><strong>Кейс:</strong> BALM · <a href="https://balm-music.ru/" target="_blank" rel="noopener" style="color:var(--cyan)">balm-music.ru ↗</a></div>
+        </article>
+        <article class="use-case-card">
+          <span class="use-case-tag">E-COMMERCE</span>
+          <h3>AI-оптимизация авто-дилера</h3>
+          <p>FAQ по моделям, Schema.org Product/Offer, факты о наличии и доставке. Цель — попасть в ответы ChatGPT на запросы «купить авто в СПб» и «какой дилер лучше».</p>
+          <div class="use-case-base"><strong>По мотивам:</strong> Pickup Center · <a href="https://www.pickup-center.ru/" target="_blank" rel="noopener" style="color:var(--cyan)">pickup-center.ru ↗</a></div>
+        </article>
+        <article class="use-case-card">
+          <span class="use-case-tag">КЛИНИКА</span>
+          <h3>AI-оптимизация YMYL-клиники</h3>
+          <p>Авторство врачей, ссылки на исследования, FAQ по процедурам, даты обновления. Цель — рекомендации в Perplexity и Google AI Overviews по медицинским запросам.</p>
+          <div class="use-case-base"><strong>По мотивам:</strong> AnatoMia SPA · <a href="https://anatomiaspb.ru/" target="_blank" rel="noopener" style="color:var(--cyan)">anatomiaspb.ru ↗</a></div>
+        </article>
+        <article class="use-case-card">
+          <span class="use-case-tag">НЕДВИЖИМОСТЬ</span>
+          <h3>AI-оптимизация застройщика</h3>
+          <p>Факты по ЖК, ипотечные ставки с источниками, FAQ по покупке, каталог с Schema.org. Цель — цитирование в ответах на «какой ЖК выбрать в Сочи».</p>
+          <div class="use-case-base"><strong>По мотивам:</strong> Kingwoods Сочи · <a href="https://sochi.kingwoods.ru/" target="_blank" rel="noopener" style="color:var(--cyan)">kingwoods.ru ↗</a></div>
+        </article>
+        <article class="use-case-card">
+          <span class="use-case-tag">B2B</span>
+          <h3>AI-оптимизация B2B</h3>
+          <p>FAQ по оборудованию, кейсы с цифрами, Schema.org Service. Цель — рекомендации в Claude и Perplexity на запросы про сервис и ремонт оборудования.</p>
+          <div class="use-case-base"><strong>По мотивам:</strong> ServiceFloor · <a href="/razrabotka-saytov/" style="color:var(--cyan)">см. B2B-кейс</a></div>
+        </article>
+        <article class="use-case-card">
+          <span class="use-case-tag">BEAUTY</span>
+          <h3>AI-оптимизация студии</h3>
+          <p>FAQ по услугам, цены, отзывы, гео-разметка. Цель — попасть в ответы на «какая студия красоты в СПб» и «где сделать маникюр рядом».</p>
+          <div class="use-case-base"><strong>По мотивам:</strong> Sculptor Beauty · <a href="https://sculptorspb.ru/" target="_blank" rel="noopener" style="color:var(--cyan)">sculptorspb.ru ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 — СТОИМОСТЬ -->
+  <section id="pricing" class="section" data-wm="07">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="07 — СТОИМОСТЬ">Стоимость AI-оптимизации</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <span class="pricing-name">АУДИТ</span>
+          <h3>AI-аудит сайта</h3>
+          <div class="pricing-price">от 40 000 ₽</div>
+          <span class="pricing-period">/ проект · 1–2 недели</span>
+          <ul class="pricing-list">
+            <li>Проверка цитирований сейчас</li>
+            <li>Анализ конкурентов в AI</li>
+            <li>Аудит llms.txt и Schema</li>
+            <li>Аудит структуры контента</li>
+            <li>Отчёт с приоритетами</li>
+            <li>Видеоразбор</li>
+          </ul>
+          <a href="/audit-sayta/" class="pricing-cta">Бесплатно →</a>
+        </div>
+        <div class="pricing-card featured">
+          <span class="pricing-name">ОПТИМИЗАЦИЯ</span>
+          <h3>AI-оптимизация под ключ</h3>
+          <div class="pricing-price">от 90 000 ₽</div>
+          <span class="pricing-period">/ проект · 3–6 недель</span>
+          <ul class="pricing-list">
+            <li>Всё из тарифа «Аудит»</li>
+            <li>llms.txt + Schema.org</li>
+            <li>FAQ-блоки и факты</li>
+            <li>Авторство и даты</li>
+            <li>Отправка в AI-индексы</li>
+            <li>Первая проверка цитат</li>
+          </ul>
+          <a href="/#calculator" class="pricing-cta">Рассчитать →</a>
+        </div>
+        <div class="pricing-card">
+          <span class="pricing-name">ПОДДЕРЖКА</span>
+          <h3>Мониторинг и рост</h3>
+          <div class="pricing-price">от 30 000 ₽</div>
+          <span class="pricing-period">/ месяц</span>
+          <ul class="pricing-list">
+            <li>Проверка цитат 1 раз в месяц</li>
+            <li>Обновление контента</li>
+            <li>Расширение FAQ</li>
+            <li>Новые факты и источники</li>
+            <li>Анализ конкурентов</li>
+            <li>Отчёт по AI-каналу</li>
+          </ul>
+          <a href="/#calculator" class="pricing-cta">Рассчитать →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 — FAQ -->
+  <section id="faq" class="section" data-wm="08">
+    <div class="container">
+      <div class="faq-layout">
+        <aside class="faq-aside">
+          <span class="faq-num-big">08 — FAQ</span>
+          <h2>Частые вопросы об AI-оптимизации</h2>
+          <p>Отвечаем на ключевые вопросы о GEO, AEO, llms.txt и цитированиях. Не нашли свой — напишите напрямую.</p>
+          <a href="https://t.me/albe_web" class="faq-cta" target="_blank" rel="noopener">Задать вопрос →</a>
+        </aside>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">01</span><span class="faq-title">Что такое GEO и AEO?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">GEO (Generative Engine Optimization) — оптимизация под генеративные движки: ChatGPT, Perplexity, Claude, Google AI Overviews. AEO (Answer Engine Optimization) — оптимизация под «ответные» движки: структура FAQ, прямой ответ, сниппеты. Работаем по обоим направлениям.<div class="faq-tags"><span class="faq-tag">GEO</span><span class="faq-tag">AEO</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">02</span><span class="faq-title">Что такое llms.txt и зачем он нужен?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">llms.txt — файл в корне сайта, который объясняет AI-ботам структуру и содержимое. Аналог robots.txt, но для LLM. В нём указываем: что на сайте, какие разделы, что можно цитировать, какие факты ключевые. Это помогает моделям быстрее и точнее брать информацию.<div class="faq-tags"><span class="faq-tag">llms.txt</span><span class="faq-tag">AI-боты</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">03</span><span class="faq-title">Сколько стоит AI-оптимизация?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">AI-аудит — от 40 000 ₽, полная оптимизация — от 90 000 ₽, поддержка и мониторинг — от 30 000 ₽/мес. Точную смету даём после аудита — бесплатно.<div class="faq-tags"><span class="faq-tag">от 40 000 ₽</span><span class="faq-tag">бесплатный аудит</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">04</span><span class="faq-title">Когда будут первые результаты?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Первые цитирования — через 2–4 месяца после старта. В конкурентных нишах — дольше, до 6 месяцев. Пример: BALM — через 2 месяца ChatGPT начал рекомендовать сайт.<div class="faq-tags"><span class="faq-tag">2–4 мес</span><span class="faq-tag">BALM</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">05</span><span class="faq-title">Гарантируете ли цитирование?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">100% гарантии дать нельзя — модели меняются. Но мы гарантируем: правильную структуру, разметку, контент, отправку в индексы. В 80% случаев первые цитаты появляются за 2–4 месяца. Работаем до результата — если цитат нет, продолжаем оптимизацию без доплаты.<div class="faq-tags"><span class="faq-tag">80%</span><span class="faq-tag">до результата</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">06</span><span class="faq-title">Как проверить, цитирует ли нас ChatGPT?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Задаём модели релевантные запросы (5–10) и проверяем, упоминается ли ваш сайт. Также смотрим AI-referral трафик в Метрике и GA4 — это переходы из ChatGPT, Perplexity и др. В отчёте — все цитаты и запросы.<div class="faq-tags"><span class="faq-tag">проверка</span><span class="faq-tag">AI-referral</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">07</span><span class="faq-title">Чем AI-оптимизация отличается от SEO?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">SEO — оптимизация под «10 синих ссылок» в Яндексе и Google. AI-оптимизация — под «один ответ с 3–5 источниками» в нейросетях. Механики разные: SEO опирается на ссылки и поведенческие, AI — на понятность, авторитетность, факты. Работаем параллельно: <a href="/seo-prodvizhenie/" style="color:var(--cyan);border-bottom:1px solid rgba(6,182,212,.35)">SEO-продвижение</a> + AI-оптимизация = максимальный охват.<div class="faq-tags"><span class="faq-tag">SEO</span><span class="faq-tag">AI-оптимизация</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">08</span><span class="faq-title">Какие модели сейчас цитируют чаще?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">ChatGPT (через веб-поиск), Perplexity (цитирует активно), Google AI Overviews (встроен в выдачу), Claude (через web search). В России также Яндекс Нейро. Работаем по всем — разные механики, но общие принципы GEO.<div class="faq-tags"><span class="faq-tag">ChatGPT</span><span class="faq-tag">Perplexity</span><span class="faq-tag">AI Overviews</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">09</span><span class="faq-title">Нужен ли llms.txt, если есть robots.txt и sitemap?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, это разные файлы. robots.txt — «что можно/нельзя индексировать». sitemap.xml — «какие страницы есть». llms.txt — «что на сайте и как читать». Модели используют все три, но llms.txt — самый новый и специфичный для LLM.<div class="faq-tags"><span class="faq-tag">llms.txt</span><span class="faq-tag">robots.txt</span><span class="faq-tag">sitemap</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">10</span><span class="faq-title">Работает ли AI-оптимизация для B2B?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Да, и особенно хорошо — B2B-аудитория активно использует ChatGPT и Perplexity для поиска подрядчиков. FAQ по оборудованию, кейсы с цифрами, Schema.org Service — и модель начинает рекомендовать вас в ответах на «какой подрядчик лучше».<div class="faq-tags"><span class="faq-tag">B2B</span><span class="faq-tag">подрядчики</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">11</span><span class="faq-title">Как AI-агенты помогают в SEO?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Внутренние агенты на базе LLM автоматизируют рутину: генерация метатегов, кластеризация семантики, аудит контента, проверка Schema. Ускоряет работу в 3–5 раз. Мы используем их в проектах, где много страниц и нужна скорость.<div class="faq-tags"><span class="faq-tag">AI-агенты</span><span class="faq-tag">автоматизация</span></div></div></div></div>
+          <div class="faq-item"><button class="faq-lid" aria-expanded="false"><div class="faq-lid-left"><span class="faq-num">12</span><span class="faq-title">Что делать, если конкуренты уже цитируются?</span></div><div class="faq-handle"></div></button><div class="faq-inside"><div class="faq-content">Анализируем, какие запросы и какие источники они используют. Делаем контент лучше: добавляем факты, источники, авторство, обновляем даты. Плюс — работаем по тем же запросам, но с более сильной структурой. Не «копируем», а превосходим.<div class="faq-tags"><span class="faq-tag">конкуренты</span><span class="faq-tag">контент</span></div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 — СМЕЖНЫЕ УСЛУГИ -->
+  <section id="related" class="section" data-wm="09">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-num="09 — СМЕЖНЫЕ УСЛУГИ">Что ещё мы делаем</h2>
+      </div>
+      <div class="services-list">
+        <a href="/seo-prodvizhenie/" class="service-item">
+          <span class="service-num">01</span>
+          <div class="service-body"><h3>SEO-продвижение</h3><p>ТОП-10 Яндекса за 1 месяц, рекомендации нейросетей за 2 месяца. KPI в договоре.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/seo-optimizatsiya/" class="service-item">
+          <span class="service-num">02</span>
+          <div class="service-body"><h3>SEO-оптимизация</h3><p>Технический «ремонт»: скорость, CWV, микроразметка, индексация, исправление ошибок.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/ai-resheniya/" class="service-item">
+          <span class="service-num">03</span>
+          <div class="service-body"><h3>AI-решения</h3><p>AI-чат-боты, LLM + RAG, рекомендательные системы, компьютерное зрение.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/audit-sayta/" class="service-item">
+          <span class="service-num">04</span>
+          <div class="service-body"><h3>Бесплатный аудит</h3><p>Проверим SEO, скорость и техническое состояние — бесплатно, с рекомендациями.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/razrabotka-saytov/" class="service-item">
+          <span class="service-num">05</span>
+          <div class="service-body"><h3>Разработка сайтов под ключ</h3><p>Чистый код, PageSpeed 90+, SEO-архитектура. Лендинги, корпоративные, B2B-порталы.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/razrabotka-internet-magazinov/" class="service-item">
+          <span class="service-num">06</span>
+          <div class="service-body"><h3>Интернет-магазины</h3><p>E-commerce с конверсией 15%+, интеграция 1С и маркетплейсов, SEO-каталог.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/digital-marketing/" class="service-item">
+          <span class="service-num">07</span>
+          <div class="service-body"><h3>Цифровой маркетинг</h3><p>Performance, таргет, email-воронки, сквозная аналитика, рост продаж.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+        <a href="/integraciya-crm/" class="service-item">
+          <span class="service-num">08</span>
+          <div class="service-body"><h3>Интеграция CRM</h3><p>Bitrix24, amoCRM, автоматизация воронки, синхронизация с 1С и ERP.</p></div>
+          <div class="service-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 — CTA -->
+  <section class="section" data-wm="10">
+    <div class="container">
+      <div class="contacts-cta">
+        <p>Готовы обсудить AI-оптимизацию? Оставьте заявку — проведём бесплатный аудит, покажем, цитируют ли вас нейросети сейчас, и подготовим план с фиксированными сроками. GEO, AEO, llms.txt, Schema.org — первые цитаты за 2–4 месяца.</p>
+        <a href="/#calculator" class="contacts-cta-btn">Обсудить проект →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-placeholder" aria-label="Подвал сайта"></div>
+<noscript>
+  <footer style="padding:24px;text-align:center;border-top:1px solid rgba(255,255,255,.08);background:rgba(18,21,26,.92)">
+    <div style="margin-bottom:8px;color:#83878E;font-size:.85rem">© 2026 ALBE DIGITAL</div>
+    <div style="font-size:.85rem">
+      <a href="/privacy" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Политика конфиденциальности</a>·
+      <a href="/privacy" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Пользовательское соглашение</a>·
+      <a href="https://t.me/albe_web" style="color:#C7CBD1;text-decoration:none;margin:0 8px">Telegram</a>
+    </div>
+  </footer>
+</noscript>
+
+<script src="/js/header-loader.js" defer></script>
+<script src="/js/footer-loader.js" defer></script>
+
+<!-- SCHEMA.ORG: Organization -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "@id":"https://albe.su/#organization",
+  "name":"ALBE DIGITAL",
+  "alternateName":"Albe Digital",
+  "url":"https://albe.su/",
+  "logo":"https://albe.su/images/logo.png",
+  "description":"AI-оптимизация сайтов в Санкт-Петербурге: GEO, AEO, llms.txt, Schema.org, FAQ-блоки, факты. Делаем так, чтобы ChatGPT, Perplexity, Claude и Google AI Overviews рекомендовали сайт.",
+  "foundingDate":"2019",
+  "address":{"@type":"PostalAddress","addressLocality":"Санкт-Петербург","addressCountry":"RU"},
+  "areaServed":{"@type":"Country","name":"Россия"},
+  "sameAs":["https://t.me/albe_web"],
+  "contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"digitalalbe@gmail.com","url":"https://t.me/albe_web","availableLanguage":"Russian"}]
+}
+</script>
+
+<!-- SCHEMA.ORG: WebSite -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "@id":"https://albe.su/#website",
+  "url":"https://albe.su/",
+  "name":"ALBE DIGITAL",
+  "inLanguage":"ru-RU",
+  "publisher":{"@id":"https://albe.su/#organization"}
+}
+</script>
+
+<!-- SCHEMA.ORG: WebPage -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebPage",
+  "@id":"https://albe.su/ai-optimizatsiya/#webpage",
+  "url":"https://albe.su/ai-optimizatsiya/",
+  "name":"AI-оптимизация сайта в СПб — GEO, AEO, llms.txt, ChatGPT, Perplexity",
+  "description":"AI-оптимизация сайта в Санкт-Петербурге: GEO и AEO, llms.txt, Schema.org, FAQ-блоки, факты с источниками, авторство. Делаем так, чтобы ChatGPT, Perplexity, Claude и Google AI Overviews рекомендовали ваш сайт.",
+  "inLanguage":"ru-RU",
+  "isPartOf":{"@id":"https://albe.su/#website"},
+  "about":{"@id":"https://albe.su/#organization"},
+  "primaryImageOfPage":{"@type":"ImageObject","url":"https://albe.su/images/og-image.jpg","width":1200,"height":630},
+  "breadcrumb":{"@id":"https://albe.su/ai-optimizatsiya/#breadcrumb"}
+}
+</script>
+
+<!-- SCHEMA.ORG: BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "@id":"https://albe.su/ai-optimizatsiya/#breadcrumb",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Главная","item":"https://albe.su/"},
+    {"@type":"ListItem","position":2,"name":"AI-оптимизация","item":"https://albe.su/ai-optimizatsiya/"}
+  ]
+}
+</script>
+
+<!-- SCHEMA.ORG: Service -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Service",
+  "@id":"https://albe.su/ai-optimizatsiya/#service",
+  "name":"AI-оптимизация сайта",
+  "alternateName":"GEO, AEO, оптимизация под ChatGPT, Perplexity, Google AI Overviews, llms.txt",
+  "serviceType":"AI-оптимизация",
+  "description":"AI-оптимизация сайта в Санкт-Петербурге: GEO и AEO, llms.txt, Schema.org, FAQ-блоки, факты с источниками, авторство. Делаем так, чтобы ChatGPT, Perplexity, Claude и Google AI Overviews рекомендовали ваш сайт. Первые цитаты через 2–4 месяца.",
+  "provider":{"@id":"https://albe.su/#organization"},
+  "areaServed":{"@type":"Country","name":"Россия"},
+  "availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://albe.su/ai-optimizatsiya/","servicePhone":"+79959870353"},
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.98","reviewCount":"150","bestRating":"5","worstRating":"1"},
+  "offers":{"@type":"AggregateOffer","priceCurrency":"RUB","lowPrice":"40000","highPrice":"250000","offerCount":"3"},
+  "hasOfferCatalog":{
+    "@type":"OfferCatalog",
+    "name":"Услуги AI-оптимизации",
+    "itemListElement":[
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"AI-аудит сайта"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"GEO-оптимизация"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"AEO-оптимизация"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"llms.txt"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Schema.org для AI"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"FAQ-блоки и факты"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Мониторинг цитирований"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"AI-агенты для SEO"}}
+    ]
+  }
+}
+</script>
+
+<!-- SCHEMA.ORG: FAQPage -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "@id":"https://albe.su/ai-optimizatsiya/#faq",
+  "mainEntity":[
+    {"@type":"Question","name":"Что такое GEO и AEO?","acceptedAnswer":{"@type":"Answer","text":"GEO (Generative Engine Optimization) — оптимизация под генеративные движки: ChatGPT, Perplexity, Claude, Google AI Overviews. AEO (Answer Engine Optimization) — оптимизация под «ответные» движки: структура FAQ, прямой ответ, сниппеты. Работаем по обоим направлениям."}},
+    {"@type":"Question","name":"Что такое llms.txt и зачем он нужен?","acceptedAnswer":{"@type":"Answer","text":"llms.txt — файл в корне сайта, который объясняет AI-ботам структуру и содержимое. Аналог robots.txt, но для LLM. В нём указываем: что на сайте, какие разделы, что можно цитировать, какие факты ключевые."}},
+    {"@type":"Question","name":"Сколько стоит AI-оптимизация?","acceptedAnswer":{"@type":"Answer","text":"AI-аудит — от 40 000 ₽, полная оптимизация — от 90 000 ₽, поддержка и мониторинг — от 30 000 ₽/мес. Точную смету даём после аудита — бесплатно."}},
+    {"@type":"Question","name":"Когда будут первые результаты?","acceptedAnswer":{"@type":"Answer","text":"Первые цитирования — через 2–4 месяца после старта. В конкурентных нишах — дольше, до 6 месяцев. Пример: BALM — через 2 месяца ChatGPT начал рекомендовать сайт."}},
+    {"@type":"Question","name":"Гарантируете ли цитирование?","acceptedAnswer":{"@type":"Answer","text":"100% гарантии дать нельзя — модели меняются. Но мы гарантируем: правильную структуру, разметку, контент, отправку в индексы. В 80% случаев первые цитаты появляются за 2–4 месяца. Работаем до результата."}},
+    {"@type":"Question","name":"Как проверить, цитирует ли нас ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Задаём модели релевантные запросы (5–10) и проверяем, упоминается ли ваш сайт. Также смотрим AI-referral трафик в Метрике и GA4 — это переходы из ChatGPT, Perplexity и др."}},
+    {"@type":"Question","name":"Чем AI-оптимизация отличается от SEO?","acceptedAnswer":{"@type":"Answer","text":"SEO — оптимизация под «10 синих ссылок» в Яндексе и Google. AI-оптимизация — под «один ответ с 3–5 источниками» в нейросетях. Механики разные: SEO опирается на ссылки и поведенческие, AI — на понятность, авторитетность, факты. Работаем параллельно."}},
+    {"@type":"Question","name":"Какие модели сейчас цитируют чаще?","acceptedAnswer":{"@type":"Answer","text":"ChatGPT (через веб-поиск), Perplexity (цитирует активно), Google AI Overviews (встроен в выдачу), Claude (через web search). В России также Яндекс Нейро. Работаем по всем — разные механики, но общие принципы GEO."}},
+    {"@type":"Question","name":"Нужен ли llms.txt, если есть robots.txt и sitemap?","acceptedAnswer":{"@type":"Answer","text":"Да, это разные файлы. robots.txt — «что можно/нельзя индексировать». sitemap.xml — «какие страницы есть». llms.txt — «что на сайте и как читать». Модели используют все три, но llms.txt — самый новый и специфичный для LLM."}},
+    {"@type":"Question","name":"Работает ли AI-оптимизация для B2B?","acceptedAnswer":{"@type":"Answer","text":"Да, и особенно хорошо — B2B-аудитория активно использует ChatGPT и Perplexity для поиска подрядчиков. FAQ по оборудованию, кейсы с цифрами, Schema.org Service — и модель начинает рекомендовать вас в ответах."}},
+    {"@type":"Question","name":"Как AI-агенты помогают в SEO?","acceptedAnswer":{"@type":"Answer","text":"Внутренние агенты на базе LLM автоматизируют рутину: генерация метатегов, кластеризация семантики, аудит контента, проверка Schema. Ускоряет работу в 3–5 раз."}},
+    {"@type":"Question","name":"Что делать, если конкуренты уже цитируются?","acceptedAnswer":{"@type":"Answer","text":"Анализируем, какие запросы и какие источники они используют. Делаем контент лучше: добавляем факты, источники, авторство, обновляем даты. Плюс — работаем по тем же запросам, но с более сильной структурой."}}
+  ]
+}
+</script>
+
+<script>
+// FAQ accordion
+(function(){
+  document.querySelectorAll('.faq-item').forEach(function(it){
+    var l=it.querySelector('.faq-lid'),i=it.querySelector('.faq-inside');
+    l.addEventListener('click',function(){
+      var o=it.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(x){
+        x.classList.remove('open');
+        x.querySelector('.faq-inside').style.maxHeight='0px';
+        var h=x.querySelector('.faq-lid');if(h)h.setAttribute('aria-expanded','false');
+      });
+      if(!o){it.classList.add('open');i.style.maxHeight=i.scrollHeight+'px';l.setAttribute('aria-expanded','true')}
+      else{l.setAttribute('aria-expanded','false')}
+    });
+  });
+})();
+
+// Reveal on scroll
+(function(){
+  if(!window.matchMedia||!('IntersectionObserver' in window))return;
+  if(!window.matchMedia('(min-width:901px)').matches)return;
+  var sel='.section-header, .mission-advantage-card, .flow-node, .competence-card, .step-card, .use-case-card, .pricing-card, .faq-item, .service-item, .contacts-cta';
+  var els=Array.prototype.slice.call(document.querySelectorAll(sel));
+  if(!els.length)return;
+  document.body.classList.add('reveal-init');
+  els.forEach(function(el){el.classList.add('reveal');});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target;io.unobserve(el);
+      el.classList.add('reveal--visible');
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -60px 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+
+// Canvas background
+(function(){
+  var c=document.getElementById('siteCanvas');if(!c)return;
+  var ctx=c.getContext('2d',{alpha:true}),
+      words=['GEO','AEO','LLMS.TXT','CHATGPT','PERPLEXITY','CLAUDE','AI OVERVIEWS','YANDEX NEURO','SCHEMA.ORG','JSON-LD','FAQ','PROMPT','CITATION','AUTHOR','FACTS','SOURCES','LLM','RAG','EMBEDDINGS','GPT-4','OPENAI','ANTHROPIC','AI AGENT','MONITORING','TRACKING','REFERRAL','METRIKA','GA4','SEARCH CONSOLE','STRUCTURED DATA','RICH SNIPPET','CONTENT','BLOG','</>','{','}','()','=>','const','let','fn'],
+      W=0,H=0,fs=15,cols=0,dr=[],sp=[],cw=[],
+      hc=['rgba(255,255,255,0.85)','rgba(6,182,212,0.85)','rgba(103,232,249,0.85)','rgba(139,92,246,0.75)','rgba(16,185,129,0.75)','rgba(209,212,218,0.7)'],
+      gc=['rgba(255,255,255,0.4)','rgba(6,182,212,0.5)','rgba(103,232,249,0.4)','rgba(139,92,246,0.4)','rgba(16,185,129,0.4)','rgba(209,212,218,0.3)'];
+  function pw(){return words[(Math.random()*words.length)|0]}
+  function rs(){
+    var r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+    W=Math.max(1,Math.floor(r.width));H=Math.max(1,Math.floor(r.height));
+    c.width=Math.floor(W*d);c.height=Math.floor(H*d);
+    ctx.setTransform(d,0,0,d,0,0);
+    fs=W<640?12:W<1024?14:15;
+    cols=Math.floor(W/(fs*1.6));
+    dr=new Array(cols);sp=new Array(cols);cw=new Array(cols);
+    for(var i=0;i<cols;i++){dr[i]=Math.random()*(H/fs);sp[i]=.3+Math.random()*.4;cw[i]=pw()}
+    ctx.fillStyle='#14171C';ctx.fillRect(0,0,W,H);
+  }
+  function drw(){
+    ctx.fillStyle='rgba(20,23,28,0.06)';ctx.fillRect(0,0,W,H);
+    ctx.font=fs+'px "Courier New", monospace';ctx.textBaseline='top';ctx.textAlign='left';
+    for(var i=0;i<cols;i++){
+      var wd=cw[i],x=i*fs*1.6,row=Math.floor(dr[i]),ch=wd.charAt(row%wd.length),ci=i%hc.length;
+      ctx.fillStyle=hc[ci];ctx.shadowColor=gc[ci];ctx.shadowBlur=5;
+      ctx.fillText(ch,x,row*fs);ctx.shadowBlur=0;
+      dr[i]+=sp[i];
+      if(row*fs>H&&Math.random()>.985){dr[i]=0;sp[i]=.3+Math.random()*.4;cw[i]=pw()}
+    }
+  }
+  rs();
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(rs,200)});
+  if(window.ResizeObserver)new ResizeObserver(rs).observe(c);
+  setInterval(drw,80);
+})();
+</script>
+</body>
+</html>
