@@ -135,9 +135,6 @@
   font-size:.84rem;
   color:var(--dim,#83878E);
 }
-.footer-bottom a{color:var(--dim,#83878E);border-bottom:1px dotted rgba(255,255,255,.15)}
-.footer-bottom a:hover{color:var(--gold,#F5B700);border-bottom-color:var(--gold,#F5B700)}
-.footer-bottom .footer-meta{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .footer-tagline{
   font-family:var(--ff-geist,'Geist',sans-serif);
   font-weight:500;
@@ -166,7 +163,6 @@
 @media(max-width:560px){
   .footer-grid{grid-template-columns:1fr}
   .footer-bottom{flex-direction:column;align-items:center;text-align:center}
-  .footer-bottom .footer-meta{justify-content:center}
   .footer-tagline{text-align:center;font-size:clamp(.52rem,2.7vw,.8rem);white-space:nowrap;overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){
@@ -243,8 +239,6 @@
         <li><a href="/privacy/">Оферта</a></li>
         <li><a href="/privacy/">Согласие на обработку ПД</a></li>
         <li><a href="/privacy/">Cookie-политика</a></li>
-        <li><a href="/sitemap.xml">Карта сайта</a></li>
-        <li><a href="/llms.txt">llms.txt (для AI)</a></li>
       </ul>
     </div>
 
@@ -276,11 +270,6 @@
   <!-- Нижняя строка -->
   <div class="footer-bottom">
     <div>© <span id="year">2026</span> ALBE DIGITAL. Все права защищены.</div>
-    <div class="footer-meta">
-      <a href="/sitemap.xml">sitemap.xml</a>
-      <a href="/llms.txt">llms.txt</a>
-      <a href="/privacy/">Политика конфиденциальности</a>
-    </div>
     <div class="footer-tagline">МЫ СОЗДАЕМ НЕ ПРОСТО САЙТЫ — МЫ СОЗДАЕМ БИЗНЕС</div>
   </div>
 </footer>
